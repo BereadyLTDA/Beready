@@ -6,6 +6,12 @@
       icon="home"
     />
 
+    <!-- Os cards do topo (nivelamento e meta) dependem da API: o conteúdo aparece de uma vez
+         quando eles chegam, para nada já desenhado ser empurrado para baixo (CLS do Lighthouse) -->
+    <!-- min-h-viewport: o rodapé começa fora da tela e não "pula" quando o conteúdo entra -->
+    <div v-if="!topoPronto" class="min-h-viewport"><BaseSpinner center size="lg" show-label :label="$t('common.carregando')" /></div>
+    <template v-else>
+
     <!-- Convite para o nivelamento enquanto o aluno não fez o teste -->
     <BaseCard v-if="semNivelamento" as="section" class="dashboard__nivelamento mb-4" highlight="primary">
       <div class="flex flex-wrap items-center justify-between gap-4">
@@ -123,6 +129,7 @@
         </BaseCard>
       </li>
     </ul>
+    </template>
   </PageContainer>
 </template>
 
@@ -143,6 +150,7 @@ import {
   BaseCard,
   BaseIcon,
   BaseProgress,
+  BaseSpinner,
   PageContainer,
   PageHeader,
   StatCard,
@@ -169,20 +177,28 @@ const nivelDeclarado = computed(() => {
 })
 const { checarNovas } = useConquistas()
 
+// Topo pronto quando a meta e o nivelamento responderem (ou depois de 6 s, para a tela
+// não ficar presa se a API demorar; nesse caso os cards entram quando chegarem)
+const topoPronto = ref(false)
 onMounted(() => {
   carregarRevisao()
-  conquistaService
+  const carregarMeta = conquistaService
     .metaDiaria()
     .then(({ data }) => (meta.value = data.data))
     .catch(() => undefined)
   checarNovas()
-  nivelamentoService
+  const carregarNivel = nivelamentoService
     .resultado()
     .then(({ data }) => {
       resultadoNivel.value = data.data
       semNivelamento.value = data.data === null
     })
     .catch(() => undefined)
+  const limite = setTimeout(() => (topoPronto.value = true), 6000)
+  Promise.all([carregarMeta, carregarNivel]).finally(() => {
+    clearTimeout(limite)
+    topoPronto.value = true
+  })
   if (route.query.error === 'no_permission') {
     warning(t('admin.noPermissionAction'))
     router.replace({ query: {} })
