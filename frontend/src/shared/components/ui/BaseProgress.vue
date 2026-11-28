@@ -12,7 +12,7 @@
     </div>
     <!-- ring-inset: contorno para a trilha aparecer também sobre fundos muted -->
     <div
-      class="ui-progress__track block w-full overflow-hidden rounded-full bg-surface-muted ring-1 ring-inset ring-border"
+      class="ui-progress__track block w-full overflow-hidden rounded-full bg-surface-muted ring-1 ring-inset ring-border-strong"
       :class="heightClasses[size]"
       v-bind="decorative ? { 'aria-hidden': 'true' } : ariaAttrs"
     >

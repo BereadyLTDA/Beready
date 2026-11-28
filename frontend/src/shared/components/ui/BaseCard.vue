@@ -88,7 +88,8 @@ const headerPad: Record<Padding, string> = {
   lg: 'px-4 pt-4 sm:px-8 sm:pt-8',
 }
 const footerPad: Record<Padding, string> = {
-  none: 'px-0',
+  // Mesmo com o corpo sem respiro (listas), os botões do rodapé não encostam na borda
+  none: 'px-4',
   sm: 'px-4',
   md: 'px-4 sm:px-6',
   lg: 'px-4 sm:px-8',

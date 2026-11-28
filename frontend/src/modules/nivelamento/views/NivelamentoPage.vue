@@ -94,16 +94,18 @@
           v-for="opcao in MODOS_NIVELAMENTO"
           :key="opcao.modo"
           :variant="modo === opcao.modo ? 'primary' : 'secondary'"
-          :icon-end="modo === opcao.modo ? 'check' : undefined"
           :aria-pressed="modo === opcao.modo"
           block
-          class="nivelamento__modo h-auto flex-col items-start py-3 text-start"
+          class="nivelamento__modo h-auto justify-between py-3 text-start"
           @click="modo = opcao.modo"
         >
-          <span class="block font-semibold">{{ $t(`nivelamento.modos.${opcao.modo}.nome`) }}</span>
-          <span class="block text-sm font-normal opacity-90">
-            {{ $t('nivelamento.modoDetalhe', { questoes: opcao.questoes, minutos: opcao.minutos }) }}
+          <span class="flex min-w-0 flex-col">
+            <span class="font-semibold">{{ $t(`nivelamento.modos.${opcao.modo}.nome`) }}</span>
+            <span class="text-sm font-normal opacity-90">
+              {{ $t('nivelamento.modoDetalhe', { questoes: opcao.questoes, minutos: opcao.minutos }) }}
+            </span>
           </span>
+          <BaseIcon name="check" class="size-5 shrink-0" :class="modo === opcao.modo ? '' : 'invisible'" aria-hidden="true" />
         </BaseButton>
       </div>
       <p class="mt-2 text-sm text-text-muted">{{ $t(`nivelamento.modos.${modo}.descricao`) }}</p>

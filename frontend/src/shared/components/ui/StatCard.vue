@@ -15,7 +15,7 @@
     </span>
     <div class="ui-stat__body min-w-0 flex-1">
       <p class="ui-stat__label text-sm text-text-muted">{{ label }}</p>
-      <p class="ui-stat__value text-2xl font-bold leading-tight text-text wrap-anywhere">{{ value }}</p>
+      <p class="ui-stat__value text-2xl font-bold leading-tight text-text break-words">{{ value }}</p>
       <p v-if="hint || $slots.hint" class="ui-stat__hint mt-1 text-xs text-text-muted">
         <slot name="hint">{{ hint }}</slot>
       </p>

@@ -5,7 +5,7 @@
       {{ $t('pronuncia.ouvirPronuncia') }}
     </BaseButton>
     <div class="ui-ouvir__velocidades flex flex-wrap items-center gap-1" role="group" :aria-labelledby="rotuloId">
-      <span :id="rotuloId" class="me-1 text-sm text-text-muted">{{ $t('pronuncia.velocidade') }}</span>
+      <span :id="rotuloId" class="me-1 basis-full text-sm text-text-muted sm:basis-auto">{{ $t('pronuncia.velocidade') }}</span>
       <BaseButton
         v-for="v in VELOCIDADES_FALA"
         :key="v"

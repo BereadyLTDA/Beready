@@ -39,8 +39,10 @@
                   :max="c.alvo"
                   :label="$t(`conquistas.itens.${c.codigo}.nome`)"
                   :value-text="$t('conquistas.andamento', { atual: c.atual, alvo: c.alvo })"
-                  show-label
                 />
+                <p v-if="!c.conquistada && c.alvo > 1" class="mt-1 text-xs tabular-nums text-text-muted" aria-hidden="true">
+                  {{ $t('conquistas.andamento', { atual: c.atual, alvo: c.alvo }) }}
+                </p>
               </div>
             </div>
           </BaseCard>

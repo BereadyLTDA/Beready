@@ -21,7 +21,7 @@
       </template>
     </PageHeader>
 
-    <div class="quiz-view__stats grid grid-cols-fill-56 gap-4">
+    <div class="quiz-view__stats grid grid-cols-fill-64 gap-4">
       <StatCard :label="$t('quizes.totalQuestoes')" :value="quiz.total_questoes || 0" icon="document" />
       <StatCard
         :label="$t('quizes.tempoLimiteLabel')"
