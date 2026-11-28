@@ -13,7 +13,8 @@ use Normalizer;
  * de responder). O chamador valida o acesso ao quiz antes.
  *
  * Resposta de uma questão: { questao_id, alternativa_id } (múltipla escolha) ou
- * { questao_id, resposta } (completar).
+ * { questao_id, resposta } (completar, ou múltipla escolha no modo escrita: a resposta digitada é
+ * comparada com o texto da alternativa certa).
  */
 class QuizTentativaService
 {
@@ -144,10 +145,23 @@ class QuizTentativaService
             return $item;
         }
 
+        $textoCorreto = null;
         foreach ($questao->alternativas as $alternativa) {
             if ($alternativa->correta) {
                 $item['alternativa_correta_id'] = (int) $alternativa->id;
+                $textoCorreto = (string) $alternativa->getAttribute('texto');
             }
+        }
+
+        // Modo escrita: sem alternativa escolhida, vale o texto digitado
+        if ($alternativaId === null && $texto !== null && $texto !== '') {
+            $item['resposta'] = $texto;
+            $item['respondida'] = true;
+            $item['resposta_esperada'] = $textoCorreto;
+            $item['correta'] = $textoCorreto !== null
+                && self::normalizarTexto($texto) === self::normalizarTexto($textoCorreto);
+
+            return $item;
         }
 
         $item['alternativa_id'] = $alternativaId;

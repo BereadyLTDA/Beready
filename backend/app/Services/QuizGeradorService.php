@@ -45,7 +45,7 @@ class QuizGeradorService
     }
 
     /**
-     * @param  array{quantidade?: mixed, nivel?: mixed, tag_id?: mixed, titulo?: mixed}  $data
+     * @param  array{quantidade?: mixed, nivel?: mixed, tag_id?: mixed, titulo?: mixed, modo_estudo?: mixed}  $data
      * @return array quiz criado, com as questões (com gabarito: o dono é quem gera)
      */
     public function gerar(int $usuarioId, array $data): array
@@ -106,7 +106,9 @@ class QuizGeradorService
         $questoes = array_map(fn ($flashcard) => $this->montarQuestao($flashcard, $versos), $selecionados);
         $normalizadas = $this->questoes->validarLista($questoes);
 
-        return DB::transaction(function () use ($usuarioId, $titulo, $nivel, $normalizadas) {
+        $modoEstudo = QuizService::modoEstudo($data['modo_estudo'] ?? null);
+
+        return DB::transaction(function () use ($usuarioId, $titulo, $nivel, $normalizadas, $modoEstudo) {
             $quiz = $this->quizes->create([
                 'usuario_id' => $usuarioId,
                 'titulo' => $titulo,
@@ -116,6 +118,7 @@ class QuizGeradorService
                 'nivel_dificuldade' => $nivel ?? User::dificuldadePadrao($usuarioId),
                 'total_questoes' => 0,
                 'publico' => false,
+                'modo_estudo' => $modoEstudo,
             ]);
 
             $this->questoes->inserirLista((int) $quiz['id'], $normalizadas);

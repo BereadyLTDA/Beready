@@ -31,7 +31,11 @@ class Quiz extends Model
         'total_questoes',
         'tempo_limite',
         'publico',
+        'modo_estudo',
     ];
+
+    /** Como o quiz é estudado (escolhido ao criar, pode ser trocado ao editar) */
+    public const MODOS_ESTUDO = ['alternativas', 'escrita', 'audio'];
 
     /**
      * @return array<string, string>

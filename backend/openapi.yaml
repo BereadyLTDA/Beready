@@ -5362,6 +5362,8 @@ components:
           type: string
         publico:
           type: boolean
+        modo_estudo:
+          $ref: '#/components/schemas/QuizModoEstudo'
         questoes:
           type: array
           items:
@@ -5471,9 +5473,18 @@ components:
                 type: integer
               resposta:
                 type: string
+    QuizModoEstudo:
+      type: string
+      description: 'Como o quiz é estudado: alternativas (múltipla escolha), escrita (digitar a resposta) ou audio (ouvir a pergunta)'
+      enum:
+        - alternativas
+        - escrita
+        - audio
     QuizGerarInput:
       type: object
       properties:
+        modo_estudo:
+          $ref: '#/components/schemas/QuizModoEstudo'
         nivel:
           type: string
         quantidade:
@@ -5509,6 +5520,8 @@ components:
                 type: string
         titulo:
           type: string
+        modo_estudo:
+          $ref: '#/components/schemas/QuizModoEstudo'
         total_questoes:
           type: integer
         usuario_id:

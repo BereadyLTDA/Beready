@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\ValidationException;
 use App\Models\Quiz;
 use App\Models\User;
 
@@ -12,7 +13,7 @@ class QuizService
      */
     private const CAMPOS_LISTAGEM = [
         'id', 'usuario_id', 'titulo', 'descricao', 'tipo_criacao', 'nivel_dificuldade',
-        'total_questoes', 'tempo_limite', 'publico', 'criado_em', 'atualizado_em',
+        'total_questoes', 'tempo_limite', 'publico', 'modo_estudo', 'criado_em', 'atualizado_em',
     ];
 
     /**
@@ -58,6 +59,7 @@ class QuizService
         // total_questoes é a contagem das questões, mantida pelo QuizQuestaoService
         $data['total_questoes'] = 0;
         $data['publico'] = ! empty($data['publico']);
+        $data['modo_estudo'] = self::modoEstudo($data['modo_estudo'] ?? null);
         unset($data['questoes']);
 
         return $this->create($data);
@@ -81,11 +83,31 @@ class QuizService
     public function updateQuiz(int $id, array $data): array
     {
         unset($data['usuario_id'], $data['total_questoes'], $data['questoes']);
+        if (array_key_exists('modo_estudo', $data)) {
+            $data['modo_estudo'] = self::modoEstudo($data['modo_estudo']);
+        }
 
         $quiz = Quiz::findOrFail($id);
         $quiz->fill($data)->saveOrFail();
 
         return $quiz->toArray();
+    }
+
+    /**
+     * Modo de estudo válido; vazio vira o padrão (alternativas).
+     */
+    public static function modoEstudo(mixed $modo): string
+    {
+        if ($modo === null || $modo === '') {
+            return 'alternativas';
+        }
+        if (! in_array($modo, Quiz::MODOS_ESTUDO, true)) {
+            throw new ValidationException('Modo de estudo inválido', [
+                'modo_estudo' => ['inList' => 'Use: '.implode(', ', Quiz::MODOS_ESTUDO)],
+            ]);
+        }
+
+        return $modo;
     }
 
     public function deleteQuiz(int $id): bool
