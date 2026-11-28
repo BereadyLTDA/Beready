@@ -21,8 +21,10 @@
     <BaseCard v-if="meta" as="section" class="dashboard__meta mb-4" :aria-label="$t('meta.titulo')">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="min-w-0 flex-1 basis-64">
-          <p class="text-sm font-semibold text-text">
-            {{ meta.feitos_hoje >= meta.meta ? $t('meta.batida') : $t('meta.titulo') }}
+          <!-- Título e andamento visíveis uma vez; a barra só repete o rótulo para leitores de tela -->
+          <p class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+            <span class="font-semibold text-text">{{ meta.feitos_hoje >= meta.meta ? $t('meta.batida') : $t('meta.titulo') }}</span>
+            <span class="tabular-nums text-text-muted" aria-hidden="true">{{ $t('meta.andamento', { feitos: meta.feitos_hoje, meta: meta.meta }) }}</span>
           </p>
           <BaseProgress
             class="mt-2"
@@ -31,7 +33,6 @@
             :label="$t('meta.titulo')"
             :value-text="$t('meta.andamento', { feitos: meta.feitos_hoje, meta: meta.meta })"
             :variant="meta.feitos_hoje >= meta.meta ? 'success' : 'primary'"
-            show-label
           />
         </div>
         <BaseButton v-if="meta.feitos_hoje < meta.meta" to="/flashcards/revisao" icon="refresh" size="sm">{{ $t('meta.revisar') }}</BaseButton>
