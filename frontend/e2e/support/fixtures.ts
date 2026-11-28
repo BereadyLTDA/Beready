@@ -34,6 +34,8 @@ export const blockExternal = async (page: Page): Promise<void> => {
 export const test = base.extend<{ api: ApiMock }>({
   api: async ({ page }, use) => {
     await blockExternal(page)
+    // O app só tenta reidratar a sessão se o navegador tiver a marca de sessão (stores/auth.ts)
+    await page.addInitScript(() => localStorage.setItem('beready:sessao', '1'))
     const api = new ApiMock(page)
     await api.install()
     await use(api)

@@ -32,6 +32,28 @@ export interface LogoutOptions {
  * O access token vive somente em memória. Após um reload, `init()` reidrata a
  * sessão via POST /auth/refresh (cookie httpOnly enviado pelo navegador).
  */
+/**
+ * Marca (sem dado sensível) de que este navegador tem uma sessão: sem ela, o boot nem tenta
+ * POST /auth/refresh. Evita um 401 e uma ida ao servidor em toda visita anônima (o token
+ * continua só no cookie httpOnly).
+ */
+const MARCA_SESSAO = 'beready:sessao'
+const marcarSessao = (ativa: boolean): void => {
+  try {
+    if (ativa) localStorage.setItem(MARCA_SESSAO, '1')
+    else localStorage.removeItem(MARCA_SESSAO)
+  } catch {
+    // Sem armazenamento: o boot sempre tenta o refresh (comportamento antigo)
+  }
+}
+const temMarcaSessao = (): boolean => {
+  try {
+    return localStorage.getItem(MARCA_SESSAO) !== null
+  } catch {
+    return true
+  }
+}
+
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const accessToken = ref<string | null>(null)
@@ -64,6 +86,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   const clearSession = (): void => {
+    marcarSessao(false)
     user.value = null
     accessToken.value = null
     userContextPromise = null
@@ -73,6 +96,7 @@ export const useAuthStore = defineStore('auth', () => {
   const startSession = async (data: LoginResponseData): Promise<void> => {
     accessToken.value = data.tokens.access_token
     user.value = data.user
+    marcarSessao(true)
     await loadUserContext()
   }
 
@@ -133,6 +157,7 @@ export const useAuthStore = defineStore('auth', () => {
             return false
           }
           accessToken.value = data.access_token
+          marcarSessao(true)
           if (data.user) {
             user.value = data.user
           } else {
@@ -156,7 +181,8 @@ export const useAuthStore = defineStore('auth', () => {
     if (!initPromise) {
       initPromise = (async () => {
         try {
-          const ok = await refresh()
+          // Visitante sem sessão neste navegador: não há cookie para renovar
+          const ok = temMarcaSessao() ? await refresh() : false
           if (ok) {
             // Permissões e assinatura carregam em paralelo com a primeira tela (o menu e o
             // dashboard não dependem delas). Rotas com meta.permission aguardam waitUserContext().
@@ -201,7 +227,7 @@ export const useAuthStore = defineStore('auth', () => {
   const changeLanguage = async (value: string): Promise<boolean> => {
     const locale = toAppLocale(value)
     if (!locale) return false
-    setLocale(locale)
+    await setLocale(locale)
 
     const current = user.value
     if (!current?.id) return true

@@ -27,7 +27,7 @@ export function useLogin() {
     },
   }
 
-  const { carregar: loadRecaptcha, gerarToken } = useRecaptcha()
+  const { carregarQuandoInteragir, gerarToken } = useRecaptcha()
   const getRecaptchaToken = () => gerarToken('login')
 
   // Senha certa, mas o e-mail ainda não foi confirmado: mostra o reenvio do link
@@ -92,7 +92,7 @@ export function useLogin() {
   }
 
   onMounted(() => {
-    loadRecaptcha()
+    carregarQuandoInteragir()
 
     // Erro devolvido pelo backend no fluxo social (/login?error=social_auth_failed)
     if (route.query.error === 'social_auth_failed') {

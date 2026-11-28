@@ -137,8 +137,8 @@ export function useRegister() {
     return valid
   }
 
-  const { carregar: carregarRecaptcha, gerarToken } = useRecaptcha()
-  onMounted(carregarRecaptcha)
+  const { carregarQuandoInteragir, gerarToken } = useRecaptcha()
+  onMounted(carregarQuandoInteragir)
 
   // E-mail para onde foi o link de confirmação (preenchido depois do cadastro)
   const emailEnviado = ref('')
