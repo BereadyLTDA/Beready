@@ -15,6 +15,7 @@ use App\Models\PronunciaTentativa;
 use App\Models\Quiz;
 use App\Models\QuizQuestao;
 use App\Models\RespostaUsuario;
+use App\Models\SessaoEstudo;
 use App\Models\Tag;
 use App\Models\Traducao;
 use App\Models\User;
@@ -53,6 +54,7 @@ class DadosPessoaisService
             'imagens_geradas' => ImagemGerada::whereIn('prompt_id', $promptIds)->orderBy('id')->get()->toArray(),
             'respostas' => RespostaUsuario::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'pronuncia_tentativas' => PronunciaTentativa::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
+            'sessoes_estudo' => SessaoEstudo::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'conquistas' => ConquistaUsuario::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'nivelamentos' => Nivelamento::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             // Sem payment_id e stripe_subscription_id: são identificadores internos do Stripe

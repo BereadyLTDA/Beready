@@ -7,6 +7,7 @@ use App\Models\ProgressoUsuario;
 use App\Models\PronunciaTentativa;
 use App\Models\Quiz;
 use App\Models\RespostaUsuario;
+use App\Models\SessaoEstudo;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -112,15 +113,23 @@ class ProgressoService
     /**
      * @return array<string, mixed>
      */
-    public function incrementarTempo(int $usuarioId, int $segundos): array
+    public function incrementarTempo(int $usuarioId, int $segundos, ?string $atividade = null): array
     {
         if ($segundos <= 0) {
             throw new \InvalidArgumentException('Dados inválidos para incrementar tempo de estudo');
         }
 
         $this->ensureExists($usuarioId);
-        ProgressoUsuario::where('usuario_id', $usuarioId)
-            ->update(['tempo_total_estudo' => DB::raw('tempo_total_estudo + '.$segundos)]);
+        DB::transaction(function () use ($usuarioId, $segundos, $atividade) {
+            ProgressoUsuario::where('usuario_id', $usuarioId)
+                ->update(['tempo_total_estudo' => DB::raw('tempo_total_estudo + '.$segundos)]);
+            // Cada trecho fica guardado com a data, para o gráfico de tempo por semana
+            SessaoEstudo::create([
+                'usuario_id' => $usuarioId,
+                'segundos' => $segundos,
+                'atividade' => in_array($atividade, SessaoEstudo::ATIVIDADES, true) ? $atividade : null,
+            ]);
+        });
 
         return $this->find($usuarioId)->toArray();
     }
@@ -132,6 +141,7 @@ class ProgressoService
      *     revisoes_por_dia: list<array{dia: string, total: int}>,
      *     acertos_por_semana: list<array{semana: string, total: int, corretas: int, taxa: int}>,
      *     pronuncia_por_semana: list<array{semana: string, tentativas: int, media: int}>,
+     *     tempo_por_semana: list<array{semana: string, minutos: int}>,
      *     distribuicao_cards: array{novos: int, aprendendo: int, dominados: int}
      * }
      */
@@ -179,6 +189,17 @@ class ProgressoService
             }
         }
 
+        $segundosPorSemana = array_fill_keys(array_keys($porSemana), 0);
+        $sessoes = SessaoEstudo::where('usuario_id', $usuarioId)
+            ->where('criado_em', '>=', $inicioSemanas)
+            ->get(['segundos', 'criado_em']);
+        foreach ($sessoes as $sessao) {
+            $semana = Carbon::parse($sessao->getAttribute('criado_em'))->startOfWeek()->toDateString();
+            if (isset($segundosPorSemana[$semana])) {
+                $segundosPorSemana[$semana] += (int) $sessao->getAttribute('segundos');
+            }
+        }
+
         // Pelo intervalo da repetição espaçada: nunca revisado, aprendendo, ou com intervalo longo
         $cards = Flashcard::where('usuario_id', $usuarioId);
 
@@ -195,6 +216,10 @@ class ProgressoService
                 'tentativas' => count($notas),
                 'media' => $notas ? (int) round(array_sum($notas) / count($notas)) : 0,
             ], array_keys($pronuncia), $pronuncia),
+            'tempo_por_semana' => array_map(fn ($semana, $segundos) => [
+                'semana' => $semana,
+                'minutos' => (int) round($segundos / 60),
+            ], array_keys($segundosPorSemana), $segundosPorSemana),
             'distribuicao_cards' => [
                 'novos' => (clone $cards)->where(fn ($q) => $q->whereNull('repeticoes')->orWhere('repeticoes', 0))->count(),
                 'aprendendo' => (clone $cards)->where('repeticoes', '>', 0)->where(fn ($q) => $q->whereNull('intervalo_dias')->orWhere('intervalo_dias', '<', self::DIAS_DOMINADO))->count(),

@@ -54,7 +54,7 @@ class ProgressoController extends Controller
         }
     }
 
-    // POST /progresso/incrementar-tempo  { segundos }
+    // POST /progresso/incrementar-tempo  { segundos, atividade? }
     public function incrementarTempo(Request $request): JsonResponse
     {
         $data = $this->requestData($request);
@@ -65,7 +65,11 @@ class ProgressoController extends Controller
         }
 
         try {
-            $progresso = $this->service->incrementarTempo($this->currentUserId(), $segundos);
+            $progresso = $this->service->incrementarTempo(
+                $this->currentUserId(),
+                $segundos,
+                isset($data['atividade']) ? (string) $data['atividade'] : null,
+            );
 
             return $this->jsonSuccess($progresso, 'Tempo de estudo atualizado com sucesso');
         } catch (\Exception $e) {

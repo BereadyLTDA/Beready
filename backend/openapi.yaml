@@ -3382,8 +3382,26 @@ paths:
   /progresso/incrementar-tempo:
     post:
       operationId: progressoIncrementarTempo
+      summary: Soma o tempo de um trecho de estudo ao total e guarda o trecho com a data
       tags:
         - Progresso
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - segundos
+              properties:
+                segundos:
+                  type: integer
+                  minimum: 1
+                atividade:
+                  type: string
+                  enum:
+                    - flashcards
+                    - quiz
+                    - pronuncia
       responses:
         200:
           description: 'Sucesso (sem cobertura de teste de contrato: `data` ainda não está detalhado)'
@@ -4347,6 +4365,7 @@ components:
         - revisoes_por_dia
         - acertos_por_semana
         - pronuncia_por_semana
+        - tempo_por_semana
         - distribuicao_cards
       properties:
         revisoes_por_dia:
@@ -4398,6 +4417,20 @@ components:
               tentativas:
                 type: integer
               media:
+                type: integer
+        tempo_por_semana:
+          type: array
+          description: Minutos de estudo (flashcards, quizzes e pronúncia) nas últimas 12 semanas
+          items:
+            type: object
+            required:
+              - semana
+              - minutos
+            properties:
+              semana:
+                type: string
+                format: date
+              minutos:
                 type: integer
         distribuicao_cards:
           type: object

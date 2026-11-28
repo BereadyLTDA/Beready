@@ -29,6 +29,7 @@ class PreferenciaUsuario extends Model
         'preferencia_dificuldade',
         'meta_diaria_minutos',
         'meta_diaria_cards',
+        'sotaque',
     ];
 
     /**
