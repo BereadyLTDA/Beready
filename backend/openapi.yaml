@@ -2975,6 +2975,19 @@ paths:
       summary: Começa (ou continua) o teste de nivelamento e devolve a questão atual
       tags:
         - Nivelamento
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                modo:
+                  type: string
+                  description: 'Tamanho do teste: rapido (15), moderado (30) ou completo (50). Ignorado se já houver um em andamento.'
+                  enum:
+                    - rapido
+                    - moderado
+                    - completo
       responses:
         200:
           description: Estado do teste
@@ -2996,7 +3009,7 @@ paths:
                   data:
                     $ref: '#/components/schemas/NivelamentoEstado'
         default:
-          description: 'Erro (409 se concluiu há menos de 30 dias)'
+          description: 'Erro (409 se concluiu há menos do prazo para refazer; 422 com modo inválido)'
           content:
             application/json:
               schema:
@@ -3043,16 +3056,56 @@ paths:
                   message:
                     type: string
                   data:
+                    $ref: '#/components/schemas/NivelamentoEstado'
+        default:
+          description: 'Erro (4xx/5xx)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  '/nivelamento/{id}/voltar':
+    post:
+      operationId: nivelamentoVoltar
+      summary: Desfaz a última resposta e volta para a questão dela; o caminho adaptativo é refeito
+      tags:
+        - Nivelamento
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Estado do teste na questão anterior
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
                     allOf:
                       - $ref: '#/components/schemas/NivelamentoEstado'
                       - type: object
                         required:
-                          - correta
+                          - alternativa_anterior
                         properties:
-                          correta:
-                            type: boolean
+                          alternativa_anterior:
+                            type: integer
+                            nullable: true
+                            description: Alternativa que o aluno tinha marcado na questão
         default:
-          description: 'Erro (4xx/5xx)'
+          description: 'Erro (422 na primeira questão ou com o teste concluído)'
           content:
             application/json:
               schema:
@@ -4167,15 +4220,21 @@ components:
       type: object
       required:
         - id
+        - modo
         - concluido
         - respondidas
         - total
+        - pode_voltar
         - questao
         - resultado
       properties:
         id:
           type: integer
+        modo:
+          $ref: '#/components/schemas/NivelamentoModo'
         concluido:
+          type: boolean
+        pode_voltar:
           type: boolean
         respondidas:
           type: integer
@@ -4202,26 +4261,72 @@ components:
           allOf:
             - $ref: '#/components/schemas/NivelamentoResultado'
           nullable: true
+    NivelCefr:
+      type: string
+      description: Nível do Quadro Europeu Comum de Referência
+      enum:
+        - A1
+        - A2
+        - B1
+        - B2
+        - C1
+        - C2
+    NivelamentoModo:
+      type: string
+      enum:
+        - rapido
+        - moderado
+        - completo
     NivelamentoResultado:
       type: object
       required:
         - nivel
         - nivel_ingles
+        - modo
         - acertos
         - total
         - concluido_em
         - pode_refazer_em
+        - historico
       properties:
         nivel:
-          type: string
-          enum:
-            - A1
-            - A2
-            - B1
-            - B2
-            - C1
+          $ref: '#/components/schemas/NivelCefr'
+        modo:
+          $ref: '#/components/schemas/NivelamentoModo'
+        historico:
+          type: array
+          description: Testes concluídos (até 10), do mais antigo para o mais recente
+          items:
+            type: object
+            required:
+              - nivel
+              - modo
+              - concluido_em
+            properties:
+              nivel:
+                $ref: '#/components/schemas/NivelCefr'
+              modo:
+                $ref: '#/components/schemas/NivelamentoModo'
+              concluido_em:
+                type: string
+                format: date-time
         nivel_ingles:
           type: string
+        nivel_cefr:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          nullable: true
+        nivel_origem:
+          type: string
+          nullable: true
+          description: 'autodeclarado (cadastro ou perfil) ou teste (nivelamento)'
+          enum:
+            - autodeclarado
+            - teste
+            - null
+        nivel_atualizado_em:
+          type: string
+          nullable: true
           enum:
             - iniciante
             - intermediario
@@ -4982,6 +5087,21 @@ components:
               type: string
             nivel_ingles:
               type: string
+            nivel_cefr:
+              allOf:
+                - $ref: '#/components/schemas/NivelCefr'
+              nullable: true
+            nivel_origem:
+              type: string
+              nullable: true
+              description: 'autodeclarado (cadastro ou perfil) ou teste (nivelamento)'
+              enum:
+                - autodeclarado
+                - teste
+                - null
+            nivel_atualizado_em:
+              type: string
+              nullable: true
             nome:
               type: string
             objetivos_aprendizado:
@@ -5541,6 +5661,21 @@ components:
               type: string
             nivel_ingles:
               type: string
+            nivel_cefr:
+              allOf:
+                - $ref: '#/components/schemas/NivelCefr'
+              nullable: true
+            nivel_origem:
+              type: string
+              nullable: true
+              description: 'autodeclarado (cadastro ou perfil) ou teste (nivelamento)'
+              enum:
+                - autodeclarado
+                - teste
+                - null
+            nivel_atualizado_em:
+              type: string
+              nullable: true
             nome:
               type: string
             objetivos_aprendizado:
@@ -5561,6 +5696,10 @@ components:
     RegisterInput:
       type: object
       properties:
+        nivel_cefr:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          description: Nível autodeclarado; o teste de nivelamento o substitui
         aceite_termos:
           type: boolean
           description: Aceite obrigatório dos termos de uso e da política de privacidade
@@ -5761,6 +5900,21 @@ components:
           type: string
         nivel_ingles:
           type: string
+        nivel_cefr:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          nullable: true
+        nivel_origem:
+          type: string
+          nullable: true
+          description: 'autodeclarado (cadastro ou perfil) ou teste (nivelamento)'
+          enum:
+            - autodeclarado
+            - teste
+            - null
+        nivel_atualizado_em:
+          type: string
+          nullable: true
         nome:
           type: string
         objetivos_aprendizado:
@@ -5781,6 +5935,10 @@ components:
     UserUpdateInput:
       type: object
       properties:
+        nivel_cefr:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          description: Nível autodeclarado; o teste de nivelamento o substitui
         nome:
           type: string
         email:

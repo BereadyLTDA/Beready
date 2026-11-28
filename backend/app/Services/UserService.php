@@ -13,6 +13,7 @@ use App\Mail\RecuperarSenha;
 use App\Mail\VerificarEmail;
 use App\Models\Tag;
 use App\Models\User;
+use App\Support\NivelCefr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -42,6 +43,9 @@ class UserService
         'status',
         'telefone',
         'nivel_ingles',
+        'nivel_cefr',
+        'nivel_origem',
+        'nivel_atualizado_em',
         'idioma_preferido',
         'objetivos_aprendizado',
         'foto_perfil',
@@ -79,6 +83,7 @@ class UserService
         }
 
         $user = new User(array_intersect_key($data, array_flip(self::EDITABLE_FIELDS)));
+        $this->declararNivel($user, $data);
         // Campos protegidos (fora do $fillable): atribuídos só aqui
         $user->forceFill([
             'senha_hash' => password_hash((string) $data['senha'], PASSWORD_DEFAULT),
@@ -215,6 +220,7 @@ class UserService
         }
 
         $user->fill(array_intersect_key($data, array_flip(self::EDITABLE_FIELDS)));
+        $this->declararNivel($user, $data);
         if ($protected) {
             $user->forceFill($protected);
         }
@@ -392,6 +398,34 @@ class UserService
     /**
      * E-mail em minúsculas e com formato válido (o banco compara com lower(email)).
      */
+    /**
+     * Nível do CEFR informado pelo próprio aluno (cadastro ou perfil). Vira a origem
+     * "autodeclarado" até o próximo teste de nivelamento; a dificuldade usada no resto do app
+     * (nivel_ingles) acompanha. Sem nivel_cefr nos dados, nada muda.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function declararNivel(User $user, array $data): void
+    {
+        if (! array_key_exists('nivel_cefr', $data) || $data['nivel_cefr'] === null || $data['nivel_cefr'] === '') {
+            return;
+        }
+        $nivel = $data['nivel_cefr'];
+        if (! NivelCefr::valido($nivel)) {
+            throw new ValidationException('Nível de inglês inválido', ['nivel_cefr' => ['inList' => 'Use A1, A2, B1, B2, C1 ou C2']]);
+        }
+        if ($nivel === $user->getAttribute('nivel_cefr')) {
+            return;
+        }
+
+        $user->forceFill([
+            'nivel_cefr' => $nivel,
+            'nivel_origem' => NivelCefr::ORIGEM_AUTODECLARADO,
+            'nivel_atualizado_em' => now(),
+            'nivel_ingles' => NivelCefr::paraNivelIngles((string) $nivel),
+        ]);
+    }
+
     private function validarEmail(string $email): string
     {
         $email = mb_strtolower(trim($email));

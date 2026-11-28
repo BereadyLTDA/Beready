@@ -289,7 +289,7 @@ class UsersController extends Controller
         }
 
         $data = $this->requestData($request);
-        $editable = array_intersect_key($data, array_flip([...UserService::EDITABLE_FIELDS, 'senha', 'senha_atual']));
+        $editable = array_intersect_key($data, array_flip([...UserService::EDITABLE_FIELDS, 'nivel_cefr', 'senha', 'senha_atual']));
         $protected = [];
 
         if ($this->isAdmin()) {

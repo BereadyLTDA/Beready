@@ -7,46 +7,59 @@ use App\Exceptions\ValidationException;
 use App\Models\Nivelamento;
 use App\Models\NivelamentoQuestao;
 use App\Models\User;
+use App\Support\NivelCefr;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Teste de nivelamento adaptativo: começa no B1, sobe um nível depois de 2 acertos seguidos e desce
- * depois de 2 erros seguidos. Termina em TOTAL_QUESTOES; o nível em que o aluno está é o resultado.
+ * Teste de nivelamento adaptativo (CEFR, A1 a C2): começa no nível que o aluno declarou (ou no B1),
+ * sobe um nível depois de 2 acertos seguidos e desce depois de 2 erros seguidos. Termina no total
+ * de questões do modo escolhido; o nível em que o aluno está é o resultado.
+ *
+ * O aluno pode voltar: a última resposta é desfeita, a questão volta a ser a atual e o caminho
+ * adaptativo é refeito a partir das respostas que sobraram. Por isso a resposta nunca diz se o
+ * aluno acertou: com o voltar, isso permitiria corrigir os erros.
+ *
  * Toda a correção é feita aqui: a alternativa correta nunca vai para o navegador.
  */
 class NivelamentoService
 {
-    public const NIVEIS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+    public const NIVEIS = NivelCefr::NIVEIS;
 
     public const NIVEL_INICIAL = 'B1';
 
-    public const TOTAL_QUESTOES = 12;
+    /** Modo => número de questões */
+    public const MODOS = [
+        'rapido' => 15,
+        'moderado' => 30,
+        'completo' => 50,
+    ];
+
+    public const MODO_PADRAO = 'rapido';
 
     public const SEGUIDAS_PARA_MUDAR = 2;
 
     /** Padrão; o valor efetivo vem de NIVELAMENTO_DIAS_PARA_REFAZER (ver diasParaRefazer) */
     public const DIAS_PARA_REFAZER = 30;
 
-    /** Nível do CEFR => nível usado no resto do app (users.nivel_ingles) */
-    public const PARA_NIVEL_INGLES = [
-        'A1' => 'iniciante',
-        'A2' => 'iniciante',
-        'B1' => 'intermediario',
-        'B2' => 'intermediario',
-        'C1' => 'avancado',
-    ];
+    /** Quantos testes anteriores o resultado traz, para mostrar a evolução */
+    private const HISTORICO = 10;
 
     /**
-     * Começa um teste, ou continua o que estiver em andamento.
+     * Começa um teste, ou continua o que estiver em andamento (aí o modo pedido é ignorado).
      *
      * @return array<string, mixed>
      */
-    public function iniciar(int $usuarioId): array
+    public function iniciar(int $usuarioId, mixed $modo = null): array
     {
         $emAndamento = Nivelamento::where('usuario_id', $usuarioId)->whereNull('concluido_em')->latest('iniciado_em')->first();
         if ($emAndamento) {
             return $this->estado($emAndamento);
+        }
+
+        $modo = $modo === null || $modo === '' ? self::MODO_PADRAO : $modo;
+        if (! is_string($modo) || ! isset(self::MODOS[$modo])) {
+            throw new ValidationException('Escolha o tipo de teste', ['modo' => ['inList' => 'Use rapido, moderado ou completo']]);
         }
 
         $ultimo = $this->ultimoConcluido($usuarioId);
@@ -55,8 +68,18 @@ class NivelamentoService
             throw new NivelamentoBloqueadoException('Você poderá refazer o teste a partir de '.$quando->format('d/m/Y').'.');
         }
 
-        $nivelamento = Nivelamento::create(['usuario_id' => $usuarioId, 'nivel_atual' => self::NIVEL_INICIAL]);
-        $nivelamento->forceFill(['respostas' => [], 'questao_atual_id' => $this->sortearQuestao(self::NIVEL_INICIAL, [])])->saveOrFail();
+        // Começa no nível que o aluno tem (declarado ou do último teste): chega mais rápido ao dele
+        $declarado = User::whereKey($usuarioId)->value('nivel_cefr');
+        $inicial = NivelCefr::valido($declarado) ? (string) $declarado : self::NIVEL_INICIAL;
+
+        $nivelamento = Nivelamento::create(['usuario_id' => $usuarioId, 'nivel_atual' => $inicial]);
+        $nivelamento->forceFill([
+            'modo' => $modo,
+            'total_questoes' => self::MODOS[$modo],
+            'nivel_inicial' => $inicial,
+            'respostas' => [],
+            'questao_atual_id' => $this->sortearQuestao($inicial, []),
+        ])->saveOrFail();
 
         return $this->estado($nivelamento);
     }
@@ -69,13 +92,7 @@ class NivelamentoService
     public function responder(int $usuarioId, int $nivelamentoId, mixed $alternativa): array
     {
         return DB::transaction(function () use ($usuarioId, $nivelamentoId, $alternativa) {
-            $nivelamento = Nivelamento::where('usuario_id', $usuarioId)->whereKey($nivelamentoId)->lockForUpdate()->first();
-            if (! $nivelamento) {
-                throw new ModelNotFoundException;
-            }
-            if ($nivelamento->getAttribute('concluido_em') !== null) {
-                throw new ValidationException('Este teste já foi concluído', ['nivelamento' => ['concluido' => 'Teste concluído']]);
-            }
+            $nivelamento = $this->emAndamento($usuarioId, $nivelamentoId);
 
             $questao = NivelamentoQuestao::findOrFail((int) $nivelamento->getAttribute('questao_atual_id'));
             $opcoes = count((array) $questao->getAttribute('alternativas'));
@@ -86,7 +103,12 @@ class NivelamentoService
             $correta = (int) $alternativa === (int) $questao->getAttribute('correta');
             $nivel = (string) $nivelamento->getAttribute('nivel_atual');
             $respostas = (array) $nivelamento->getAttribute('respostas');
-            $respostas[] = ['questao_id' => (int) $questao->getKey(), 'nivel' => $nivel, 'correta' => $correta];
+            $respostas[] = [
+                'questao_id' => (int) $questao->getKey(),
+                'nivel' => $nivel,
+                'alternativa' => (int) $alternativa,
+                'correta' => $correta,
+            ];
 
             [$nivel, $acertos, $erros] = $this->proximoNivel(
                 $nivel,
@@ -102,31 +124,76 @@ class NivelamentoService
                 'respostas' => $respostas,
             ]);
 
-            if (count($respostas) >= self::TOTAL_QUESTOES) {
+            if (count($respostas) >= (int) $nivelamento->getAttribute('total_questoes')) {
                 $nivelamento->forceFill([
                     'nivel_resultado' => $nivel,
                     'concluido_em' => now(),
                     'questao_atual_id' => null,
                 ])->saveOrFail();
-                // O resultado vira o nível do aluno no resto do app
-                User::whereKey($usuarioId)->update(['nivel_ingles' => self::PARA_NIVEL_INGLES[$nivel]]);
+                // O resultado substitui o nível que o aluno tinha declarado
+                User::whereKey($usuarioId)->update([
+                    'nivel_cefr' => $nivel,
+                    'nivel_origem' => NivelCefr::ORIGEM_TESTE,
+                    'nivel_atualizado_em' => now(),
+                    'nivel_ingles' => NivelCefr::paraNivelIngles($nivel),
+                ]);
             } else {
-                $jaFeitas = array_column($respostas, 'questao_id');
-                $nivelamento->forceFill(['questao_atual_id' => $this->sortearQuestao($nivel, $jaFeitas)])->saveOrFail();
+                $nivelamento->forceFill(['questao_atual_id' => $this->sortearQuestao($nivel, $this->jaFeitas($respostas))])->saveOrFail();
             }
 
-            return ['correta' => $correta] + $this->estado($nivelamento);
+            return $this->estado($nivelamento);
         });
     }
 
     /**
-     * Último resultado e quando dá para refazer (null se nunca concluiu).
+     * Desfaz a última resposta: a questão dela volta a ser a atual (com a alternativa que o aluno
+     * tinha marcado) e o nível é recalculado a partir das respostas que sobraram.
+     *
+     * @return array<string, mixed>
+     */
+    public function voltar(int $usuarioId, int $nivelamentoId): array
+    {
+        return DB::transaction(function () use ($usuarioId, $nivelamentoId) {
+            $nivelamento = $this->emAndamento($usuarioId, $nivelamentoId);
+
+            $respostas = (array) $nivelamento->getAttribute('respostas');
+            $desfeita = array_pop($respostas);
+            if ($desfeita === null) {
+                throw new ValidationException('Esta já é a primeira questão', ['nivelamento' => ['inicio' => 'Não há questão anterior']]);
+            }
+
+            $nivel = (string) $nivelamento->getAttribute('nivel_inicial');
+            $acertos = $erros = 0;
+            foreach ($respostas as $r) {
+                [$nivel, $acertos, $erros] = $this->proximoNivel($nivel, ! empty($r['correta']), $acertos, $erros);
+            }
+
+            $nivelamento->forceFill([
+                'nivel_atual' => $nivel,
+                'acertos_seguidos' => $acertos,
+                'erros_seguidos' => $erros,
+                'respostas' => $respostas,
+                'questao_atual_id' => (int) $desfeita['questao_id'],
+            ])->saveOrFail();
+
+            return ['alternativa_anterior' => isset($desfeita['alternativa']) ? (int) $desfeita['alternativa'] : null]
+                + $this->estado($nivelamento);
+        });
+    }
+
+    /**
+     * Último resultado, quando dá para refazer e os testes anteriores (null se nunca concluiu).
      *
      * @return array<string, mixed>|null
      */
     public function resultado(int $usuarioId): ?array
     {
-        $ultimo = $this->ultimoConcluido($usuarioId);
+        $concluidos = Nivelamento::where('usuario_id', $usuarioId)
+            ->whereNotNull('concluido_em')
+            ->latest('concluido_em')
+            ->limit(self::HISTORICO)
+            ->get();
+        $ultimo = $concluidos->first();
         if (! $ultimo) {
             return null;
         }
@@ -136,11 +203,18 @@ class NivelamentoService
 
         return [
             'nivel' => $nivel,
-            'nivel_ingles' => self::PARA_NIVEL_INGLES[$nivel],
+            'nivel_ingles' => NivelCefr::paraNivelIngles($nivel),
+            'modo' => (string) $ultimo->getAttribute('modo'),
             'acertos' => count(array_filter($respostas, fn ($r) => ! empty($r['correta']))),
             'total' => count($respostas),
             'concluido_em' => $ultimo->getAttribute('concluido_em')->toAtomString(),
             'pode_refazer_em' => $ultimo->getAttribute('concluido_em')->addDays($this->diasParaRefazer())->toAtomString(),
+            // Do mais antigo para o mais recente, para mostrar a evolução
+            'historico' => $concluidos->reverse()->values()->map(fn (Nivelamento $n) => [
+                'nivel' => (string) $n->getAttribute('nivel_resultado'),
+                'modo' => (string) $n->getAttribute('modo'),
+                'concluido_em' => $n->getAttribute('concluido_em')->toAtomString(),
+            ])->all(),
         ];
     }
 
@@ -169,6 +243,19 @@ class NivelamentoService
         return [$nivel, $acertosSeguidos, $errosSeguidos];
     }
 
+    private function emAndamento(int $usuarioId, int $nivelamentoId): Nivelamento
+    {
+        $nivelamento = Nivelamento::where('usuario_id', $usuarioId)->whereKey($nivelamentoId)->lockForUpdate()->first();
+        if (! $nivelamento) {
+            throw new ModelNotFoundException;
+        }
+        if ($nivelamento->getAttribute('concluido_em') !== null) {
+            throw new ValidationException('Este teste já foi concluído', ['nivelamento' => ['concluido' => 'Teste concluído']]);
+        }
+
+        return $nivelamento;
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -180,9 +267,11 @@ class NivelamentoService
 
         return [
             'id' => (int) $nivelamento->getKey(),
+            'modo' => (string) $nivelamento->getAttribute('modo'),
             'concluido' => $concluido,
             'respondidas' => $respondidas,
-            'total' => self::TOTAL_QUESTOES,
+            'total' => (int) $nivelamento->getAttribute('total_questoes'),
+            'pode_voltar' => ! $concluido && $respondidas > 0,
             // Sem "correta" e sem o nível: o aluno não sabe em que nível está até o fim
             'questao' => $questao ? [
                 'id' => (int) $questao->getKey(),
@@ -191,6 +280,15 @@ class NivelamentoService
             ] : null,
             'resultado' => $concluido ? $this->resultado((int) $nivelamento->getAttribute('usuario_id')) : null,
         ];
+    }
+
+    /**
+     * @param  array<int, mixed>  $respostas
+     * @return list<int>
+     */
+    private function jaFeitas(array $respostas): array
+    {
+        return array_map('intval', array_column($respostas, 'questao_id'));
     }
 
     /**

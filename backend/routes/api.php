@@ -177,6 +177,7 @@ Route::middleware('jwt')->group(function () use ($id, $uuid, $crud) {
     // Teste de nivelamento adaptativo
     Route::post('/nivelamento/iniciar', [NivelamentoController::class, 'iniciar']);
     Route::post('/nivelamento/{id}/responder', [NivelamentoController::class, 'responder'])->where('id', $id);
+    Route::post('/nivelamento/{id}/voltar', [NivelamentoController::class, 'voltar'])->where('id', $id);
     Route::get('/nivelamento/resultado', [NivelamentoController::class, 'resultado']);
 
     // Gamificação: conquistas e meta diária

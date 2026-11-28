@@ -52,6 +52,16 @@ class User extends Model
     ];
 
     /**
+     * Dificuldade padrão do que o aluno cria (flashcards, quizzes): a do nível de inglês dele.
+     */
+    public static function dificuldadePadrao(int $id): string
+    {
+        $nivel = static::whereKey($id)->value('nivel_ingles');
+
+        return in_array($nivel, ['iniciante', 'intermediario', 'avancado'], true) ? (string) $nivel : 'iniciante';
+    }
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array
@@ -64,6 +74,7 @@ class User extends Model
             'reset_token_expires' => 'datetime',
             'email_verificado_em' => 'datetime',
             'verificacao_token_expira' => 'datetime',
+            'nivel_atualizado_em' => 'datetime',
         ];
     }
 

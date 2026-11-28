@@ -10,11 +10,11 @@ class NivelamentoController extends Controller
 {
     public function __construct(private NivelamentoService $service) {}
 
-    // POST /nivelamento/iniciar — começa (ou continua) o teste e devolve a questão atual
-    public function iniciar(): JsonResponse
+    // POST /nivelamento/iniciar  { modo? } — começa (ou continua) o teste e devolve a questão atual
+    public function iniciar(Request $request): JsonResponse
     {
         try {
-            return $this->jsonSuccess($this->service->iniciar($this->currentUserId()));
+            return $this->jsonSuccess($this->service->iniciar($this->currentUserId(), $this->requestData($request)['modo'] ?? null));
         } catch (\Exception $e) {
             return $this->errorResponse($e, 'Erro ao iniciar o teste de nivelamento');
         }
@@ -31,6 +31,16 @@ class NivelamentoController extends Controller
             ));
         } catch (\Exception $e) {
             return $this->errorResponse($e, 'Erro ao registrar a resposta');
+        }
+    }
+
+    // POST /nivelamento/{id}/voltar — desfaz a última resposta e volta para a questão dela
+    public function voltar(string $id): JsonResponse
+    {
+        try {
+            return $this->jsonSuccess($this->service->voltar($this->currentUserId(), (int) $id));
+        } catch (\Exception $e) {
+            return $this->errorResponse($e, 'Erro ao voltar para a questão anterior');
         }
     }
 
