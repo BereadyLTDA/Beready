@@ -19,8 +19,10 @@
           </template>
         </p>
 
-        <div class="pronuncia__acoes mt-5 flex flex-wrap items-center gap-3">
-          <BotaoOuvir :texto="fraseAtual.texto" lang="en-US" />
+        <!-- Ouvir a pronúncia certa antes de falar, na velocidade que o aluno escolher -->
+        <BotaoOuvir :texto="fraseAtual.texto" lang="en-US" destaque class="pronuncia__ouvir mt-5" />
+
+        <div class="pronuncia__acoes mt-4 flex flex-wrap items-center gap-3">
           <BaseButton
             v-if="reconhecimento.suportado"
             :variant="reconhecimento.ouvindo.value ? 'danger' : 'primary'"

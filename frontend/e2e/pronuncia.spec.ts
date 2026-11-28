@@ -62,10 +62,18 @@ test.describe('Pronúncia', () => {
 
     await expect(page.getByText('Where is the station?')).toBeVisible()
 
-    // Ouvir usa a síntese de voz em inglês
-    await page.getByRole('button', { name: t('pronuncia.ouvir'), exact: true }).first().click()
+    // Ouvir usa a síntese de voz em inglês, na velocidade normal por padrão
+    const ouvir = page.getByRole('button', { name: t('pronuncia.ouvirPronuncia') })
+    const velocidades = page.getByRole('group', { name: t('pronuncia.velocidade') })
+    await expect(velocidades.getByRole('button', { name: '1×', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await ouvir.click()
+    // Mais devagar: a velocidade escolhida vale para a próxima vez que ouvir
+    await velocidades.getByRole('button', { name: '0,75×', exact: true }).click()
+    await expect(velocidades.getByRole('button', { name: '0,75×', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await ouvir.click()
     await expect.poll(() => page.evaluate(() => (window as unknown as { __falado: unknown[] }).__falado)).toEqual([
       { text: 'Where is the station?', lang: 'en-US', rate: 1 },
+      { text: 'Where is the station?', lang: 'en-US', rate: 0.75 },
     ])
 
     const tentativa = api.waitFor('POST', '/pronuncia/tentativas')
