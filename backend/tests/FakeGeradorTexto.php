@@ -28,9 +28,9 @@ class FakeGeradorTexto implements GeradorTextoInterface
         'pontuacao_confianca' => 0.97,
     ];
 
-    public function traduzir(string $texto, string $idiomaOrigem, string $idiomaDestino, ?string $contexto): array
+    public function traduzir(string $texto, string $idiomaOrigem, string $idiomaDestino, ?string $contexto, ?string $nivelAluno = null): array
     {
-        $this->chamadas[] = compact('texto', 'idiomaOrigem', 'idiomaDestino', 'contexto');
+        $this->chamadas[] = compact('texto', 'idiomaOrigem', 'idiomaDestino', 'contexto', 'nivelAluno');
         if ($this->falha) {
             throw $this->falha;
         }
@@ -38,9 +38,9 @@ class FakeGeradorTexto implements GeradorTextoInterface
         return $this->traducao;
     }
 
-    public function frasesSemelhantes(string $texto, string $idioma, int $quantidade, ?string $contexto): array
+    public function frasesSemelhantes(string $texto, string $idioma, int $quantidade, ?string $contexto, ?string $nivelAluno = null): array
     {
-        $this->chamadas[] = compact('texto', 'idioma', 'quantidade', 'contexto');
+        $this->chamadas[] = compact('texto', 'idioma', 'quantidade', 'contexto', 'nivelAluno');
         if ($this->falha) {
             throw $this->falha;
         }

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Flashcard;
 use App\Models\RespostaUsuario;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class FlashcardService
@@ -75,6 +76,10 @@ class FlashcardService
         }
 
         $data['usuario_id'] = $usuarioId;
+        // Sem dificuldade informada, vale a do nível de inglês do aluno
+        if (empty($data['nivel_dificuldade'])) {
+            $data['nivel_dificuldade'] = User::dificuldadePadrao($usuarioId);
+        }
 
         $flashcard = new Flashcard($data);
         // Card novo já fica devido (relógio da aplicação, coerente com a listagem dos devidos)

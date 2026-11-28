@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Quiz;
+use App\Models\User;
 
 class QuizService
 {
@@ -52,7 +53,8 @@ class QuizService
 
         $data['usuario_id'] = $usuarioId;
         $data['tipo_criacao'] = $data['tipo_criacao'] ?? 'manual';
-        $data['nivel_dificuldade'] = $data['nivel_dificuldade'] ?? 'iniciante';
+        // Sem dificuldade informada, vale a do nível de inglês do aluno
+        $data['nivel_dificuldade'] = ($data['nivel_dificuldade'] ?? '') ?: User::dificuldadePadrao($usuarioId);
         // total_questoes é a contagem das questões, mantida pelo QuizQuestaoService
         $data['total_questoes'] = 0;
         $data['publico'] = ! empty($data['publico']);

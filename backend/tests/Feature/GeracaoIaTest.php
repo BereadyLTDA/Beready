@@ -70,6 +70,8 @@ class GeracaoIaTest extends ApiTestCase
             'idiomaOrigem' => 'en-US',
             'idiomaDestino' => 'pt-BR',
             'contexto' => 'viagem',
+            // Aluno sem nível informado
+            'nivelAluno' => null,
         ]], $this->gerador->chamadas);
 
         $gravadas = $this->traducoesDoPrompt();
@@ -98,11 +100,15 @@ class GeracaoIaTest extends ApiTestCase
 
     public function test_gera_e_grava_as_frases_com_a_quantidade_pedida(): void
     {
+        // A IA recebe o nível do aluno para ajustar as frases
+        $this->user->forceFill(['nivel_cefr' => 'B2'])->save();
+
         $this->postJson("/prompts/{$this->prompt->id}/frases/gerar", ['quantidade' => 3]);
 
         $this->assertResponseCode(201);
         $this->assertCount(3, $this->responseJson()['data']);
         $this->assertSame(3, $this->gerador->chamadas[0]['quantidade']);
+        $this->assertSame('B2', $this->gerador->chamadas[0]['nivelAluno']);
 
         $gravadas = $this->frasesDoPrompt();
         $this->assertSame(

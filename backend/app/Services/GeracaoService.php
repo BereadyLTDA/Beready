@@ -8,7 +8,9 @@ use App\Exceptions\ValidationException;
 use App\Http\Controllers\TraducoesController;
 use App\Models\FraseSemelhante;
 use App\Models\Traducao;
+use App\Models\User;
 use App\Support\Contador;
+use App\Support\NivelCefr;
 
 /**
  * Gera traduções e frases semelhantes de um prompt com IA e grava o resultado.
@@ -60,6 +62,7 @@ class GeracaoService
             (string) ($prompt['idioma_original'] ?? '') ?: 'detectar automaticamente',
             $destino,
             $this->contextoDoPrompt($prompt),
+            $this->nivelDoAluno($usuarioId),
         );
 
         if ($gerada['texto_traduzido'] === '') {
@@ -99,6 +102,7 @@ class GeracaoService
             (string) ($prompt['idioma_original'] ?? '') ?: 'detectar automaticamente',
             (int) $quantidade,
             $this->contextoDoPrompt($prompt),
+            $this->nivelDoAluno($usuarioId),
         );
 
         if (! $geradas) {
@@ -145,6 +149,16 @@ class GeracaoService
         $contexto = trim((string) ($prompt['contexto'] ?? ''));
 
         return $contexto === '' ? null : $contexto;
+    }
+
+    /**
+     * Nível do CEFR do aluno, para a IA ajustar o texto gerado (null se ele nunca informou).
+     */
+    private function nivelDoAluno(int $usuarioId): ?string
+    {
+        $nivel = User::whereKey($usuarioId)->value('nivel_cefr');
+
+        return NivelCefr::valido($nivel) ? (string) $nivel : null;
     }
 
     /**

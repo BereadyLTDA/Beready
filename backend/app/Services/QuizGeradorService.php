@@ -6,6 +6,7 @@ use App\Exceptions\ValidationException;
 use App\Models\Flashcard;
 use App\Models\FlashcardTag;
 use App\Models\Tag;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -111,7 +112,8 @@ class QuizGeradorService
                 'titulo' => $titulo,
                 'descricao' => null,
                 'tipo_criacao' => 'flashcards',
-                'nivel_dificuldade' => $nivel ?? 'iniciante',
+                // Sem filtro de nível, o quiz leva o nível de inglês do aluno
+                'nivel_dificuldade' => $nivel ?? User::dificuldadePadrao($usuarioId),
                 'total_questoes' => 0,
                 'publico' => false,
             ]);
