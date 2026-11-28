@@ -5,7 +5,8 @@ import { promptService } from '@/modules/prompts/services/promptService'
 import { useI18n } from 'vue-i18n'
 import { useAlert } from '@/shared/composables/useAlert'
 import { formatDate as formatLocaleDate } from '@/shared/utils/intl'
-import { getNivelLabelKey } from '@/shared/utils/nivelDificuldade'
+import { getNivelLabelKey, normalizeNivel } from '@/shared/utils/nivelDificuldade'
+import { useAuthStore } from '@/stores/auth'
 import type { Frase } from '@/core/types'
 
 interface FraseForm {
@@ -29,6 +30,9 @@ export function useFrasesPrompt() {
   const route = useRoute()
   const { error } = useAlert()
   const { t, te } = useI18n()
+  const authStore = useAuthStore()
+  // Frase nova começa na dificuldade do nível do aluno
+  const nivelPadrao = () => normalizeNivel(authStore.user?.nivel_ingles)
   const promptId = ref<number>(0)
   const { frases, loading, fetchFrases, createFrase, gerarFrases, updateFrase, deleteFrase } = useFrases()
   const gerando = ref(false)
@@ -57,7 +61,7 @@ export function useFrasesPrompt() {
     frase_semelhante: '',
     pontuacao_semelhante: 0.8,
     tipo_frase: 'alternativa',
-    nivel_dificuldade: 'intermediario',
+    nivel_dificuldade: nivelPadrao(),
   })
 
   const loadPrompt = async () => {
@@ -90,7 +94,7 @@ export function useFrasesPrompt() {
       frase_semelhante: '',
       pontuacao_semelhante: 0.8,
       tipo_frase: 'alternativa',
-      nivel_dificuldade: 'intermediario',
+      nivel_dificuldade: nivelPadrao(),
     }
     modalOpen.value = true
   }

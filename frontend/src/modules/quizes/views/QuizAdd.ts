@@ -10,7 +10,7 @@ import {
   type QuestaoForm,
   type QuestoesErrors,
 } from '../composables/useQuestoesForm'
-import type { NivelDificuldade } from '@/shared/utils/nivelDificuldade'
+import { normalizeNivel, type NivelDificuldade } from '@/shared/utils/nivelDificuldade'
 
 export function useQuizAdd() {
   const router = useRouter()
@@ -24,7 +24,8 @@ export function useQuizAdd() {
     titulo: '',
     descricao: '',
     tipo_criacao: 'manual',
-    nivel_dificuldade: 'iniciante' as NivelDificuldade,
+    // Quiz novo começa na dificuldade do nível do aluno
+    nivel_dificuldade: normalizeNivel(authStore.user?.nivel_ingles) as NivelDificuldade,
     tempo_limite: null as number | null,
     publico: false,
   })

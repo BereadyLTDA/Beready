@@ -38,7 +38,8 @@ export function useFlashcardsView() {
   const form = reactive<FormData>({
     frente: '',
     verso: '',
-    nivel_dificuldade: 'iniciante',
+    // Card novo começa na dificuldade do nível do aluno
+    nivel_dificuldade: normalizeNivel(authStore.user?.nivel_ingles),
   })
 
   const flashcardsList = computed<Flashcard[]>(() => flashcards.value)
@@ -61,7 +62,7 @@ export function useFlashcardsView() {
   const resetForm = (): void => {
     form.frente = ''
     form.verso = ''
-    form.nivel_dificuldade = 'iniciante'
+    form.nivel_dificuldade = normalizeNivel(authStore.user?.nivel_ingles)
     editingId.value = null
     isEditing.value = false
   }
