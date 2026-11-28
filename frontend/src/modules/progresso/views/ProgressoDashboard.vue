@@ -45,6 +45,15 @@
         />
       </BaseCard>
       <BaseCard as="article">
+        <GraficoBarras
+          :titulo="$t('progresso.graficos.tempoPorSemana')"
+          :itens="tempoPorSemana"
+          :coluna-rotulo="$t('progresso.graficos.semana')"
+          :coluna-valor="$t('progresso.graficos.minutos')"
+          :resumo="$t('progresso.graficos.resumoTempo', { minutos: minutosNaSemana })"
+        />
+      </BaseCard>
+      <BaseCard as="article">
         <h2 class="mb-3 text-sm font-semibold text-text">{{ $t('progresso.graficos.distribuicao') }}</h2>
         <!-- Barra empilhada: novos, aprendendo e dominados -->
         <div class="flex h-4 overflow-hidden rounded-full bg-surface-muted" aria-hidden="true">
@@ -107,6 +116,15 @@ const pronunciaPorSemana = computed(() =>
     temDados: s.tentativas > 0,
   })),
 )
+// Minutos de estudo por semana (flashcards, quizzes e pronúncia)
+const tempoPorSemana = computed(() =>
+  (historico.value?.tempo_por_semana ?? []).map((s) => ({
+    rotulo: curta(s.semana),
+    rotuloCompleto: t('progresso.graficos.semanaDe', { data: longa(s.semana) }),
+    valor: s.minutos,
+  })),
+)
+const minutosNaSemana = computed(() => tempoPorSemana.value.at(-1)?.valor ?? 0)
 const distribuicao = computed(() => {
   const d = historico.value?.distribuicao_cards ?? { novos: 0, aprendendo: 0, dominados: 0 }
   const total = Math.max(1, d.novos + d.aprendendo + d.dominados)

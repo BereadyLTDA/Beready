@@ -2,6 +2,7 @@ import { onScopeDispose, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import api from '@/core/services/api'
 import { useAuthStore } from '@/stores/auth'
+import { definirSotaque } from './useFala'
 
 // Páginas públicas: seguem o tema do sistema (prefers-color-scheme), sem daltônico
 const publicRoutes = ['/', '/login', '/register', '/forgot-password', '/oauth-callback']
@@ -68,6 +69,8 @@ export function useTheme() {
       if (appliedForUserId !== userId || followingSystem) return
       if (response.data.success && response.data.data) {
         applyTheme(themeFromPreferences(response.data.data))
+        // As preferências também trazem o sotaque usado pelos botões de ouvir
+        definirSotaque(response.data.data.sotaque)
       }
     } catch (err) {
       if (appliedForUserId !== userId || followingSystem) return
@@ -75,6 +78,7 @@ export function useTheme() {
       const status = (err as { response?: { status?: number } }).response?.status
       if (status === 404) {
         applyTheme({ dark: false, daltonico: false })
+        definirSotaque(null)
       } else {
         console.error('Erro ao carregar preferências:', err)
       }

@@ -15,7 +15,7 @@ const simularVoz = async (page: Page, entendido: string): Promise<void> => {
     class Utterance {
       lang = ''
       rate = 1
-      voice: unknown = null
+      voice: { voiceURI: string } | null = null
       onend: (() => void) | null = null
       onerror: (() => void) | null = null
       constructor(public text: string) {}
@@ -24,11 +24,17 @@ const simularVoz = async (page: Page, entendido: string): Promise<void> => {
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
         speak: (u: Utterance) => {
-          ;(w.__falado as unknown[]).push({ text: u.text, lang: u.lang, rate: u.rate })
+          ;(w.__falado as unknown[]).push({ text: u.text, lang: u.lang, rate: u.rate, voz: u.voice?.voiceURI ?? null })
           setTimeout(() => u.onend?.(), 10)
         },
         cancel: () => {},
-        getVoices: () => [],
+        // Duas vozes britânicas e uma americana, como num navegador com vozes instaladas
+        getVoices: () => [
+          { name: 'US Voice', lang: 'en-US', voiceURI: 'us' },
+          { name: 'UK Voice', lang: 'en-GB', voiceURI: 'uk' },
+          { name: 'UK Two', lang: 'en-GB', voiceURI: 'uk2' },
+          { name: 'Voz BR', lang: 'pt-BR', voiceURI: 'br' },
+        ],
       },
     })
     class Reconhecedor {
@@ -72,8 +78,8 @@ test.describe('Pronúncia', () => {
     await expect(velocidades.getByRole('button', { name: '0,75×', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await ouvir.click()
     await expect.poll(() => page.evaluate(() => (window as unknown as { __falado: unknown[] }).__falado)).toEqual([
-      { text: 'Where is the station?', lang: 'en-US', rate: 1 },
-      { text: 'Where is the station?', lang: 'en-US', rate: 0.75 },
+      { text: 'Where is the station?', lang: 'en-US', rate: 1, voz: 'us' },
+      { text: 'Where is the station?', lang: 'en-US', rate: 0.75, voz: 'us' },
     ])
 
     const tentativa = api.waitFor('POST', '/pronuncia/tentativas')
@@ -88,6 +94,32 @@ test.describe('Pronúncia', () => {
 
     await page.getByRole('button', { name: t('pronuncia.proxima') }).click()
     await expect(page.getByText('Nice to meet you.')).toBeVisible()
+  })
+
+  test('sotaque e voz das preferências valem para ouvir as frases', async ({ page, api }) => {
+    api.asUser(makeUser()).withPreferencias({ sotaque: 'en-US' })
+    await simularVoz(page, '')
+    await open(page, '/preferencias')
+    const falado = () => page.evaluate(() => (window as unknown as { __falado: unknown[] }).__falado)
+
+    // Britânico vale e é salvo na hora
+    const salvar = api.waitFor('POST', '/preferencias')
+    await page.getByRole('button', { name: t('preferencias.sotaqueBritanico') }).click()
+    expect((await salvar).postDataJSON()).toEqual({ sotaque: 'en-GB' })
+
+    // A lista de vozes mostra só as do sotaque escolhido
+    const voz = page.getByLabel(t('preferencias.voz'))
+    await expect(voz.locator('option')).toHaveText([t('preferencias.vozAutomatica'), 'UK Voice', 'UK Two'])
+    await voz.selectOption({ label: 'UK Two' })
+    await page.getByRole('button', { name: t('pronuncia.ouvir'), exact: true }).click()
+    await expect.poll(falado).toEqual([{ text: t('preferencias.fraseTesteVoz'), lang: 'en-GB', rate: 1, voz: 'uk2' }])
+
+    // Na prática de pronúncia, a frase sai com o mesmo sotaque e a mesma voz
+    const prefs = api.waitFor('GET', '/preferencias/usuario/1')
+    await open(page, '/pronuncia')
+    await prefs
+    await page.getByRole('button', { name: t('pronuncia.ouvirPronuncia') }).click()
+    await expect.poll(falado).toEqual([{ text: 'Where is the station?', lang: 'en-GB', rate: 1, voz: 'uk2' }])
   })
 
   test('navegador sem reconhecimento de voz avisa e esconde o microfone', async ({ page, api }) => {

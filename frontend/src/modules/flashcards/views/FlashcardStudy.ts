@@ -177,7 +177,7 @@ export function useFlashcardStudy() {
     if (segundos <= 0) return
 
     try {
-      await progressoService.incrementarTempo(segundos, usuarioId)
+      await progressoService.incrementarTempo(segundos, usuarioId, 'flashcards')
     } catch (err) {
       console.error('Erro ao incrementar tempo de estudo:', err)
     }

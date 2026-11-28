@@ -3,6 +3,7 @@ import { preferenciaService } from '../services/preferenciaService'
 import { useAlert } from '@/shared/composables/useAlert'
 import { useI18n } from 'vue-i18n'
 import { applyTheme, themeFromPreferences } from '@/shared/composables/useTheme'
+import { definirSotaque, isSotaque, type Sotaque } from '@/shared/composables/useFala'
 
 // Tipo para erro da API
 interface ApiError {
@@ -34,6 +35,7 @@ export function usePreferencias() {
       | 'adaptativo',
     meta_diaria_minutos: 45,
     meta_diaria_cards: 10,
+    sotaque: 'en-US' as Sotaque,
   })
 
   // Classes de tema são escritas só por useTheme.applyTheme (fonte única)
@@ -57,6 +59,8 @@ export function usePreferencias() {
         form.preferencia_dificuldade = data.preferencia_dificuldade || 'intermediario'
         form.meta_diaria_minutos = data.meta_diaria_minutos || 45
         form.meta_diaria_cards = data.meta_diaria_cards || 10
+        form.sotaque = isSotaque(data.sotaque) ? data.sotaque : 'en-US'
+        definirSotaque(form.sotaque)
         aplicarPreferenciasGlobais()
       }
       return form
@@ -91,6 +95,22 @@ export function usePreferencias() {
     }
   }
 
+  /** Sotaque: como a aparência, vale e é salvo na hora; se a gravação falhar, desfaz */
+  const salvarSotaque = async (novo: Sotaque) => {
+    const anterior = form.sotaque
+    form.sotaque = novo
+    definirSotaque(novo)
+    try {
+      const response = await preferenciaService.salvarCampos({ sotaque: novo })
+      if (!response.data.success) throw new Error(response.data.message)
+    } catch (err: unknown) {
+      console.error('Erro ao salvar o sotaque:', err)
+      form.sotaque = anterior
+      definirSotaque(anterior)
+      error(t('preferencias.sotaqueNaoSalvo'))
+    }
+  }
+
   const savePreferencias = async (usuarioId: number) => {
     saving.value = true
     try {
@@ -104,6 +124,7 @@ export function usePreferencias() {
         preferencia_dificuldade: form.preferencia_dificuldade,
         meta_diaria_minutos: form.meta_diaria_minutos,
         meta_diaria_cards: form.meta_diaria_cards,
+        sotaque: form.sotaque,
       }
 
       const response = await preferenciaService.save(data)
@@ -129,6 +150,7 @@ export function usePreferencias() {
     fetchPreferencias,
     savePreferencias,
     salvarAparencia,
+    salvarSotaque,
     aplicarPreferenciasGlobais,
   }
 }

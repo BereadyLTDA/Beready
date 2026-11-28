@@ -88,7 +88,7 @@ export function useQuizPlay() {
     if (!usuarioId || segundos <= 0) return
 
     try {
-      await progressoService.incrementarTempo(segundos, usuarioId)
+      await progressoService.incrementarTempo(segundos, usuarioId, 'quiz')
     } catch {
       // Best-effort: não interrompe o jogo
     }

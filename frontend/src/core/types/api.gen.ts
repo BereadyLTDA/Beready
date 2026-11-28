@@ -1264,6 +1264,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Soma o tempo de um trecho de estudo ao total e guarda o trecho com a data */
         post: operations["progressoIncrementarTempo"];
         delete?: never;
         options?: never;
@@ -1645,6 +1646,12 @@ export interface components {
                 semana: string;
                 tentativas: number;
                 media: number;
+            }[];
+            /** @description Minutos de estudo (flashcards, quizzes e pronúncia) nas últimas 12 semanas */
+            tempo_por_semana: {
+                /** Format: date */
+                semana: string;
+                minutos: number;
             }[];
             distribuicao_cards: {
                 novos: number;
@@ -5643,7 +5650,15 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    segundos: number;
+                    /** @enum {string} */
+                    atividade?: "flashcards" | "quiz" | "pronuncia";
+                };
+            };
+        };
         responses: {
             /** @description Sucesso (sem cobertura de teste de contrato: `data` ainda não está detalhado) */
             200: {

@@ -507,6 +507,7 @@ export class ApiMock {
         revisoes_por_dia: Array.from({ length: 30 }, (_, i) => ({ dia: dia(i), total: i >= 27 ? i - 24 : 0 })),
         acertos_por_semana: Array.from({ length: 12 }, (_, i) => ({ semana: semana(i), total: i >= 9 ? 10 : 0, corretas: i >= 9 ? 5 + i - 9 : 0, taxa: i >= 9 ? (5 + i - 9) * 10 : 0 })),
         pronuncia_por_semana: Array.from({ length: 12 }, (_, i) => ({ semana: semana(i), tentativas: i === 11 ? 2 : 0, media: i === 11 ? 85 : 0 })),
+        tempo_por_semana: Array.from({ length: 12 }, (_, i) => ({ semana: semana(i), minutos: i >= 10 ? 20 + (i - 10) * 15 : 0 })),
         distribuicao_cards: { novos: 2, aprendendo: 1, dominados: 1 },
       })
     }))

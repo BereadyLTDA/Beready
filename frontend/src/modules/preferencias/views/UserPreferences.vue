@@ -37,6 +37,38 @@
           <p class="text-sm text-text-muted">{{ $t('preferencias.aparenciaNaHora') }}</p>
         </div>
 
+        <!-- Ouvir em inglês: sotaque (salvo na conta) e voz (deste navegador); valem na hora -->
+        <div class="user-preferences__group flex flex-col gap-3">
+          <p :id="sotaqueLabelId" class="user-preferences__label text-sm font-semibold text-text">{{ $t('preferencias.sotaque') }}</p>
+          <div class="user-preferences__options grid grid-cols-fit-36 gap-3" role="group" :aria-labelledby="sotaqueLabelId">
+            <BaseButton
+              v-for="opt in sotaqueOptions"
+              :key="opt.value"
+              :variant="form.sotaque === opt.value ? 'primary' : 'secondary'"
+              :icon-end="form.sotaque === opt.value ? 'check' : undefined"
+              :aria-pressed="form.sotaque === opt.value"
+              block
+              @click="mudarSotaque(opt.value)"
+            >
+              {{ opt.label }}
+            </BaseButton>
+          </div>
+          <template v-if="fala.suportado">
+            <BaseSelect
+              :model-value="vozSelecionada"
+              :label="$t('preferencias.voz')"
+              :hint="vozesDoSotaque.length ? $t('preferencias.vozAjuda') : $t('preferencias.semVozDoSotaque')"
+              :options="vozOptions"
+              @update:model-value="fala.escolherVoz($event ? String($event) : null)"
+            />
+            <div class="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+              <span>{{ $t('preferencias.testarVoz') }}</span>
+              <BotaoOuvir :texto="$t('preferencias.fraseTesteVoz')" lang="en" />
+            </div>
+          </template>
+          <p v-else class="text-sm text-text-muted">{{ $t('preferencias.semSintese') }}</p>
+        </div>
+
         <div class="user-preferences__switches flex flex-col gap-4 rounded-lg border border-solid border-border bg-surface-muted p-4">
           <BaseSwitch
             :model-value="form.modo_daltonico"
@@ -129,12 +161,14 @@ import { usePreferencias } from '../composables/usePreferencias'
 import { useAuthStore } from '@/stores/auth'
 import { SUPPORTED_LOCALES } from '@/locales'
 import { useAlert } from '@/shared/composables/useAlert'
+import { useFala, useVozesIngles, type Sotaque } from '@/shared/composables/useFala'
 import {
   BaseButton,
   BaseCard,
   BaseSelect,
   BaseSpinner,
   BaseSwitch,
+  BotaoOuvir,
   PageContainer,
   PageHeader,
   type SelectOption,
@@ -178,13 +212,36 @@ const dificuldadeOptions = computed(() => [
 
 const metaMarks = [5, 30, 60, 90, 120]
 
+const sotaqueOptions = computed(() => [
+  { value: 'en-US' as const, label: t('preferencias.sotaqueAmericano') },
+  { value: 'en-GB' as const, label: t('preferencias.sotaqueBritanico') },
+])
+
+// Vozes instaladas no navegador para o sotaque escolhido (variam por aparelho)
+const fala = useFala()
+const { vozes } = useVozesIngles()
+const vozesDoSotaque = computed(() => vozes.value.filter((v) => v.lang.replace('_', '-') === form.sotaque))
+const vozOptions = computed<SelectOption[]>(() => [
+  { value: '', label: t('preferencias.vozAutomatica') },
+  ...vozesDoSotaque.value.map((v) => ({ value: v.voiceURI, label: v.name })),
+])
+// Voz salva que não é do sotaque atual (ou não existe aqui) aparece como automática
+const vozSelecionada = computed(() =>
+  vozesDoSotaque.value.some((v) => v.voiceURI === fala.vozPreferida.value) ? (fala.vozPreferida.value ?? '') : '',
+)
+
 const uid = useId()
 const temaLabelId = `pref-tema-${uid}`
+const sotaqueLabelId = `pref-sotaque-${uid}`
 const dificuldadeLabelId = `pref-dificuldade-${uid}`
 const metaId = `pref-meta-${uid}`
 
 const authStore = useAuthStore()
-const { form, loading, saving, fetchPreferencias, savePreferencias, salvarAparencia } = usePreferencias()
+const { form, loading, saving, fetchPreferencias, savePreferencias, salvarAparencia, salvarSotaque } = usePreferencias()
+
+const mudarSotaque = (novo: Sotaque) => {
+  if (novo !== form.sotaque) void salvarSotaque(novo)
+}
 
 // Tema e modo daltônico valem na hora (como o idioma); o resto espera o botão Salvar
 const mudarAparencia = (mudanca: Parameters<typeof salvarAparencia>[0]) => {

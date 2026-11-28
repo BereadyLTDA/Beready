@@ -19,11 +19,13 @@ export const progressoService = {
     return api.get<ApiResponse<components['schemas']['ProgressoHistorico']>>('/progresso/historico')
   },
 
-  // tempo_total_estudo é acumulado em segundos
-  incrementarTempo(segundos: number, usuario_id: number) {
+  // tempo_total_estudo é acumulado em segundos; cada trecho também fica guardado com a data
+  // (gráfico de tempo por semana)
+  incrementarTempo(segundos: number, usuario_id: number, atividade?: 'flashcards' | 'quiz' | 'pronuncia') {
     return api.post<ApiResponse<Progresso>>('/progresso/incrementar-tempo', {
       usuario_id,
       segundos,
+      atividade,
     })
   },
 }

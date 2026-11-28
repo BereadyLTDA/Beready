@@ -253,6 +253,8 @@ export interface Preferencia {
   preferencia_dificuldade: NivelDificuldade | 'adaptativo'
   meta_diaria_minutos: number
   meta_diaria_cards?: number
+  /** Sotaque para ouvir as frases em inglês */
+  sotaque?: 'en-US' | 'en-GB'
   criado_em?: string
   atualizado_em?: string
 }

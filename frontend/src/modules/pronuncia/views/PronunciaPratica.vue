@@ -77,7 +77,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getApiErrorMessage } from '@/core/services/api'
 import { useAlert } from '@/shared/composables/useAlert'
@@ -94,6 +94,8 @@ import {
   PageHeader,
   StatCard,
 } from '@/shared/components/ui'
+import { useAuthStore } from '@/stores/auth'
+import { progressoService } from '@/modules/progresso/services/progressoService'
 import { pronunciaService, type FrasePronuncia, type PronunciaResultado } from '../services/pronunciaService'
 
 const { t } = useI18n()
@@ -109,6 +111,18 @@ const resultado = ref<PronunciaResultado | null>(null)
 const reconhecido = ref('')
 const erroMicrofone = ref('')
 const resumo = reactive({ total: 0, media: 0, melhor: 0 })
+
+// Tempo de prática: do primeiro acesso à tela até a última tentativa, enviado ao sair
+const authStore = useAuthStore()
+const inicioPratica = Date.now()
+let ultimaTentativa = 0
+onBeforeUnmount(() => {
+  const segundos = Math.floor((ultimaTentativa - inicioPratica) / 1000)
+  const usuarioId = authStore.user?.id
+  if (usuarioId && segundos > 0) {
+    progressoService.incrementarTempo(segundos, usuarioId, 'pronuncia').catch(() => undefined)
+  }
+})
 
 const fraseAtual = computed(() => frases.value[indice.value] ?? null)
 
@@ -177,6 +191,7 @@ const alternarMicrofone = async () => {
   try {
     const { data } = await pronunciaService.registrar(frase.texto, reconhecido.value)
     resultado.value = data.data
+    ultimaTentativa = Date.now()
     await carregarResumo()
     checarNovas()
   } catch (err: unknown) {
