@@ -3,9 +3,8 @@ import { useRouter, useRoute } from 'vue-router'
 import { useAlert } from '@/shared/composables/useAlert'
 import { useConquistas } from '@/modules/conquistas/composables/useConquistas'
 import { getApiErrorMessage } from '@/core/services/api'
-import { progressoService } from '@/modules/progresso/services/progressoService'
+import { useTempoEstudo } from '@/shared/composables/useTempoEstudo'
 import { flashcardService } from '../services/flashcardService'
-import { useAuthStore } from '@/stores/auth'
 import { useI18n } from 'vue-i18n'
 import { getNivelLabelKey } from '@/shared/utils/nivelDificuldade'
 import type { Flashcard, NotaRevisao } from '@/core/types'
@@ -42,11 +41,11 @@ const toStudyCard = (item: Flashcard): StudyCard => ({
  * card e registra resposta + progresso no backend.
  */
 export function useFlashcardStudy() {
-  const sessionStartTime = ref(Date.now())
+  // Tempo de estudo enviado aos poucos (inclusive ao sair no meio da sessão)
+  const tempoEstudo = useTempoEstudo('flashcards')
 
   const router = useRouter()
   const route = useRoute()
-  const authStore = useAuthStore()
   const { error } = useAlert()
   const { t } = useI18n()
   const { checarNovas } = useConquistas()
@@ -171,18 +170,6 @@ export function useFlashcardStudy() {
     })
   }
 
-  const incrementarTempo = async (usuarioId: number) => {
-    const segundos = Math.floor((Date.now() - sessionStartTime.value) / 1000)
-
-    if (segundos <= 0) return
-
-    try {
-      await progressoService.incrementarTempo(segundos, usuarioId, 'flashcards')
-    } catch (err) {
-      console.error('Erro ao incrementar tempo de estudo:', err)
-    }
-  }
-
   const rateCard = async (rating: StudyRating) => {
     const card = currentFlashcard.value
     if (!card || saving.value) return
@@ -218,12 +205,7 @@ export function useFlashcardStudy() {
 
   const finishStudy = () => {
     checarNovas()
-    const userId = authStore.user?.id
-
-    if (userId) {
-      incrementarTempo(userId)
-    }
-
+    tempoEstudo.enviar()
     showCompletionModal.value = true
   }
 
@@ -231,7 +213,8 @@ export function useFlashcardStudy() {
     showCompletionModal.value = false
     stats.value = { hard: 0, good: 0, easy: 0 }
     isFlipped.value = false
-    sessionStartTime.value = Date.now()
+    // Troca de sessão (estudo <-> revisão): envia o tempo da anterior antes de recomeçar
+    tempoEstudo.enviar()
   }
 
   const studyAgain = () => {
@@ -269,7 +252,6 @@ export function useFlashcardStudy() {
   )
 
   onMounted(() => {
-    sessionStartTime.value = Date.now()
     if (!isReview.value) loadAllFlashcardIds()
     load()
   })
