@@ -103,20 +103,33 @@
     <BaseCard v-else-if="questaoAtual" as="section" class="quiz-play__card">
       <form class="quiz-play__form flex flex-col gap-5" @submit.prevent="correcaoAtual ? proxima() : responder()">
         <div class="quiz-play__question flex flex-col items-start gap-3">
-          <BaseBadge variant="primary" size="sm">
-            {{ questaoAtual.tipo === 'completar' ? $t('quizEditor.tipoCompletar') : $t('quizEditor.tipoMultipla') }}
-          </BaseBadge>
+          <div class="flex flex-wrap gap-2">
+            <BaseBadge variant="primary" size="sm">
+              {{ questaoAtual.tipo === 'completar' ? $t('quizEditor.tipoCompletar') : $t('quizEditor.tipoMultipla') }}
+            </BaseBadge>
+            <BaseBadge v-if="modoEstudo !== 'alternativas'" variant="neutral" size="sm">
+              {{ $t(`quizes.modoEstudo.${modoEstudo}.nome`) }}
+            </BaseBadge>
+          </div>
           <h2
             id="quiz-play-question"
             tabindex="-1"
             class="quiz-play__question-text wrap-anywhere whitespace-pre-line text-xl font-semibold leading-base text-text outline-hidden md:text-2xl"
           >
-            {{ questaoAtual.enunciado }}
+            <template v-if="mostrarEnunciado">{{ questaoAtual.enunciado }}</template>
+            <template v-else>{{ $t('quizPlay.ouvirPergunta') }}</template>
           </h2>
+          <!-- Modo áudio: a pergunta é lida em voz alta (o texto aparece se pedir ou depois de responder) -->
+          <div v-if="modoEstudo === 'audio'" class="quiz-play__audio flex flex-col items-start gap-2">
+            <BotaoOuvir :texto="questaoAtual.enunciado" lang="en" destaque />
+            <BaseButton v-if="!mostrarEnunciado" variant="ghost" size="sm" icon="eye" @click="textoVisivel = true">
+              {{ $t('quizPlay.mostrarTexto') }}
+            </BaseButton>
+          </div>
         </div>
 
         <fieldset
-          v-if="questaoAtual.tipo === 'multipla_escolha'"
+          v-if="!digitar"
           class="quiz-play__options m-0 flex min-w-0 flex-col gap-3 border-0 p-0"
           :disabled="!!correcaoAtual"
         >
@@ -157,7 +170,7 @@
           v-else
           v-model="respostaTexto"
           :label="$t('quizPlay.typeAnswer')"
-          :hint="$t('quizPlay.typeAnswerHint')"
+          :hint="questaoAtual.tipo === 'completar' ? $t('quizPlay.typeAnswerHint') : $t('quizPlay.escrevaAlternativa')"
           :disabled="!!correcaoAtual"
           autocomplete="off"
         />
@@ -213,6 +226,7 @@ import {
   BaseButton,
   BaseCard,
   BaseIcon,
+  BotaoOuvir,
   BaseInput,
   BaseProgress,
   BaseSpinner,
@@ -235,6 +249,10 @@ const {
   verificando,
   finalizando,
   podeResponder,
+  modoEstudo,
+  digitar,
+  mostrarEnunciado,
+  textoVisivel,
   isLast,
   isFinished,
   resultado,
@@ -266,7 +284,8 @@ const respostaCorretaAtual = computed(() => {
   const correcao = correcaoAtual.value
   const questao = questaoAtual.value
   if (!correcao || !questao) return ''
-  if (questao.tipo === 'completar') return correcao.resposta_esperada ?? ''
+  // Completar e modo escrita: o servidor devolve o texto esperado
+  if (correcao.resposta_esperada) return correcao.resposta_esperada
   return questao.alternativas.find((a) => a.id === correcao.alternativa_correta_id)?.texto ?? ''
 })
 

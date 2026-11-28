@@ -1,3 +1,4 @@
+import type { QuizModoEstudo } from '@/core/types'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -39,6 +40,7 @@ export function useQuizEdit() {
     nivel_dificuldade: 'iniciante' as NivelDificuldade,
     tempo_limite: null as number | null,
     publico: false,
+    modo_estudo: 'alternativas' as QuizModoEstudo,
     tipo_criacao: 'manual',
   })
 
@@ -79,6 +81,7 @@ export function useQuizEdit() {
       form.nivel_dificuldade = normalizeNivel(quiz.nivel_dificuldade)
       form.tempo_limite = quiz.tempo_limite ?? null
       form.publico = !!quiz.publico
+      form.modo_estudo = quiz.modo_estudo ?? 'alternativas'
       form.tipo_criacao = quiz.tipo_criacao || 'manual'
 
       // Gabarito só vem para o dono (outro usuário recebe 404)
@@ -113,6 +116,7 @@ export function useQuizEdit() {
         nivel_dificuldade: form.nivel_dificuldade,
         tempo_limite: form.tempo_limite ?? undefined,
         publico: form.publico,
+        modo_estudo: form.modo_estudo,
         tipo_criacao: form.tipo_criacao,
       })
       router.push(`/quizes/${form.id}`)

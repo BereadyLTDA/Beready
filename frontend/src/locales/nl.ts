@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Beschrijf de quizinhoud...',
     nivel: 'Moeilijkheidsgraad',
     tempoLimite: 'Tijdslimiet (minuten)',
+    modoEstudo: {
+      titulo: 'Zo oefen je deze quiz',
+      alternativas: {
+        nome: 'Meerkeuze',
+        descricao: 'Kies het antwoord uit de opties.',
+      },
+      escrita: {
+        nome: 'Schrijven',
+        descricao: 'Typ het antwoord zonder de opties te zien.',
+      },
+      audio: {
+        nome: 'Audio',
+        descricao: 'Luister naar de vraag in plaats van te lezen en antwoord.',
+      },
+    },
     tempoPlaceholder: 'Optioneel',
     publico: 'Quiz openbaar maken',
     jogar: 'Spelen',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Juist',
     typeAnswer: 'Jouw antwoord',
     typeAnswerHint: 'Hoofdletters, accenten en extra spaties maken niet uit.',
+    ouvirPergunta: 'Luister naar de vraag',
+    mostrarTexto: 'Tekst tonen',
+    escrevaAlternativa: 'Typ het juiste antwoord (hoofdletters en accenten tellen niet).',
     feedbackCorrect: 'Goed!',
     feedbackWrong: 'Fout',
     correctWas: 'Juiste antwoord: {resposta}',

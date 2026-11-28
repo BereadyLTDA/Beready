@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Beskriv quiz-innehållet...',
     nivel: 'Svårighetsgrad',
     tempoLimite: 'Tidsgräns (minuter)',
+    modoEstudo: {
+      titulo: 'Så pluggar du det här quizet',
+      alternativas: {
+        nome: 'Flerval',
+        descricao: 'Välj svaret bland alternativen.',
+      },
+      escrita: {
+        nome: 'Skrivning',
+        descricao: 'Skriv svaret utan att se alternativen.',
+      },
+      audio: {
+        nome: 'Ljud',
+        descricao: 'Lyssna på frågan i stället för att läsa och svara.',
+      },
+    },
     tempoPlaceholder: 'Valfri',
     publico: 'Gör quizet offentligt',
     jogar: 'Spela',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Rätt',
     typeAnswer: 'Ditt svar',
     typeAnswerHint: 'Versaler, accenter och extra mellanslag spelar ingen roll.',
+    ouvirPergunta: 'Lyssna på frågan',
+    mostrarTexto: 'Visa texten',
+    escrevaAlternativa: 'Skriv rätt svar (versaler och accenter spelar ingen roll).',
     feedbackCorrect: 'Rätt!',
     feedbackWrong: 'Fel',
     correctWas: 'Rätt svar: {resposta}',

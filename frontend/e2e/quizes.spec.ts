@@ -133,6 +133,10 @@ test.describe('Quizes: editor de questões', () => {
 
     await expect(page.getByText(t('quizEditor.contagem', { n: 2 }))).toBeVisible()
 
+    // Modo de estudo: começa em alternativas; troca para escrita
+    await expect(page.getByRole('button', { name: new RegExp(t('quizes.modoEstudo.alternativas.nome')) })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByRole('button', { name: new RegExp(t('quizes.modoEstudo.escrita.nome')) }).click()
+
     const salvar = api.waitFor('PUT', '/quizes/2/questoes')
     const atualizar = api.waitFor('PUT', '/quizes/2')
     await page.getByRole('button', { name: t('quizes.saveChanges') }).click()
@@ -152,7 +156,8 @@ test.describe('Quizes: editor de questões', () => {
         { tipo: 'completar', enunciado: 'I ___ a student.', explicacao: 'Verbo to be', resposta_esperada: 'am' },
       ],
     })
-    await atualizar
+    // O modo de estudo escolhido no formulário vai junto com os dados do quiz
+    expect((await atualizar).postDataJSON()).toMatchObject({ modo_estudo: 'escrita' })
     await expect(page).toHaveURL(/\/quizes\/2$/)
   })
 
@@ -282,6 +287,59 @@ test.describe('Quizes: jogar', () => {
 
     await expect(page.getByText(t('quizPlay.result', { acertos: 2, total: 2 }))).toBeVisible()
     await expect(page.getByText(t('quizPlay.perfectTitle'))).toBeVisible()
+  })
+
+  test('modo escrita: digita a resposta das questões de múltipla escolha', async ({ page, api }) => {
+    api.withQuizes([{ ...quizComQuestoes(1), modo_estudo: 'escrita' }])
+    await open(page, '/quizes/1/play')
+
+    await expect(page.getByText(t('quizes.modoEstudo.escrita.nome'))).toBeVisible()
+    // Sem as alternativas: a resposta é digitada
+    await expect(page.getByRole('radio')).toHaveCount(0)
+    await page.getByRole('textbox', { name: t('quizPlay.typeAnswer') }).fill('Grape')
+    const verificar = api.waitFor('POST', '/quizes/1/questoes/101/verificar')
+    await page.getByRole('button', { name: t('quizPlay.submitAnswer') }).click()
+    expect((await verificar).postDataJSON()).toEqual({ resposta: 'Grape' })
+    await expect(page.getByRole('alert').filter({ hasText: t('quizPlay.feedbackWrong') })).toContainText(
+      t('quizPlay.correctWas', { resposta: 'apple' }),
+    )
+  })
+
+  test('modo áudio: lê a pergunta em voz alta e só mostra o texto se pedir', async ({ page, api }) => {
+    api.withQuizes([{ ...quizComQuestoes(1), modo_estudo: 'audio' }])
+    await page.addInitScript(() => {
+      const w = window as unknown as Record<string, unknown>
+      w.__falado = [] as string[]
+      class Utterance {
+        lang = ''
+        rate = 1
+        voice: unknown = null
+        onend: (() => void) | null = null
+        onerror: (() => void) | null = null
+        constructor(public text: string) {}
+      }
+      w.SpeechSynthesisUtterance = Utterance
+      Object.defineProperty(window, 'speechSynthesis', {
+        value: {
+          speak: (u: Utterance) => (w.__falado as string[]).push(u.text),
+          cancel: () => {},
+          getVoices: () => [],
+        },
+      })
+    })
+    await open(page, '/quizes/1/play')
+
+    const enunciado = 'Como se diz "maçã" em inglês?'
+    await expect(page.getByRole('heading', { level: 2, name: t('quizPlay.ouvirPergunta') })).toBeVisible()
+    await expect(page.getByText(enunciado)).toHaveCount(0)
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __falado: string[] }).__falado)).toEqual([enunciado])
+
+    await page.getByRole('button', { name: t('quizPlay.mostrarTexto') }).click()
+    await expect(page.getByRole('heading', { level: 2, name: enunciado })).toBeVisible()
+    // As alternativas continuam para responder
+    await page.getByRole('radio', { name: 'apple' }).check()
+    await page.getByRole('button', { name: t('quizPlay.submitAnswer') }).click()
+    await expect(page.getByRole('status').filter({ hasText: t('quizPlay.feedbackCorrect') })).toBeVisible()
   })
 
   test('quiz sem questões mostra o estado vazio com atalho para o editor', async ({ page }) => {

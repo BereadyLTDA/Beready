@@ -1992,6 +1992,7 @@ export interface components {
             id: number;
             nivel_dificuldade: string;
             publico: boolean;
+            modo_estudo?: components["schemas"]["QuizModoEstudo"];
             questoes?: {
                 alternativas: {
                     correta?: boolean;
@@ -2033,7 +2034,13 @@ export interface components {
                 resposta?: string;
             }[];
         };
+        /**
+         * @description Como o quiz é estudado: alternativas (múltipla escolha), escrita (digitar a resposta) ou audio (ouvir a pergunta)
+         * @enum {string}
+         */
+        QuizModoEstudo: "alternativas" | "escrita" | "audio";
         QuizGerarInput: {
+            modo_estudo?: components["schemas"]["QuizModoEstudo"];
             nivel?: string;
             quantidade?: number;
             tag_id?: number;
@@ -2051,6 +2058,7 @@ export interface components {
                 tipo?: string;
             }[];
             titulo?: string;
+            modo_estudo?: components["schemas"]["QuizModoEstudo"];
             total_questoes?: number;
             usuario_id?: number;
         };

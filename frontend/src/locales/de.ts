@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Beschreiben Sie den Quiz-Inhalt...',
     nivel: 'Schwierigkeitsgrad',
     tempoLimite: 'Zeitlimit (Minuten)',
+    modoEstudo: {
+      titulo: 'So lernst du dieses Quiz',
+      alternativas: {
+        nome: 'Auswahl',
+        descricao: 'Wähle die Antwort aus den Optionen.',
+      },
+      escrita: {
+        nome: 'Schreiben',
+        descricao: 'Tippe die Antwort, ohne die Optionen zu sehen.',
+      },
+      audio: {
+        nome: 'Audio',
+        descricao: 'Höre die Frage, statt sie zu lesen, und antworte.',
+      },
+    },
     tempoPlaceholder: 'Optional',
     publico: 'Quiz öffentlich machen',
     jogar: 'Spielen',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Richtig',
     typeAnswer: 'Deine Antwort',
     typeAnswerHint: 'Groß-/Kleinschreibung, Akzente und zusätzliche Leerzeichen spielen keine Rolle.',
+    ouvirPergunta: 'Hör dir die Frage an',
+    mostrarTexto: 'Text anzeigen',
+    escrevaAlternativa: 'Tippe die richtige Antwort (Groß-/Kleinschreibung und Akzente zählen nicht).',
     feedbackCorrect: 'Richtig!',
     feedbackWrong: 'Falsch',
     correctWas: 'Richtige Antwort: {resposta}',

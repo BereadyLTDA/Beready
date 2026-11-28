@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'クイズの内容を説明...',
     nivel: '難易度',
     tempoLimite: '制限時間（分）',
+    modoEstudo: {
+      titulo: 'このクイズの学び方',
+      alternativas: {
+        nome: '選択式',
+        descricao: '選択肢から答えを選びます。',
+      },
+      escrita: {
+        nome: '記述',
+        descricao: '選択肢を見ずに答えを入力します。',
+      },
+      audio: {
+        nome: '音声',
+        descricao: '問題を読む代わりに聞いて答えます。',
+      },
+    },
     tempoPlaceholder: '任意',
     publico: 'クイズを公開する',
     jogar: 'プレイ',
@@ -272,6 +287,9 @@ export default {
     correctOption: '正解',
     typeAnswer: 'あなたの回答',
     typeAnswerHint: '大文字・小文字、アクセント記号、余分なスペースは区別されません。',
+    ouvirPergunta: '問題を聞いてください',
+    mostrarTexto: 'テキストを表示',
+    escrevaAlternativa: '正しい答えを入力してください（大文字・小文字やアクセントは問いません）。',
     feedbackCorrect: '正解！',
     feedbackWrong: '不正解',
     correctWas: '正解：{resposta}',

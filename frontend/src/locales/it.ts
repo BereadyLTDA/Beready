@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Descrivi il contenuto del quiz...',
     nivel: 'Livello di Difficoltà',
     tempoLimite: 'Limite di Tempo (minuti)',
+    modoEstudo: {
+      titulo: 'Come studiare questo quiz',
+      alternativas: {
+        nome: 'Scelta multipla',
+        descricao: 'Scegli la risposta tra le opzioni.',
+      },
+      escrita: {
+        nome: 'Scrittura',
+        descricao: 'Scrivi la risposta senza vedere le opzioni.',
+      },
+      audio: {
+        nome: 'Audio',
+        descricao: 'Ascolta la domanda invece di leggerla e rispondi.',
+      },
+    },
     tempoPlaceholder: 'Opzionale',
     publico: 'Rendi il quiz pubblico',
     jogar: 'Gioca',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Corretta',
     typeAnswer: 'La tua risposta',
     typeAnswerHint: 'Maiuscole, accenti e spazi in più non contano.',
+    ouvirPergunta: 'Ascolta la domanda',
+    mostrarTexto: 'Mostra il testo',
+    escrevaAlternativa: 'Scrivi la risposta corretta (maiuscole e accenti non contano).',
     feedbackCorrect: 'Corretto!',
     feedbackWrong: 'Sbagliato',
     correctWas: 'Risposta corretta: {resposta}',

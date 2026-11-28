@@ -1,3 +1,4 @@
+import type { QuizModoEstudo } from '@/core/types'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -28,6 +29,7 @@ export function useQuizAdd() {
     nivel_dificuldade: normalizeNivel(authStore.user?.nivel_ingles) as NivelDificuldade,
     tempo_limite: null as number | null,
     publico: false,
+    modo_estudo: 'alternativas' as QuizModoEstudo,
   })
 
   // Começa com uma questão de múltipla escolha em branco

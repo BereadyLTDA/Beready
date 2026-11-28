@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'صف محتوى الاختبار...',
     nivel: 'مستوى الصعوبة',
     tempoLimite: 'الحد الزمني (دقائق)',
+    modoEstudo: {
+      titulo: 'طريقة دراسة هذا الاختبار',
+      alternativas: {
+        nome: 'اختيارات',
+        descricao: 'اختر الإجابة من بين الخيارات.',
+      },
+      escrita: {
+        nome: 'كتابة',
+        descricao: 'اكتب الإجابة دون رؤية الخيارات.',
+      },
+      audio: {
+        nome: 'صوت',
+        descricao: 'استمع إلى السؤال بدلًا من قراءته ثم أجب.',
+      },
+    },
     tempoPlaceholder: 'اختياري',
     publico: 'جعل الاختبار عاماً',
     jogar: 'لعب',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'صحيحة',
     typeAnswer: 'إجابتك',
     typeAnswerHint: 'لا تهم الأحرف الكبيرة وعلامات التشكيل والمسافات الزائدة.',
+    ouvirPergunta: 'استمع إلى السؤال',
+    mostrarTexto: 'إظهار النص',
+    escrevaAlternativa: 'اكتب الإجابة الصحيحة (لا تهم الأحرف الكبيرة أو علامات التشكيل).',
     feedbackCorrect: 'صحيح!',
     feedbackWrong: 'خطأ',
     correctWas: 'الإجابة الصحيحة: {resposta}',

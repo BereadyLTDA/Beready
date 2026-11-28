@@ -40,6 +40,7 @@
             :placeholder="$t('quizes.tempoPlaceholder')"
             @update:model-value="form.tempo_limite = $event === '' || $event == null ? null : Number($event)"
           />
+          <QuizModoEstudo v-model="form.modo_estudo" class="quiz-form__full col-span-full" />
           <BaseCheckbox v-model="form.publico" class="quiz-form__full col-span-full" :label="$t('quizes.publico')" />
         </div>
       </BaseCard>
@@ -77,6 +78,7 @@ import {
 } from '@/shared/components/ui'
 import { normalizeNivel } from '@/shared/utils/nivelDificuldade'
 import QuizQuestoesEditor from '../components/QuizQuestoesEditor.vue'
+import QuizModoEstudo from '../components/QuizModoEstudo.vue'
 import { useQuizAdd } from './QuizAdd'
 
 const { t } = useI18n()

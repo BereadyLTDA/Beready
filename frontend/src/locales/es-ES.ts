@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Describe el contenido del cuestionario...',
     nivel: 'Nivel de Dificultad',
     tempoLimite: 'Tiempo Límite (minutos)',
+    modoEstudo: {
+      titulo: 'Cómo estudiar este quiz',
+      alternativas: {
+        nome: 'Alternativas',
+        descricao: 'Elige la respuesta entre las opciones.',
+      },
+      escrita: {
+        nome: 'Escritura',
+        descricao: 'Escribe la respuesta sin ver las opciones.',
+      },
+      audio: {
+        nome: 'Audio',
+        descricao: 'Escucha la pregunta en lugar de leerla y responde.',
+      },
+    },
     tempoPlaceholder: 'Opcional',
     publico: 'Hacer cuestionario público',
     jogar: 'Jugar',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Correcta',
     typeAnswer: 'Tu respuesta',
     typeAnswerHint: 'Las mayúsculas, los acentos y los espacios extra no importan.',
+    ouvirPergunta: 'Escucha la pregunta',
+    mostrarTexto: 'Mostrar el texto',
+    escrevaAlternativa: 'Escribe la respuesta correcta (mayúsculas y tildes no cuentan).',
     feedbackCorrect: '¡Correcto!',
     feedbackWrong: 'Incorrecto',
     correctWas: 'Respuesta correcta: {resposta}',

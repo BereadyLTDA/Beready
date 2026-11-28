@@ -177,10 +177,13 @@ const corrigir = (questao: QuizQuestao, resposta: { alternativa_id?: unknown; re
   const correta = questao.alternativas.find((a) => a.correta)
   const alternativaId = resposta.alternativa_id == null ? null : Number(resposta.alternativa_id)
   const texto = resposta.resposta == null ? null : String(resposta.resposta)
+  const digitada = questao.tipo === 'multipla_escolha' && alternativaId === null && texto !== null && texto !== ''
   const acertou =
     questao.tipo === 'completar'
       ? texto !== null && normalizar(texto) === normalizar(questao.resposta_esperada ?? '')
-      : alternativaId !== null && alternativaId === correta?.id
+      : digitada
+        ? normalizar(texto ?? '') === normalizar(correta?.texto ?? '')
+        : alternativaId !== null && alternativaId === correta?.id
   return {
     questao_id: questao.id,
     tipo: questao.tipo,
@@ -189,7 +192,8 @@ const corrigir = (questao: QuizQuestao, resposta: { alternativa_id?: unknown; re
     alternativa_id: alternativaId,
     resposta: texto,
     alternativa_correta_id: questao.tipo === 'multipla_escolha' ? (correta?.id ?? null) : null,
-    resposta_esperada: questao.tipo === 'completar' ? (questao.resposta_esperada ?? null) : null,
+    resposta_esperada:
+      questao.tipo === 'completar' ? (questao.resposta_esperada ?? null) : digitada ? (correta?.texto ?? null) : null,
     explicacao: questao.explicacao ?? null,
   }
 }

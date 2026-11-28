@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Quiz içeriğini açıklayın...',
     nivel: 'Zorluk Seviyesi',
     tempoLimite: 'Süre Sınırı (dakika)',
+    modoEstudo: {
+      titulo: 'Bu testi nasıl çalışacaksın',
+      alternativas: {
+        nome: 'Çoktan seçmeli',
+        descricao: 'Cevabı seçenekler arasından seç.',
+      },
+      escrita: {
+        nome: 'Yazma',
+        descricao: 'Seçenekleri görmeden cevabı yaz.',
+      },
+      audio: {
+        nome: 'Ses',
+        descricao: 'Soruyu okumak yerine dinle ve cevapla.',
+      },
+    },
     tempoPlaceholder: 'İsteğe bağlı',
     publico: 'Quiz herkese açık olsun',
     jogar: 'Oyna',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Doğru',
     typeAnswer: 'Cevabınız',
     typeAnswerHint: 'Büyük harfler, aksanlar ve fazladan boşluklar önemli değildir.',
+    ouvirPergunta: 'Soruyu dinle',
+    mostrarTexto: 'Metni göster',
+    escrevaAlternativa: 'Doğru cevabı yaz (büyük/küçük harf ve aksanlar önemli değil).',
     feedbackCorrect: 'Doğru!',
     feedbackWrong: 'Yanlış',
     correctWas: 'Doğru cevap: {resposta}',

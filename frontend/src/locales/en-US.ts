@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Describe the quiz content...',
     nivel: 'Difficulty Level',
     tempoLimite: 'Time Limit (minutes)',
+    modoEstudo: {
+      titulo: 'How to study this quiz',
+      alternativas: {
+        nome: 'Multiple choice',
+        descricao: 'Pick the answer from the options.',
+      },
+      escrita: {
+        nome: 'Writing',
+        descricao: 'Type the answer without seeing the options.',
+      },
+      audio: {
+        nome: 'Audio',
+        descricao: 'Listen to the question instead of reading it, then answer.',
+      },
+    },
     tempoPlaceholder: 'Optional',
     publico: 'Make quiz public',
     jogar: 'Play',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Correct',
     typeAnswer: 'Your answer',
     typeAnswerHint: 'Capital letters, accents and extra spaces do not matter.',
+    ouvirPergunta: 'Listen to the question',
+    mostrarTexto: 'Show the text',
+    escrevaAlternativa: 'Type the correct answer (case and accents don’t matter).',
     feedbackCorrect: 'Correct!',
     feedbackWrong: 'Incorrect',
     correctWas: 'Correct answer: {resposta}',

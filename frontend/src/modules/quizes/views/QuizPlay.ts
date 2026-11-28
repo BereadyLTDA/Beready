@@ -1,7 +1,8 @@
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { progressoService } from '@/modules/progresso/services/progressoService'
+import { useTempoEstudo } from '@/shared/composables/useTempoEstudo'
+import { useFala } from '@/shared/composables/useFala'
 import { quizService } from '../services/quizService'
 import { getApiErrorMessage } from '@/core/services/api'
 import { useAlert } from '@/shared/composables/useAlert'
@@ -42,7 +43,8 @@ export function useQuizPlay() {
   const finalizando = ref(false)
   const respostas = ref<QuizRespostaQuestao[]>([])
   const resultado = ref<QuizResultado | null>(null)
-  const sessionStartTime = ref(Date.now())
+  // Tempo de jogo enviado aos poucos (inclusive ao sair no meio do quiz)
+  const tempoEstudo = useTempoEstudo('quiz')
 
   const questoes = computed<QuizQuestao[]>(() => quiz.value?.questoes ?? [])
   const total = computed(() => questoes.value.length)
@@ -55,11 +57,31 @@ export function useQuizPlay() {
     () => !!quiz.value && quiz.value.usuario_id === authStore.user?.id && permissionStore.canEdit('quizes'),
   )
 
+  // Modo de estudo escolhido ao criar o quiz
+  const modoEstudo = computed(() => quiz.value?.modo_estudo ?? 'alternativas')
+  // Escrita: toda questão é respondida digitando (na múltipla escolha, o texto da alternativa certa)
+  const digitar = computed(() => questaoAtual.value?.tipo === 'completar' || modoEstudo.value === 'escrita')
+
+  // Áudio: a pergunta é lida em voz alta e o texto fica escondido até pedir ou responder
+  const fala = useFala()
+  const textoVisivel = ref(false)
+  const mostrarEnunciado = computed(
+    () => modoEstudo.value !== 'audio' || textoVisivel.value || !!correcaoAtual.value || !fala.suportado,
+  )
+  const ouvirPergunta = () => {
+    if (questaoAtual.value) fala.falar(questaoAtual.value.enunciado, { lang: 'en' })
+  }
+  watch(
+    () => [questaoAtual.value?.id, resultado.value] as const,
+    ([id, fim]) => {
+      textoVisivel.value = false
+      if (modoEstudo.value === 'audio' && id && !fim) ouvirPergunta()
+    },
+  )
+
   const podeResponder = computed(() => {
     if (!questaoAtual.value || correcaoAtual.value || verificando.value) return false
-    return questaoAtual.value.tipo === 'completar'
-      ? respostaTexto.value.trim() !== ''
-      : alternativaSelecionada.value !== null
+    return digitar.value ? respostaTexto.value.trim() !== '' : alternativaSelecionada.value !== null
   })
 
   const focar = async (id: string) => {
@@ -82,24 +104,12 @@ export function useQuizPlay() {
     }
   }
 
-  const registrarTempo = async () => {
-    const usuarioId = authStore.user?.id
-    const segundos = Math.floor((Date.now() - sessionStartTime.value) / 1000)
-    if (!usuarioId || segundos <= 0) return
-
-    try {
-      await progressoService.incrementarTempo(segundos, usuarioId, 'quiz')
-    } catch {
-      // Best-effort: não interrompe o jogo
-    }
-  }
-
   const responder = async () => {
     const questao = questaoAtual.value
     if (!quiz.value || !questao || !podeResponder.value) return
 
     const resposta: Omit<QuizRespostaQuestao, 'questao_id'> =
-      questao.tipo === 'completar'
+      digitar.value
         ? { resposta: respostaTexto.value.trim() }
         : { alternativa_id: alternativaSelecionada.value ?? undefined }
 
@@ -124,7 +134,7 @@ export function useQuizPlay() {
     try {
       const response = await quizService.finalizar(quiz.value.id, respostas.value)
       resultado.value = response.data.data
-      await registrarTempo()
+      tempoEstudo.enviar()
       checarNovas()
       focar('quiz-play-result')
     } catch (err) {
@@ -162,12 +172,10 @@ export function useQuizPlay() {
         const questao = questoes.value.find((q) => q.id === correcao.questao_id)
         if (!questao) return null
 
-        const suaResposta =
-          questao.tipo === 'completar' ? correcao.resposta ?? '' : textoAlternativa(questao, correcao.alternativa_id)
+        // Resposta digitada (completar ou modo escrita) ou alternativa escolhida
+        const suaResposta = correcao.resposta ?? textoAlternativa(questao, correcao.alternativa_id)
         const respostaCorreta =
-          questao.tipo === 'completar'
-            ? correcao.resposta_esperada ?? ''
-            : textoAlternativa(questao, correcao.alternativa_correta_id)
+          correcao.resposta_esperada ?? textoAlternativa(questao, correcao.alternativa_correta_id)
 
         return { questao, correcao, suaResposta, respostaCorreta }
       })
@@ -181,7 +189,6 @@ export function useQuizPlay() {
     correcaoAtual.value = null
     respostas.value = []
     resultado.value = null
-    sessionStartTime.value = Date.now()
     focar('quiz-play-question')
   }
 
@@ -190,7 +197,6 @@ export function useQuizPlay() {
   }
 
   onMounted(() => {
-    sessionStartTime.value = Date.now()
     loadQuiz()
   })
 
@@ -206,6 +212,11 @@ export function useQuizPlay() {
     verificando,
     finalizando,
     podeResponder,
+    modoEstudo,
+    digitar,
+    mostrarEnunciado,
+    textoVisivel,
+    ouvirPergunta,
     isLast,
     isFinished,
     resultado,

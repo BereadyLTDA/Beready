@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Опишите содержание викторины...',
     nivel: 'Уровень сложности',
     tempoLimite: 'Лимит времени (минуты)',
+    modoEstudo: {
+      titulo: 'Как проходить этот тест',
+      alternativas: {
+        nome: 'Варианты',
+        descricao: 'Выберите ответ из вариантов.',
+      },
+      escrita: {
+        nome: 'Письмо',
+        descricao: 'Введите ответ, не видя вариантов.',
+      },
+      audio: {
+        nome: 'Аудио',
+        descricao: 'Слушайте вопрос вместо чтения и отвечайте.',
+      },
+    },
     tempoPlaceholder: 'Необязательно',
     publico: 'Сделать викторину публичной',
     jogar: 'Играть',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Верно',
     typeAnswer: 'Ваш ответ',
     typeAnswerHint: 'Регистр букв, диакритические знаки и лишние пробелы не важны.',
+    ouvirPergunta: 'Послушайте вопрос',
+    mostrarTexto: 'Показать текст',
+    escrevaAlternativa: 'Введите правильный ответ (регистр и диакритика не важны).',
     feedbackCorrect: 'Верно!',
     feedbackWrong: 'Неверно',
     correctWas: 'Правильный ответ: {resposta}',

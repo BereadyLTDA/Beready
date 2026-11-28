@@ -151,11 +151,22 @@ export interface Quiz {
   total_questoes: number
   tempo_limite?: number | null
   publico: boolean
+  /** Como o quiz é estudado (padrão: alternativas) */
+  modo_estudo?: QuizModoEstudo
   criado_em: string
   atualizado_em: string
   // GET /quizes/{id}: questões sem gabarito
   questoes?: QuizQuestao[]
 }
+
+export type QuizModoEstudo = 'alternativas' | 'escrita' | 'audio'
+
+/** Modos de estudo do quiz, com o ícone de cada um (criar/editar e jogar) */
+export const MODOS_ESTUDO: { valor: QuizModoEstudo; icone: 'clipboard' | 'pencil' | 'speaker' }[] = [
+  { valor: 'alternativas', icone: 'clipboard' },
+  { valor: 'escrita', icone: 'pencil' },
+  { valor: 'audio', icone: 'speaker' },
+]
 
 export type QuizQuestaoTipo = 'multipla_escolha' | 'completar'
 

@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: 'Opisz zawartość quizu...',
     nivel: 'Poziom trudności',
     tempoLimite: 'Limit czasu (minuty)',
+    modoEstudo: {
+      titulo: 'Jak uczyć się z tego quizu',
+      alternativas: {
+        nome: 'Wybór',
+        descricao: 'Wybierz odpowiedź spośród opcji.',
+      },
+      escrita: {
+        nome: 'Pisanie',
+        descricao: 'Wpisz odpowiedź, nie widząc opcji.',
+      },
+      audio: {
+        nome: 'Audio',
+        descricao: 'Posłuchaj pytania zamiast je czytać i odpowiedz.',
+      },
+    },
     tempoPlaceholder: 'Opcjonalne',
     publico: 'Udostępnij quiz publicznie',
     jogar: 'Graj',
@@ -272,6 +287,9 @@ export default {
     correctOption: 'Poprawna',
     typeAnswer: 'Twoja odpowiedź',
     typeAnswerHint: 'Wielkość liter, znaki diakrytyczne i dodatkowe spacje nie mają znaczenia.',
+    ouvirPergunta: 'Posłuchaj pytania',
+    mostrarTexto: 'Pokaż tekst',
+    escrevaAlternativa: 'Wpisz poprawną odpowiedź (wielkość liter i akcenty nie mają znaczenia).',
     feedbackCorrect: 'Dobrze!',
     feedbackWrong: 'Źle',
     correctWas: 'Poprawna odpowiedź: {resposta}',

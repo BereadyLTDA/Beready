@@ -200,6 +200,21 @@ export default {
     descricaoPlaceholder: '퀴즈 내용 설명...',
     nivel: '난이도',
     tempoLimite: '시간 제한 (분)',
+    modoEstudo: {
+      titulo: '이 퀴즈 공부 방법',
+      alternativas: {
+        nome: '객관식',
+        descricao: '보기 중에서 답을 고르세요.',
+      },
+      escrita: {
+        nome: '쓰기',
+        descricao: '보기 없이 답을 입력하세요.',
+      },
+      audio: {
+        nome: '오디오',
+        descricao: '문제를 읽는 대신 듣고 답하세요.',
+      },
+    },
     tempoPlaceholder: '선택 사항',
     publico: '퀴즈 공개',
     jogar: '플레이',
@@ -272,6 +287,9 @@ export default {
     correctOption: '정답',
     typeAnswer: '내 답',
     typeAnswerHint: '대소문자, 악센트, 여분의 공백은 구분하지 않습니다.',
+    ouvirPergunta: '문제를 들어 보세요',
+    mostrarTexto: '텍스트 보기',
+    escrevaAlternativa: '정답을 입력하세요(대소문자와 악센트는 상관없음).',
     feedbackCorrect: '정답입니다!',
     feedbackWrong: '오답입니다',
     correctWas: '정답: {resposta}',
