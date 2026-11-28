@@ -29,16 +29,18 @@
               :icon-end="form.tema === opt.value ? 'check' : undefined"
               :aria-pressed="form.tema === opt.value"
               block
-              @click="form.tema = opt.value"
+              @click="mudarAparencia({ tema: opt.value })"
             >
               {{ opt.label }}
             </BaseButton>
           </div>
+          <p class="text-sm text-text-muted">{{ $t('preferencias.aparenciaNaHora') }}</p>
         </div>
 
         <div class="user-preferences__switches flex flex-col gap-4 rounded-lg border border-solid border-border bg-surface-muted p-4">
           <BaseSwitch
-            v-model="form.modo_daltonico"
+            :model-value="form.modo_daltonico"
+            @update:model-value="mudarAparencia({ modo_daltonico: Boolean($event) })"
             :label="$t('preferencias.modoDaltonico')"
             :hint="$t('preferencias.modoDaltonicoHelper')"
           />
@@ -182,7 +184,12 @@ const dificuldadeLabelId = `pref-dificuldade-${uid}`
 const metaId = `pref-meta-${uid}`
 
 const authStore = useAuthStore()
-const { form, loading, saving, fetchPreferencias, savePreferencias } = usePreferencias()
+const { form, loading, saving, fetchPreferencias, savePreferencias, salvarAparencia } = usePreferencias()
+
+// Tema e modo daltônico valem na hora (como o idioma); o resto espera o botão Salvar
+const mudarAparencia = (mudanca: Parameters<typeof salvarAparencia>[0]) => {
+  void salvarAparencia(mudanca)
+}
 
 const handleSave = async () => {
   const userId = authStore.user?.id

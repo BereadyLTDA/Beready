@@ -9,4 +9,9 @@ export const preferenciaService = {
   save: (data: Omit<Preferencia, 'id'>) => {
     return api.post('/preferencias', data)
   },
+
+  // Só alguns campos (o servidor atualiza o que vier): usado pela aparência, salva na hora
+  salvarCampos: (data: Partial<Omit<Preferencia, 'id'>>) => {
+    return api.post('/preferencias', data)
+  },
 }

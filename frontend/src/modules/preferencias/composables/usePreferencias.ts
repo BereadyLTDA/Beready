@@ -72,6 +72,25 @@ export function usePreferencias() {
     }
   }
 
+  /**
+   * Aparência (tema e modo daltônico): aplica na hora e grava só esses campos, como o idioma.
+   * O resto do formulário continua esperando o botão Salvar. Se a gravação falhar, desfaz.
+   */
+  const salvarAparencia = async (mudanca: Partial<{ tema: 'claro' | 'escuro'; modo_daltonico: boolean }>) => {
+    const anterior = { tema: form.tema, modo_daltonico: form.modo_daltonico }
+    Object.assign(form, mudanca)
+    aplicarPreferenciasGlobais()
+    try {
+      const response = await preferenciaService.salvarCampos({ tema: form.tema, modo_daltonico: form.modo_daltonico })
+      if (!response.data.success) throw new Error(response.data.message)
+    } catch (err: unknown) {
+      console.error('Erro ao salvar a aparência:', err)
+      Object.assign(form, anterior)
+      aplicarPreferenciasGlobais()
+      error(t('preferencias.aparenciaNaoSalva'))
+    }
+  }
+
   const savePreferencias = async (usuarioId: number) => {
     saving.value = true
     try {
@@ -109,6 +128,7 @@ export function usePreferencias() {
     saving,
     fetchPreferencias,
     savePreferencias,
+    salvarAparencia,
     aplicarPreferenciasGlobais,
   }
 }
