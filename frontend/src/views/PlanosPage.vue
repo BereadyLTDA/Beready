@@ -3,6 +3,7 @@
 <template>
   <!-- Página pública: logado, mostra o navbar como as outras telas; sem sessão, volta para o login -->
   <AppNavbar v-if="isAuthenticated" />
+  <PublicHeader v-else />
   <PageContainer as="main" class="planos min-h-screen">
     <PageHeader
       :title="$t('planos.title')"
@@ -171,6 +172,7 @@ import {
   PageHeader,
 } from '@/shared/components/ui'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
+import PublicHeader from '@/components/layout/PublicHeader.vue'
 import { usePlanosPage } from './PlanosPage'
 
 const {

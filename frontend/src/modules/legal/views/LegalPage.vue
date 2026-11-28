@@ -1,6 +1,7 @@
 <template>
   <!-- Página pública: termos de uso ou política de privacidade -->
   <AppNavbar v-if="authStore.isAuthenticated" />
+  <PublicHeader v-else />
   <PageContainer as="main" size="md" class="legal">
     <PageHeader
       :title="tipo === 'termos' ? $t('legal.termos') : $t('legal.privacidade')"
@@ -29,12 +30,17 @@
       </router-link>
     </p>
   </PageContainer>
+  <footer class="border-0 border-t border-solid border-border px-gutter py-4">
+    <LinksLegais />
+  </footer>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
+import LinksLegais from '@/components/layout/LinksLegais.vue'
+import PublicHeader from '@/components/layout/PublicHeader.vue'
 import { BaseAlert, BaseCard, PageContainer, PageHeader } from '@/shared/components/ui'
 import { CONTATO_EMAIL } from '@/shared/config/env'
 import { formatDate } from '@/shared/utils/intl'
