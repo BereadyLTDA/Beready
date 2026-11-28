@@ -6,15 +6,15 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "anthropic-ai/sdk": "^1.8",
-        "firebase/php-jwt": "^7.2",
-        "laravel/framework": "^13.17",
-        "laravel/octane": "^2.24",
-        "laravel/socialite": "^5.32",
-        "laravel/tinker": "^3.0",
+        "anthropic-ai/sdk": "^1.12",
+        "firebase/php-jwt": "^7.2.2",
+        "laravel/framework": "^13.43",
+        "laravel/octane": "^2.26",
+        "laravel/socialite": "^5.33",
+        "laravel/tinker": "^3.2",
         "predis/predis": "^3.7",
-        "sentry/sentry-laravel": "^4.30",
-        "stripe/stripe-php": "^21.1"
+        "sentry/sentry-laravel": "^4.31",
+        "stripe/stripe-php": "^23.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -24,7 +24,7 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "nyholm/psr7": "*",
-        "phpunit/phpunit": "^12.5.12",
+        "phpunit/phpunit": "^13.4.7",
         "symfony/psr-http-message-bridge": "*"
     },
     "autoload": {

@@ -41,7 +41,7 @@ export default defineConfig({
       template: {
         compilerOptions: {
           // Permite nomes de componentes com uma única palavra
-          isCustomElement: (tag) => false,
+          isCustomElement: () => false,
         },
       },
     }),
