@@ -416,6 +416,8 @@ export default {
     salvar: 'Zapisz preferencje',
     salvarSucesso: 'Preferencje zapisane pomyślnie!',
     errorSave: 'Błąd podczas zapisywania preferencji',
+    aparenciaNaHora: 'Motyw i tryb dla daltonistów działają i zapisują się od razu po wybraniu.',
+    aparenciaNaoSalva: 'Nie udało się zapisać wyglądu. Spróbuj ponownie.',
   },
   idiomas: {
     pt: 'Portugalski',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'Adres e-mail się nie zgadza',
     deleteSuccess: 'Konto zostało usunięte!',
     deleteError: 'Błąd podczas usuwania konta',
+    nivelAjuda: 'Wybierz poziom, który Twoim zdaniem masz. Test poziomujący może go później zmienić.',
+    nivelAjudaPerfil: 'Zmiana poziomu tutaj zastępuje wynik testu wybranym poziomem.',
   },
   admin: {
     title: 'Panel administracyjny',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Test poziomujący',
-    subtitulo: 'Sprawdź swój poziom angielskiego w około 5 minut.',
+    subtitulo: 'Sprawdź swój poziom angielskiego w szybkim, średnim lub pełnym teście.',
     seuNivel: 'Twój poziom',
     acertos: '{acertos} z {total} poprawnych',
     refazerEm: 'możesz powtórzyć od {data}',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Postęp testu',
     posicao: 'Pytanie {atual} z {total}',
     introTitulo: 'Jak to działa',
-    introQuestoes: '12 pytań z gramatyki i słownictwa, jedno po drugim.',
+    introQuestoes: 'Pytania z gramatyki, słownictwa i czytania, po jednym.',
     introAdaptativo: 'Test się dostosowuje: trudniejszy po dobrych odpowiedziach, łatwiejszy po błędach.',
-    introResultado: 'Na koniec otrzymasz poziom (A1–C1), który trafi do Twojego profilu.',
+    introResultado: 'Na koniec otrzymasz poziom (A1–C2), który zastąpi poziom podany w profilu.',
     comecar: 'Rozpocznij test',
     depois: 'Później',
-    correta: 'Dobra odpowiedź.',
-    incorreta: 'Zła odpowiedź.',
     convite: 'Sprawdź swój poziom angielskiego',
-    conviteTexto: 'Krótki test z 12 pytaniami dopasuje treści do Twojego poziomu.',
+    conviteTexto: 'Krótki test dopasuje treści aplikacji do Twojego poziomu.',
     niveis: {
       A1: {
         nome: 'Początkujący',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Zaawansowany',
         descricao: 'Swobodnie używa języka w kontekstach społecznych, akademickich i zawodowych.',
+      },
+      C2: {
+        nome: 'Biegłość',
+        descricao: 'Rozumie praktycznie wszystko, co czyta i słyszy, i wypowiada się swobodnie i precyzyjnie.',
+      },
+    },
+    introVoltar: 'Możesz wrócić i zmienić odpowiedź; kolejne pytania zostaną ułożone od nowa od tego miejsca.',
+    conviteDeclarado: 'Na razie obowiązuje podany przez Ciebie poziom: {nivel}.',
+    escolhaModo: 'Wybierz długość testu',
+    modoDetalhe: '{questoes} pytań · około {minutos} min',
+    voltar: 'Poprzednie pytanie',
+    voltou: 'Wróciłeś do pytania {atual}. Po odpowiedzi test będzie kontynuowany od tego miejsca.',
+    respostaRegistrada: 'Odpowiedź zapisana.',
+    historico: 'Postępy',
+    origemTeste: 'Według testu z {data}',
+    origemAutodeclarado: 'Własna ocena',
+    convitePerfil: 'Zrób test, aby potwierdzić podany poziom.',
+    fazerTeste: 'Zrób test poziomujący',
+    verTeste: 'Zobacz test poziomujący',
+    modos: {
+      rapido: {
+        nome: 'Szybki',
+        descricao: 'Aby w kilka minut poznać swój przybliżony poziom.',
+      },
+      moderado: {
+        nome: 'Średni',
+        descricao: 'Dobra równowaga między czasem a dokładnością.',
+      },
+      completo: {
+        nome: 'Pełny',
+        descricao: 'Najdokładniejszy wynik, z większą liczbą pytań na każdym poziomie.',
       },
     },
   },

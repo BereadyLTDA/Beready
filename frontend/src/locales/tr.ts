@@ -416,6 +416,8 @@ export default {
     salvar: 'Tercihleri Kaydet',
     salvarSucesso: 'Tercihler başarıyla kaydedildi!',
     errorSave: 'Tercihler kaydedilirken hata oluştu',
+    aparenciaNaHora: 'Tema ve renk körlüğü modu seçtiğin anda uygulanır ve kaydedilir.',
+    aparenciaNaoSalva: 'Görünüm kaydedilemedi. Tekrar dene.',
   },
   idiomas: {
     pt: 'Portekizce',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'E-posta eşleşmiyor',
     deleteSuccess: 'Hesap başarıyla silindi!',
     deleteError: 'Hesap silinirken hata oluştu',
+    nivelAjuda: 'Sahip olduğunu düşündüğün seviyeyi seç. Seviye testi bunu daha sonra güncelleyebilir.',
+    nivelAjudaPerfil: 'Seviyeyi burada değiştirmek, test sonucunun yerine seçtiğin seviyeyi koyar.',
   },
   admin: {
     title: 'Yönetim Paneli',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Seviye testi',
-    subtitulo: 'İngilizce seviyenizi yaklaşık 5 dakikada öğrenin.',
+    subtitulo: 'Hızlı, orta veya tam bir testle İngilizce seviyeni öğren.',
     seuNivel: 'Seviyeniz',
     acertos: '{total} sorudan {acertos} doğru',
     refazerEm: '{data} tarihinden itibaren tekrar yapılabilir',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Test ilerlemesi',
     posicao: 'Soru {atual} / {total}',
     introTitulo: 'Nasıl çalışır',
-    introQuestoes: 'Tek tek 12 dilbilgisi ve kelime sorusu.',
+    introQuestoes: 'Dil bilgisi, kelime ve okuma soruları, birer birer.',
     introAdaptativo: 'Test uyum sağlar: doğru yanıtta zorlaşır, yanlışta kolaylaşır.',
-    introResultado: 'Sonunda seviyenizi (A1–C1) alırsınız ve profilinize işlenir.',
+    introResultado: 'Sonunda seviyeni (A1–C2) öğrenirsin; bu seviye profilinde belirttiğin seviyenin yerini alır.',
     comecar: 'Teste başla',
     depois: 'Daha sonra',
-    correta: 'Doğru cevap.',
-    incorreta: 'Yanlış cevap.',
     convite: 'İngilizce seviyenizi öğrenin',
-    conviteTexto: '12 soruluk kısa bir test içeriği seviyenize göre ayarlar.',
+    conviteTexto: 'Kısa bir test, uygulamanın içeriğini seviyene göre ayarlar.',
     niveis: {
       A1: {
         nome: 'Başlangıç',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'İleri',
         descricao: 'Dili sosyal, akademik ve profesyonel ortamlarda esnek biçimde kullanır.',
+      },
+      C2: {
+        nome: 'Ustalık',
+        descricao: 'Okuduğu ve duyduğu hemen her şeyi anlar, kendini doğal ve kesin biçimde ifade eder.',
+      },
+    },
+    introVoltar: 'Geri dönüp bir cevabı değiştirebilirsin; sonraki sorular oradan itibaren yeniden belirlenir.',
+    conviteDeclarado: 'Şimdilik belirttiğin seviye geçerli: {nivel}.',
+    escolhaModo: 'Testin uzunluğunu seç',
+    modoDetalhe: '{questoes} soru · yaklaşık {minutos} dk',
+    voltar: 'Önceki soru',
+    voltou: '{atual}. soruya geri döndün. Cevapladığında test buradan devam eder.',
+    respostaRegistrada: 'Cevap kaydedildi.',
+    historico: 'Gelişim',
+    origemTeste: '{data} tarihli teste göre',
+    origemAutodeclarado: 'Kendi beyanı',
+    convitePerfil: 'Belirttiğin seviyeyi doğrulamak için testi yap.',
+    fazerTeste: 'Seviye testini yap',
+    verTeste: 'Seviye testini gör',
+    modos: {
+      rapido: {
+        nome: 'Hızlı',
+        descricao: 'Birkaç dakikada seviyen hakkında fikir edinmek için.',
+      },
+      moderado: {
+        nome: 'Orta',
+        descricao: 'Süre ve doğruluk arasında iyi bir denge.',
+      },
+      completo: {
+        nome: 'Tam',
+        descricao: 'Her seviyede daha fazla soruyla en doğru sonuç.',
       },
     },
   },

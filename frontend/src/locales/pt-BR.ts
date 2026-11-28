@@ -416,6 +416,8 @@ export default {
     salvar: 'Salvar Preferências',
     salvarSucesso: 'Preferências salvas com sucesso!',
     errorSave: 'Erro ao salvar preferências',
+    aparenciaNaHora: 'O tema e o modo daltônico valem e são salvos assim que você escolhe.',
+    aparenciaNaoSalva: 'Não foi possível salvar a aparência. Tente de novo.',
   },
   idiomas: {
     pt: 'Português',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'E-mail não confere',
     deleteSuccess: 'Conta excluída com sucesso!',
     deleteError: 'Erro ao excluir conta',
+    nivelAjuda: 'Escolha o nível que você acha que tem. O teste de nivelamento pode ajustá-lo depois.',
+    nivelAjudaPerfil: 'Mudar o nível aqui substitui o resultado do teste pelo nível que você escolher.',
   },
   admin: {
     title: 'Painel Administrativo',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Teste de nivelamento',
-    subtitulo: 'Descubra seu nível de inglês em cerca de 5 minutos.',
+    subtitulo: 'Descubra seu nível de inglês com um teste rápido, moderado ou completo.',
     seuNivel: 'Seu nível',
     acertos: '{acertos} de {total} acertos',
     refazerEm: 'pode refazer a partir de {data}',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Andamento do teste',
     posicao: 'Questão {atual} de {total}',
     introTitulo: 'Como funciona',
-    introQuestoes: '12 questões de gramática e vocabulário, uma por vez.',
+    introQuestoes: 'Questões de gramática, vocabulário e leitura, uma por vez.',
     introAdaptativo: 'O teste se adapta: fica mais difícil quando você acerta e mais fácil quando erra.',
-    introResultado: 'No fim, você recebe o nível (A1 a C1) e ele passa a valer no seu perfil.',
+    introResultado: 'No fim, você recebe o nível (A1 a C2), que substitui o nível que você declarou no perfil.',
     comecar: 'Começar o teste',
     depois: 'Fazer depois',
-    correta: 'Resposta certa.',
-    incorreta: 'Resposta errada.',
     convite: 'Descubra seu nível de inglês',
-    conviteTexto: 'Um teste rápido de 12 questões ajusta o conteúdo ao seu nível.',
+    conviteTexto: 'Um teste curto ajusta o conteúdo do app ao seu nível.',
     niveis: {
       A1: {
         nome: 'Iniciante',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Avançado',
         descricao: 'Usa a língua com flexibilidade em contextos sociais, acadêmicos e profissionais.',
+      },
+      C2: {
+        nome: 'Proficiente',
+        descricao: 'Entende praticamente tudo o que lê e ouve e se expressa com naturalidade e precisão.',
+      },
+    },
+    introVoltar: 'Dá para voltar e mudar uma resposta; as questões seguintes são refeitas a partir dali.',
+    conviteDeclarado: 'Hoje vale o nível que você declarou: {nivel}.',
+    escolhaModo: 'Escolha o tamanho do teste',
+    modoDetalhe: '{questoes} questões · cerca de {minutos} min',
+    voltar: 'Questão anterior',
+    voltou: 'Você voltou para a questão {atual}. Ao responder, o teste segue a partir daqui.',
+    respostaRegistrada: 'Resposta registrada.',
+    historico: 'Evolução',
+    origemTeste: 'Pelo teste em {data}',
+    origemAutodeclarado: 'Autodeclarado',
+    convitePerfil: 'Faça o teste para confirmar o nível que você declarou.',
+    fazerTeste: 'Fazer o teste de nivelamento',
+    verTeste: 'Ver o teste de nivelamento',
+    modos: {
+      rapido: {
+        nome: 'Rápido',
+        descricao: 'Para ter uma ideia do seu nível em poucos minutos.',
+      },
+      moderado: {
+        nome: 'Moderado',
+        descricao: 'Um bom equilíbrio entre tempo e precisão.',
+      },
+      completo: {
+        nome: 'Completo',
+        descricao: 'O resultado mais preciso, com mais questões em cada nível.',
       },
     },
   },

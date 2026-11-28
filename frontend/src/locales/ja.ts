@@ -416,6 +416,8 @@ export default {
     salvar: '設定を保存',
     salvarSucesso: '設定が正常に保存されました！',
     errorSave: '設定の保存中にエラーが発生しました',
+    aparenciaNaHora: 'テーマと色覚サポートモードは選んだ時点で適用・保存されます。',
+    aparenciaNaoSalva: '表示設定を保存できませんでした。もう一度お試しください。',
   },
   idiomas: {
     pt: 'ポルトガル語',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'メールアドレスが一致しません',
     deleteSuccess: 'アカウントを削除しました！',
     deleteError: 'アカウントの削除に失敗しました',
+    nivelAjuda: '自分に当てはまると思うレベルを選んでください。あとでレベル診断テストで調整できます。',
+    nivelAjudaPerfil: 'ここでレベルを変更すると、テスト結果の代わりに選んだレベルが使われます。',
   },
   admin: {
     title: '管理者パネル',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'レベル診断テスト',
-    subtitulo: '約 5 分で英語のレベルがわかります。',
+    subtitulo: 'クイック・標準・フルの 3 種類のテストから英語レベルを診断できます。',
     seuNivel: 'あなたのレベル',
     acertos: '{total} 問中 {acertos} 問正解',
     refazerEm: '{data} から再受験できます',
@@ -771,15 +775,13 @@ export default {
     progresso: 'テストの進み具合',
     posicao: '{total} 問中 {atual} 問目',
     introTitulo: 'しくみ',
-    introQuestoes: '文法と語彙の 12 問を 1 問ずつ出題します。',
+    introQuestoes: '文法・語彙・読解の問題が 1 問ずつ出題されます。',
     introAdaptativo: '正解すると難しく、間違えるとやさしくなる適応型テストです。',
-    introResultado: '最後にレベル（A1〜C1）が表示され、プロフィールに反映されます。',
+    introResultado: '最後にレベル（A1〜C2）が表示され、プロフィールで申告したレベルが置き換えられます。',
     comecar: 'テストを始める',
     depois: 'あとで',
-    correta: '正解です。',
-    incorreta: '不正解です。',
     convite: '英語のレベルを確認しましょう',
-    conviteTexto: '12 問の短いテストで内容をあなたのレベルに合わせます。',
+    conviteTexto: '短いテストで、アプリの内容があなたのレベルに合わせて調整されます。',
     niveis: {
       A1: {
         nome: '入門',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: '上級',
         descricao: '社会・学術・仕事の場面で言語を柔軟に使える。',
+      },
+      C2: {
+        nome: '熟達',
+        descricao: '読んだり聞いたりしたことをほぼすべて理解し、自然かつ正確に表現できる。',
+      },
+    },
+    introVoltar: '前の問題に戻って解答を変更できます。その場合、以降の問題はそこから出題し直されます。',
+    conviteDeclarado: '現在は申告したレベルが使われています: {nivel}。',
+    escolhaModo: 'テストの長さを選んでください',
+    modoDetalhe: '{questoes} 問 · 約 {minutos} 分',
+    voltar: '前の問題',
+    voltou: '問題 {atual} に戻りました。解答すると、ここからテストが続きます。',
+    respostaRegistrada: '解答を記録しました。',
+    historico: '推移',
+    origemTeste: '{data} のテスト結果',
+    origemAutodeclarado: '自己申告',
+    convitePerfil: 'テストを受けて、申告したレベルを確認しましょう。',
+    fazerTeste: 'レベル診断テストを受ける',
+    verTeste: 'レベル診断テストを見る',
+    modos: {
+      rapido: {
+        nome: 'クイック',
+        descricao: '数分でおおよそのレベルを知りたいときに。',
+      },
+      moderado: {
+        nome: '標準',
+        descricao: '時間と精度のバランスが取れたテストです。',
+      },
+      completo: {
+        nome: 'フル',
+        descricao: '各レベルの問題数が多く、最も正確な結果が得られます。',
       },
     },
   },

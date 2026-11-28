@@ -12,6 +12,10 @@ export interface User {
   role: UserRole
   telefone?: string | null
   nivel_ingles?: string
+  /** Nível do CEFR (A1 a C2): autodeclarado ou resultado do teste de nivelamento */
+  nivel_cefr?: string | null
+  nivel_origem?: 'autodeclarado' | 'teste' | null
+  nivel_atualizado_em?: string | null
   idioma_preferido?: string
   objetivos_aprendizado?: string | null
   status?: string

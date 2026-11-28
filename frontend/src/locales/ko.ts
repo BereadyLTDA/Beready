@@ -416,6 +416,8 @@ export default {
     salvar: '환경설정 저장',
     salvarSucesso: '환경 설정이 성공적으로 저장되었습니다!',
     errorSave: '환경 설정 저장 중 오류가 발생했습니다',
+    aparenciaNaHora: '테마와 색각 이상 모드는 선택하는 즉시 적용되고 저장됩니다.',
+    aparenciaNaoSalva: '화면 설정을 저장하지 못했습니다. 다시 시도하세요.',
   },
   idiomas: {
     pt: '포르투갈어',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: '이메일이 일치하지 않습니다',
     deleteSuccess: '계정이 삭제되었습니다!',
     deleteError: '계정을 삭제하지 못했습니다',
+    nivelAjuda: '자신에게 맞다고 생각하는 레벨을 선택하세요. 나중에 레벨 테스트로 조정할 수 있습니다.',
+    nivelAjudaPerfil: '여기서 레벨을 바꾸면 테스트 결과 대신 선택한 레벨이 적용됩니다.',
   },
   admin: {
     title: '관리자 패널',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: '레벨 테스트',
-    subtitulo: '약 5분 만에 영어 레벨을 알아보세요.',
+    subtitulo: '빠른, 보통, 전체 테스트 중 하나로 영어 레벨을 확인하세요.',
     seuNivel: '나의 레벨',
     acertos: '{total}문제 중 {acertos}문제 정답',
     refazerEm: '{data}부터 다시 볼 수 있어요',
@@ -771,15 +775,13 @@ export default {
     progresso: '테스트 진행',
     posicao: '{total}문제 중 {atual}번째',
     introTitulo: '진행 방식',
-    introQuestoes: '문법과 어휘 12문제를 하나씩 풉니다.',
+    introQuestoes: '문법, 어휘, 읽기 문제가 한 번에 하나씩 나옵니다.',
     introAdaptativo: '맞히면 어려워지고 틀리면 쉬워지는 적응형 테스트입니다.',
-    introResultado: '마지막에 레벨(A1~C1)이 나오고 프로필에 반영됩니다.',
+    introResultado: '마지막에 레벨(A1~C2)을 받게 되며, 프로필에 입력한 레벨을 대신합니다.',
     comecar: '테스트 시작',
     depois: '나중에',
-    correta: '정답입니다.',
-    incorreta: '오답입니다.',
     convite: '내 영어 레벨 알아보기',
-    conviteTexto: '12문제의 짧은 테스트로 학습 내용을 레벨에 맞춥니다.',
+    conviteTexto: '짧은 테스트로 앱의 콘텐츠를 내 레벨에 맞춥니다.',
     niveis: {
       A1: {
         nome: '입문',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: '고급',
         descricao: '사회·학업·직업 상황에서 언어를 유연하게 사용합니다.',
+      },
+      C2: {
+        nome: '숙달',
+        descricao: '읽고 듣는 거의 모든 것을 이해하고 자연스럽고 정확하게 표현합니다.',
+      },
+    },
+    introVoltar: '이전 문제로 돌아가 답을 바꿀 수 있으며, 이후 문제는 그 지점부터 다시 출제됩니다.',
+    conviteDeclarado: '지금은 직접 입력한 레벨이 적용됩니다: {nivel}.',
+    escolhaModo: '테스트 길이를 선택하세요',
+    modoDetalhe: '{questoes}문항 · 약 {minutos}분',
+    voltar: '이전 문제',
+    voltou: '{atual}번 문제로 돌아왔습니다. 답하면 여기서부터 테스트가 이어집니다.',
+    respostaRegistrada: '답이 기록되었습니다.',
+    historico: '변화',
+    origemTeste: '{data} 테스트 결과',
+    origemAutodeclarado: '직접 입력',
+    convitePerfil: '테스트를 보고 입력한 레벨을 확인하세요.',
+    fazerTeste: '레벨 테스트 보기',
+    verTeste: '레벨 테스트 확인',
+    modos: {
+      rapido: {
+        nome: '빠른',
+        descricao: '몇 분 만에 대략적인 레벨을 알고 싶을 때.',
+      },
+      moderado: {
+        nome: '보통',
+        descricao: '시간과 정확도의 균형이 좋은 테스트입니다.',
+      },
+      completo: {
+        nome: '전체',
+        descricao: '레벨마다 문제가 더 많아 가장 정확한 결과를 얻을 수 있습니다.',
       },
     },
   },

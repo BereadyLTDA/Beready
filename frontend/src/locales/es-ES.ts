@@ -416,6 +416,8 @@ export default {
     salvar: 'Guardar Preferencias',
     salvarSucesso: '¡Preferencias guardadas con éxito!',
     errorSave: 'Error al guardar preferencias',
+    aparenciaNaHora: 'El tema y el modo daltónico se aplican y se guardan en cuanto los eliges.',
+    aparenciaNaoSalva: 'No se pudo guardar la apariencia. Inténtalo de nuevo.',
   },
   idiomas: {
     pt: 'Portugués',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'El correo electrónico no coincide',
     deleteSuccess: '¡Cuenta eliminada correctamente!',
     deleteError: 'Error al eliminar la cuenta',
+    nivelAjuda: 'Elige el nivel que crees que tienes. La prueba de nivel puede ajustarlo después.',
+    nivelAjudaPerfil: 'Cambiar el nivel aquí sustituye el resultado de la prueba por el nivel que elijas.',
   },
   admin: {
     title: 'Panel Administrativo',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Prueba de nivel',
-    subtitulo: 'Descubre tu nivel de inglés en unos 5 minutos.',
+    subtitulo: 'Descubre tu nivel de inglés con una prueba rápida, moderada o completa.',
     seuNivel: 'Tu nivel',
     acertos: '{acertos} de {total} aciertos',
     refazerEm: 'puedes repetirla desde el {data}',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Progreso de la prueba',
     posicao: 'Pregunta {atual} de {total}',
     introTitulo: 'Cómo funciona',
-    introQuestoes: '12 preguntas de gramática y vocabulario, una a la vez.',
+    introQuestoes: 'Preguntas de gramática, vocabulario y lectura, una por vez.',
     introAdaptativo: 'La prueba se adapta: se vuelve más difícil cuando aciertas y más fácil cuando fallas.',
-    introResultado: 'Al final recibes tu nivel (A1 a C1) y se aplica a tu perfil.',
+    introResultado: 'Al final recibes tu nivel (A1 a C2), que sustituye al nivel que declaraste en tu perfil.',
     comecar: 'Empezar la prueba',
     depois: 'Hacerla después',
-    correta: 'Respuesta correcta.',
-    incorreta: 'Respuesta incorrecta.',
     convite: 'Descubre tu nivel de inglés',
-    conviteTexto: 'Una prueba rápida de 12 preguntas ajusta el contenido a tu nivel.',
+    conviteTexto: 'Una prueba corta ajusta el contenido de la app a tu nivel.',
     niveis: {
       A1: {
         nome: 'Principiante',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Avanzado',
         descricao: 'Usa el idioma con flexibilidad en contextos sociales, académicos y profesionales.',
+      },
+      C2: {
+        nome: 'Maestría',
+        descricao: 'Entiende prácticamente todo lo que lee y oye y se expresa con naturalidad y precisión.',
+      },
+    },
+    introVoltar: 'Puedes volver y cambiar una respuesta; las preguntas siguientes se rehacen a partir de ahí.',
+    conviteDeclarado: 'Por ahora vale el nivel que declaraste: {nivel}.',
+    escolhaModo: 'Elige la duración de la prueba',
+    modoDetalhe: '{questoes} preguntas · unos {minutos} min',
+    voltar: 'Pregunta anterior',
+    voltou: 'Volviste a la pregunta {atual}. Al responder, la prueba sigue desde aquí.',
+    respostaRegistrada: 'Respuesta registrada.',
+    historico: 'Evolución',
+    origemTeste: 'Por la prueba del {data}',
+    origemAutodeclarado: 'Autodeclarado',
+    convitePerfil: 'Haz la prueba para confirmar el nivel que declaraste.',
+    fazerTeste: 'Hacer la prueba de nivel',
+    verTeste: 'Ver la prueba de nivel',
+    modos: {
+      rapido: {
+        nome: 'Rápida',
+        descricao: 'Para tener una idea de tu nivel en pocos minutos.',
+      },
+      moderado: {
+        nome: 'Moderada',
+        descricao: 'Un buen equilibrio entre tiempo y precisión.',
+      },
+      completo: {
+        nome: 'Completa',
+        descricao: 'El resultado más preciso, con más preguntas en cada nivel.',
       },
     },
   },

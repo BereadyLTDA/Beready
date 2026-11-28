@@ -1,0 +1,58 @@
+<template>
+  <div class="nivel-do-aluno flex min-w-0 flex-col gap-2">
+    <p v-if="nivel" class="flex flex-wrap items-center gap-2">
+      <span class="nivel-do-aluno__nivel text-base font-semibold text-text">{{ nomeNivelCefr(t, nivel) }}</span>
+      <BaseBadge :variant="porTeste ? 'success' : 'neutral'" size="sm">
+        {{ porTeste ? $t('nivelamento.origemTeste', { data: dataTeste }) : $t('nivelamento.origemAutodeclarado') }}
+      </BaseBadge>
+    </p>
+    <p v-else class="text-base text-text">{{ $t('profile.naoInformado') }}</p>
+
+    <!-- Evolução entre os testes, do mais antigo para o mais recente -->
+    <p v-if="historico && historico.length > 1" class="nivel-do-aluno__historico flex flex-wrap items-center gap-1 text-sm text-text-muted">
+      <span>{{ $t('nivelamento.historico') }}:</span>
+      <template v-for="(item, i) in historico" :key="item.concluido_em">
+        <BaseIcon v-if="i > 0" name="arrow-right" class="size-3 rtl:rotate-180" />
+        <span :title="formatDate(item.concluido_em)">{{ item.nivel }}</span>
+      </template>
+    </p>
+
+    <p v-if="!porTeste" class="text-sm text-text-muted">{{ $t('nivelamento.convitePerfil') }}</p>
+    <div>
+      <BaseButton to="/nivelamento" variant="secondary" size="sm" icon="academic-cap">
+        {{ porTeste ? $t('nivelamento.verTeste') : $t('nivelamento.fazerTeste') }}
+      </BaseButton>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import type { User } from '@/core/types'
+import { BaseBadge, BaseButton, BaseIcon } from '@/shared/components/ui'
+import { formatDate } from '@/shared/utils/intl'
+import { isNivelCefr, nomeNivelCefr, type NivelCefr } from '@/shared/utils/nivelCefr'
+import type { NivelamentoResultado } from '../services/nivelamentoService'
+
+/**
+ * Nível do CEFR do aluno com a origem (autodeclarado ou pelo teste, com a data), a evolução entre
+ * os testes e o atalho para o teste de nivelamento.
+ */
+const props = defineProps<{
+  user: Partial<User> | null
+  historico?: NivelamentoResultado['historico']
+}>()
+
+const { t } = useI18n()
+
+const nivel = computed<NivelCefr | null>(() => {
+  const valor = props.user?.nivel_cefr
+  return isNivelCefr(valor) ? valor : null
+})
+const porTeste = computed(() => nivel.value !== null && props.user?.nivel_origem === 'teste')
+const dataTeste = computed(() => {
+  const data = props.user?.nivel_atualizado_em
+  return data ? formatDate(data) : ''
+})
+</script>

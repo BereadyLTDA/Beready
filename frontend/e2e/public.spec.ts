@@ -145,6 +145,8 @@ test.describe('Cadastro', () => {
     await page.getByRole('textbox', { name: t('register.senha'), exact: true }).fill('Senha@123')
     await page.getByRole('textbox', { name: t('register.confirmarSenha'), exact: true }).fill('Senha@123')
     await page.getByLabel(t('profile.idiomaPreferido')).selectOption('en')
+    // Nível autodeclarado, de A1 a C2 (o teste de nivelamento o substitui depois)
+    await page.getByLabel(t('profile.nivelIngles')).selectOption('B1')
     // LGPD: o aceite é obrigatório
     await page.locator('.user-register__aceite .ui-check__box').click()
     await expect(page.getByRole('checkbox')).toBeChecked()
@@ -157,7 +159,7 @@ test.describe('Cadastro', () => {
       email: 'joao@beready.test',
       senha: 'Senha@123',
       telefone: '(21) 91234-5678',
-      nivel_ingles: 'iniciante',
+      nivel_cefr: 'B1',
       idioma_preferido: 'en',
       recaptcha_token: 'e2e-recaptcha-token',
       aceite_termos: true,

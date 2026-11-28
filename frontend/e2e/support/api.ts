@@ -259,6 +259,15 @@ export class ApiMock {
 
   withNivelamentoFeito(): this {
     this.state.nivelamentoFeito = true
+    // O resultado do teste vira o nível do aluno
+    if (this.state.user) {
+      this.state.user = {
+        ...this.state.user,
+        nivel_cefr: 'B1',
+        nivel_origem: 'teste',
+        nivel_atualizado_em: '2026-11-20T10:00:00-03:00',
+      }
+    }
     return this
   }
 
@@ -350,7 +359,7 @@ export class ApiMock {
     const contentType = reply.contentType ?? 'application/json'
     await route.fulfill({
       status: reply.status ?? 200,
-      headers: { ...cors, ...(reply.headers ?? {}) },
+      headers: { ...cors, ...reply.headers },
       contentType,
       body:
         reply.body === undefined
@@ -485,7 +494,7 @@ export class ApiMock {
       'POST',
       '/preferencias',
       requireUser(({ body }) => {
-        s.preferencias = { ...makePreferencias(), ...(s.preferencias ?? {}), ...(body as Partial<Preferencia>) }
+        s.preferencias = { ...makePreferencias(), ...s.preferencias, ...(body as Partial<Preferencia>) }
         return ok(s.preferencias, 'Preferências salvas')
       }),
     )
@@ -503,39 +512,59 @@ export class ApiMock {
     }))
     this.def('POST', '/progresso/incrementar-tempo', requireUser(() => ok(s.progresso)))
 
-    // ---------------- nivelamento (mock com 3 questões; no backend são 12 e a regra é adaptativa)
-    const niv = { respondidas: 0, acertos: 0 }
+    // ---------------- nivelamento (mock com 3 questões; no backend são 15, 30 ou 50 e a regra é adaptativa)
+    const niv = { respostas: [] as number[], modo: 'rapido' }
     const questaoNiv = (n: number) => ({
       id: 100 + n,
       enunciado: `Question ${n + 1}: She ___ a teacher.`,
       alternativas: ['is', 'are', 'am', 'be'],
     })
-    const resultadoNiv = () => ({
-      nivel: niv.acertos >= 3 ? 'B2' : 'A2',
-      nivel_ingles: niv.acertos >= 3 ? 'intermediario' : 'iniciante',
-      acertos: niv.acertos,
-      total: 3,
-      concluido_em: '2026-11-20T10:00:00-03:00',
-      pode_refazer_em: '2026-12-20T10:00:00-03:00',
-    })
+    const acertosNiv = () => niv.respostas.filter((a) => a === 0).length
+    const resultadoNiv = () => {
+      const nivel = s.nivelamentoFeito ? 'B1' : acertosNiv() >= 3 ? 'B2' : 'A2'
+      return {
+        nivel,
+        nivel_ingles: nivel === 'A2' ? 'iniciante' : 'intermediario',
+        modo: niv.modo,
+        acertos: s.nivelamentoFeito ? 2 : acertosNiv(),
+        total: 3,
+        concluido_em: '2026-11-20T10:00:00-03:00',
+        pode_refazer_em: '2026-12-20T10:00:00-03:00',
+        // Quem já tinha feito tem dois testes, para mostrar a evolução
+        historico: s.nivelamentoFeito
+          ? [
+              { nivel: 'A2', modo: 'rapido', concluido_em: '2026-10-01T10:00:00-03:00' },
+              { nivel: 'B1', modo: 'moderado', concluido_em: '2026-11-20T10:00:00-03:00' },
+            ]
+          : [{ nivel, modo: niv.modo, concluido_em: '2026-11-20T10:00:00-03:00' }],
+      }
+    }
     const estadoNiv = () => {
-      const concluido = niv.respondidas >= 3
+      const concluido = niv.respostas.length >= 3
       return {
         id: 1,
+        modo: niv.modo,
         concluido,
-        respondidas: niv.respondidas,
+        respondidas: niv.respostas.length,
         total: 3,
-        questao: concluido ? null : questaoNiv(niv.respondidas),
+        pode_voltar: !concluido && niv.respostas.length > 0,
+        questao: concluido ? null : questaoNiv(niv.respostas.length),
         resultado: concluido ? resultadoNiv() : null,
       }
     }
     this.def('GET', '/nivelamento/resultado', requireUser(() => ok(s.nivelamentoFeito ? resultadoNiv() : null)))
-    this.def('POST', '/nivelamento/iniciar', requireUser(() => ok(estadoNiv())))
+    this.def('POST', '/nivelamento/iniciar', requireUser(({ body }) => {
+      if (niv.respostas.length === 0 && body.modo) niv.modo = String(body.modo)
+      return ok(estadoNiv())
+    }))
     this.def('POST', '/nivelamento/:id/responder', requireUser(({ body }) => {
-      const correta = body.alternativa === 0
-      niv.respondidas++
-      if (correta) niv.acertos++
-      return ok({ correta, ...estadoNiv() })
+      niv.respostas.push(Number(body.alternativa))
+      return ok(estadoNiv())
+    }))
+    this.def('POST', '/nivelamento/:id/voltar', requireUser(() => {
+      const desfeita = niv.respostas.pop()
+      if (desfeita === undefined) return fail(422, 'Esta já é a primeira questão')
+      return ok({ ...estadoNiv(), alternativa_anterior: desfeita })
     }))
 
     // ---------------- gamificação (as regras reais ficam no backend)

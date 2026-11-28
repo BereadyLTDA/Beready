@@ -109,8 +109,10 @@
           </legend>
 
           <BaseSelect
-            v-model="form.nivel_ingles"
+            v-model="form.nivel_cefr"
             :label="$t('profile.nivelIngles')"
+            :placeholder="$t('profile.selecioneNivel')"
+            :hint="$t('profile.nivelAjuda')"
             :options="nivelOptions"
           />
           <BaseSelect

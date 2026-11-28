@@ -53,7 +53,7 @@
         <dl class="user-profile__list flex min-w-0 grow basis-56 flex-col gap-5">
           <div class="user-profile__item">
             <dt class="user-profile__label mb-1 text-xs font-semibold uppercase tracking-label text-text-muted">{{ $t('profile.nivelIngles') }}</dt>
-            <dd class="user-profile__value wrap-anywhere text-base text-text">{{ getNivelIngles(user?.nivel_ingles) }}</dd>
+            <dd class="user-profile__value"><NivelDoAluno :user="user" :historico="historicoNivel" /></dd>
           </div>
           <div class="user-profile__item">
             <dt class="user-profile__label mb-1 text-xs font-semibold uppercase tracking-label text-text-muted">{{ $t('profile.idiomaPreferido') }}</dt>
@@ -114,6 +114,7 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import {
   BaseAlert,
   BaseBadge,
@@ -126,6 +127,8 @@ import {
   PageHeader,
 } from '@/shared/components/ui'
 import { useProfile } from './useProfile'
+import NivelDoAluno from '@/modules/nivelamento/components/NivelDoAluno.vue'
+import { nivelamentoService, type NivelamentoResultado } from '@/modules/nivelamento/services/nivelamentoService'
 import { useFotoPerfil } from '@/shared/composables/useFotoPerfil'
 
 const { fotoValida, marcarQuebrada } = useFotoPerfil()
@@ -136,11 +139,19 @@ const {
   showDeleteModal,
   confirmEmail,
   deleteLoading,
-  getNivelIngles,
   getIdiomaPreferido,
   handleDeleteAccount,
   senhaExclusao,
   exportando,
   exportarDados,
 } = useProfile()
+
+// Evolução entre os testes de nivelamento (falha aqui não impede o perfil de abrir)
+const historicoNivel = ref<NivelamentoResultado['historico']>([])
+onMounted(() => {
+  nivelamentoService
+    .resultado()
+    .then(({ data }) => (historicoNivel.value = data.data?.historico ?? []))
+    .catch(() => undefined)
+})
 </script>

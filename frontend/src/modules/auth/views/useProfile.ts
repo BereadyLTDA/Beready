@@ -43,15 +43,6 @@ export function useProfile() {
     return formatPhone(user.value.telefone)
   })
 
-  const getNivelIngles = (nivel?: string) => {
-    const niveis: Record<string, string> = {
-      iniciante: t('profile.nivelIniciante'),
-      intermediario: t('profile.nivelIntermediario'),
-      avancado: t('profile.nivelAvancado'),
-    }
-    return (nivel && niveis[nivel]) || nivel || t('profile.naoInformado')
-  }
-
   const getIdiomaPreferido = (idioma?: string) =>
     userLanguageLabel(t, idioma) || idioma || t('profile.naoInformado')
 
@@ -124,7 +115,6 @@ export function useProfile() {
     showDeleteModal,
     confirmEmail,
     deleteLoading,
-    getNivelIngles,
     getIdiomaPreferido,
     handleDeleteAccount,
     senhaExclusao,

@@ -416,6 +416,8 @@ export default {
     salvar: 'Spara inställningar',
     salvarSucesso: 'Inställningar sparades framgångsrikt!',
     errorSave: 'Fel vid sparande av inställningar',
+    aparenciaNaHora: 'Tema och färgblindläge gäller och sparas direkt när du väljer dem.',
+    aparenciaNaoSalva: 'Det gick inte att spara utseendet. Försök igen.',
   },
   idiomas: {
     pt: 'Portugisiska',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'E-postadressen stämmer inte',
     deleteSuccess: 'Kontot har tagits bort!',
     deleteError: 'Fel vid borttagning av kontot',
+    nivelAjuda: 'Välj den nivå du tror att du har. Nivåtestet kan justera den senare.',
+    nivelAjudaPerfil: 'Om du ändrar nivån här ersätts testresultatet med den nivå du väljer.',
   },
   admin: {
     title: 'Adminpanel',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Nivåtest',
-    subtitulo: 'Ta reda på din engelska nivå på cirka 5 minuter.',
+    subtitulo: 'Ta reda på din engelska nivå med ett snabbt, medellångt eller fullständigt test.',
     seuNivel: 'Din nivå',
     acertos: '{acertos} av {total} rätt',
     refazerEm: 'kan göras om från {data}',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Testets förlopp',
     posicao: 'Fråga {atual} av {total}',
     introTitulo: 'Så fungerar det',
-    introQuestoes: '12 frågor om grammatik och ordförråd, en i taget.',
+    introQuestoes: 'Frågor om grammatik, ordförråd och läsförståelse, en i taget.',
     introAdaptativo: 'Testet anpassar sig: svårare när du svarar rätt och lättare när du svarar fel.',
-    introResultado: 'I slutet får du din nivå (A1 till C1), som sparas i din profil.',
+    introResultado: 'I slutet får du din nivå (A1 till C2), som ersätter nivån du angav i profilen.',
     comecar: 'Starta testet',
     depois: 'Senare',
-    correta: 'Rätt svar.',
-    incorreta: 'Fel svar.',
     convite: 'Ta reda på din engelska nivå',
-    conviteTexto: 'Ett kort test med 12 frågor anpassar innehållet efter din nivå.',
+    conviteTexto: 'Ett kort test anpassar appens innehåll till din nivå.',
     niveis: {
       A1: {
         nome: 'Nybörjare',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Avancerad',
         descricao: 'Använder språket flexibelt i sociala, akademiska och yrkesmässiga sammanhang.',
+      },
+      C2: {
+        nome: 'Mycket avancerad',
+        descricao: 'Förstår i stort sett allt som läses och hörs och uttrycker sig naturligt och precist.',
+      },
+    },
+    introVoltar: 'Du kan gå tillbaka och ändra ett svar; de följande frågorna görs om därifrån.',
+    conviteDeclarado: 'Tills vidare gäller nivån du angav: {nivel}.',
+    escolhaModo: 'Välj testets längd',
+    modoDetalhe: '{questoes} frågor · cirka {minutos} min',
+    voltar: 'Föregående fråga',
+    voltou: 'Du gick tillbaka till fråga {atual}. När du svarar fortsätter testet härifrån.',
+    respostaRegistrada: 'Svaret har sparats.',
+    historico: 'Utveckling',
+    origemTeste: 'Enligt testet {data}',
+    origemAutodeclarado: 'Självskattad',
+    convitePerfil: 'Gör testet för att bekräfta nivån du angav.',
+    fazerTeste: 'Gör nivåtestet',
+    verTeste: 'Visa nivåtestet',
+    modos: {
+      rapido: {
+        nome: 'Snabbt',
+        descricao: 'För att få en uppfattning om din nivå på några minuter.',
+      },
+      moderado: {
+        nome: 'Medel',
+        descricao: 'En bra balans mellan tid och precision.',
+      },
+      completo: {
+        nome: 'Fullständigt',
+        descricao: 'Det mest exakta resultatet, med fler frågor på varje nivå.',
       },
     },
   },

@@ -27,7 +27,7 @@ export function useProfileEdit() {
     email: '',
     telefone: '',
     foto_perfil: '',
-    nivel_ingles: '',
+    nivel_cefr: '',
     idioma_preferido: '',
     status: 'ativo',
     objetivos_aprendizado: '',
@@ -88,7 +88,7 @@ export function useProfileEdit() {
     form.email = user.email || ''
     form.telefone = formatPhone(user.telefone || '')
     form.foto_perfil = user.foto_perfil || ''
-    form.nivel_ingles = user.nivel_ingles || 'iniciante'
+    form.nivel_cefr = user.nivel_cefr || ''
     form.idioma_preferido = user.idioma_preferido || 'pt-BR'
     form.status = user.status || 'ativo'
     form.objetivos_aprendizado = user.objetivos_aprendizado || ''
@@ -186,7 +186,7 @@ export function useProfileEdit() {
         nome: string
         email: string
         telefone: string
-        nivel_ingles: string
+        nivel_cefr?: string
         idioma_preferido: string
         status: string
         objetivos_aprendizado: string
@@ -199,7 +199,8 @@ export function useProfileEdit() {
         nome: form.nome,
         email: form.email,
         telefone: form.telefone,
-        nivel_ingles: form.nivel_ingles,
+        // Só manda o nível quando há um: o servidor só marca "autodeclarado" se ele mudar
+        ...(form.nivel_cefr ? { nivel_cefr: form.nivel_cefr } : {}),
         idioma_preferido: form.idioma_preferido,
         status: form.status,
         objetivos_aprendizado: form.objetivos_aprendizado,
@@ -226,7 +227,7 @@ export function useProfileEdit() {
             email: form.email,
             telefone: form.telefone,
             foto_perfil: uploadedImageUrl,
-            nivel_ingles: form.nivel_ingles,
+            nivel_cefr: form.nivel_cefr || null,
             idioma_preferido: form.idioma_preferido,
             status: form.status,
             objetivos_aprendizado: form.objetivos_aprendizado,

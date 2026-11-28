@@ -416,6 +416,8 @@ export default {
     salvar: 'Save Preferences',
     salvarSucesso: 'Preferences saved successfully!',
     errorSave: 'Error saving preferences',
+    aparenciaNaHora: 'Theme and color-blind mode apply and are saved as soon as you choose them.',
+    aparenciaNaoSalva: 'Could not save the appearance. Please try again.',
   },
   idiomas: {
     pt: 'Portuguese',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'Email does not match',
     deleteSuccess: 'Account deleted successfully!',
     deleteError: 'Error deleting account',
+    nivelAjuda: 'Choose the level you think you have. The placement test can adjust it later.',
+    nivelAjudaPerfil: 'Changing the level here replaces the test result with the level you choose.',
   },
   admin: {
     title: 'Admin Panel',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Placement test',
-    subtitulo: 'Find out your English level in about 5 minutes.',
+    subtitulo: 'Find out your English level with a quick, moderate or full test.',
     seuNivel: 'Your level',
     acertos: '{acertos} of {total} correct',
     refazerEm: 'you can retake it from {data}',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Test progress',
     posicao: 'Question {atual} of {total}',
     introTitulo: 'How it works',
-    introQuestoes: '12 grammar and vocabulary questions, one at a time.',
+    introQuestoes: 'Grammar, vocabulary and reading questions, one at a time.',
     introAdaptativo: 'The test adapts: it gets harder when you get it right and easier when you get it wrong.',
-    introResultado: 'At the end you get your level (A1 to C1) and it is applied to your profile.',
+    introResultado: 'At the end you get your level (A1 to C2), which replaces the level you stated in your profile.',
     comecar: 'Start the test',
     depois: 'Do it later',
-    correta: 'Correct answer.',
-    incorreta: 'Wrong answer.',
     convite: 'Find out your English level',
-    conviteTexto: 'A quick 12-question test adjusts the content to your level.',
+    conviteTexto: 'A short test adapts the app content to your level.',
     niveis: {
       A1: {
         nome: 'Beginner',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Advanced',
         descricao: 'Uses the language flexibly in social, academic and professional contexts.',
+      },
+      C2: {
+        nome: 'Proficient',
+        descricao: 'Understands virtually everything heard or read and expresses themselves naturally and precisely.',
+      },
+    },
+    introVoltar: 'You can go back and change an answer; the following questions are redone from there.',
+    conviteDeclarado: 'For now, the level you stated applies: {nivel}.',
+    escolhaModo: 'Choose the test length',
+    modoDetalhe: '{questoes} questions · about {minutos} min',
+    voltar: 'Previous question',
+    voltou: 'You went back to question {atual}. When you answer, the test continues from here.',
+    respostaRegistrada: 'Answer recorded.',
+    historico: 'Progress',
+    origemTeste: 'By the test on {data}',
+    origemAutodeclarado: 'Self-assessed',
+    convitePerfil: 'Take the test to confirm the level you stated.',
+    fazerTeste: 'Take the placement test',
+    verTeste: 'See the placement test',
+    modos: {
+      rapido: {
+        nome: 'Quick',
+        descricao: 'To get an idea of your level in a few minutes.',
+      },
+      moderado: {
+        nome: 'Moderate',
+        descricao: 'A good balance between time and accuracy.',
+      },
+      completo: {
+        nome: 'Full',
+        descricao: 'The most accurate result, with more questions at each level.',
       },
     },
   },

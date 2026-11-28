@@ -6,6 +6,7 @@ import { usePasswordStrength } from '@/shared/composables/usePasswordStrength'
 import { usePhoneMask } from '@/shared/composables/usePhoneMask'
 import { userLanguageOptions } from '@/locales'
 import { useRecaptcha } from '@/shared/composables/useRecaptcha'
+import { nivelCefrOptions } from '@/shared/utils/nivelCefr'
 
 // Interface para o formulário
 interface RegisterForm {
@@ -14,7 +15,8 @@ interface RegisterForm {
   telefone: string
   senha: string
   confirmar_senha: string
-  nivel_ingles: string
+  /** Nível autodeclarado (A1 a C2); vazio = não informado */
+  nivel_cefr: string
   idioma_preferido: string
   objetivos_aprendizado: string
   aceite_termos: boolean
@@ -46,7 +48,7 @@ export function useRegister() {
     telefone: '',
     senha: '',
     confirmar_senha: '',
-    nivel_ingles: 'iniciante',
+    nivel_cefr: '',
     idioma_preferido: 'pt-BR',
     objetivos_aprendizado: '',
     aceite_termos: false,
@@ -74,11 +76,7 @@ export function useRegister() {
   }
 
   // Opções para selects com tradução
-  const nivelOptions = [
-    { value: 'iniciante', label: t('common.iniciante') },
-    { value: 'intermediario', label: t('common.intermediario') },
-    { value: 'avancado', label: t('common.avancado') },
-  ]
+  const nivelOptions = computed(() => nivelCefrOptions(t))
 
   const idiomaOptions = computed(() => userLanguageOptions(t))
 
@@ -178,7 +176,7 @@ export function useRegister() {
         email: form.email,
         senha: form.senha,
         telefone: form.telefone,
-        nivel_ingles: form.nivel_ingles || 'iniciante',
+        ...(form.nivel_cefr ? { nivel_cefr: form.nivel_cefr } : {}),
         idioma_preferido: form.idioma_preferido || 'pt-BR',
         objetivos_aprendizado: form.objetivos_aprendizado,
       })

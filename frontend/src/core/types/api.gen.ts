@@ -1103,6 +1103,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/nivelamento/{id}/voltar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desfaz a última resposta e volta para a questão dela; o caminho adaptativo é refeito */
+        post: operations["nivelamentoVoltar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/nivelamento/resultado": {
         parameters: {
             query?: never;
@@ -1562,7 +1579,9 @@ export interface components {
         };
         NivelamentoEstado: {
             id: number;
+            modo: components["schemas"]["NivelamentoModo"];
             concluido: boolean;
+            pode_voltar: boolean;
             respondidas: number;
             total: number;
             /** @description Questão atual, sem a alternativa correta */
@@ -1573,11 +1592,32 @@ export interface components {
             } | null;
             resultado: components["schemas"]["NivelamentoResultado"] | null;
         };
+        /**
+         * @description Nível do Quadro Europeu Comum de Referência
+         * @enum {string}
+         */
+        NivelCefr: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+        /** @enum {string} */
+        NivelamentoModo: "rapido" | "moderado" | "completo";
         NivelamentoResultado: {
-            /** @enum {string} */
-            nivel: "A1" | "A2" | "B1" | "B2" | "C1";
-            /** @enum {string} */
-            nivel_ingles: "iniciante" | "intermediario" | "avancado";
+            nivel: components["schemas"]["NivelCefr"];
+            modo: components["schemas"]["NivelamentoModo"];
+            /** @description Testes concluídos (até 10), do mais antigo para o mais recente */
+            historico: {
+                nivel: components["schemas"]["NivelCefr"];
+                modo: components["schemas"]["NivelamentoModo"];
+                /** Format: date-time */
+                concluido_em: string;
+            }[];
+            nivel_ingles: string;
+            nivel_cefr?: components["schemas"]["NivelCefr"] | null;
+            /**
+             * @description autodeclarado (cadastro ou perfil) ou teste (nivelamento)
+             * @enum {string|null}
+             */
+            nivel_origem?: "autodeclarado" | "teste" | null;
+            /** @enum {string|null} */
+            nivel_atualizado_em?: "iniciante" | "intermediario" | "avancado" | null;
             acertos: number;
             total: number;
             /** Format: date-time */
@@ -1848,6 +1888,13 @@ export interface components {
                 id: number;
                 idioma_preferido: string;
                 nivel_ingles: string;
+                nivel_cefr?: components["schemas"]["NivelCefr"] | null;
+                /**
+                 * @description autodeclarado (cadastro ou perfil) ou teste (nivelamento)
+                 * @enum {string|null}
+                 */
+                nivel_origem?: "autodeclarado" | "teste" | null;
+                nivel_atualizado_em?: string | null;
                 nome: string;
                 /** @description Só visto nulo nos testes */
                 objetivos_aprendizado: unknown;
@@ -2061,6 +2108,13 @@ export interface components {
                 id: number;
                 idioma_preferido: string;
                 nivel_ingles: string;
+                nivel_cefr?: components["schemas"]["NivelCefr"] | null;
+                /**
+                 * @description autodeclarado (cadastro ou perfil) ou teste (nivelamento)
+                 * @enum {string|null}
+                 */
+                nivel_origem?: "autodeclarado" | "teste" | null;
+                nivel_atualizado_em?: string | null;
                 nome: string;
                 /** @description Só visto nulo nos testes */
                 objetivos_aprendizado: unknown;
@@ -2074,6 +2128,8 @@ export interface components {
             };
         };
         RegisterInput: {
+            /** @description Nível autodeclarado; o teste de nivelamento o substitui */
+            nivel_cefr?: components["schemas"]["NivelCefr"];
             /** @description Aceite obrigatório dos termos de uso e da política de privacidade */
             aceite_termos?: boolean;
             recaptcha_token?: string;
@@ -2154,6 +2210,13 @@ export interface components {
             id: number;
             idioma_preferido: string;
             nivel_ingles: string;
+            nivel_cefr?: components["schemas"]["NivelCefr"] | null;
+            /**
+             * @description autodeclarado (cadastro ou perfil) ou teste (nivelamento)
+             * @enum {string|null}
+             */
+            nivel_origem?: "autodeclarado" | "teste" | null;
+            nivel_atualizado_em?: string | null;
             nome: string;
             /** @description Só visto nulo nos testes */
             objetivos_aprendizado: unknown;
@@ -2166,6 +2229,8 @@ export interface components {
             uuid: string;
         };
         UserUpdateInput: {
+            /** @description Nível autodeclarado; o teste de nivelamento o substitui */
+            nivel_cefr?: components["schemas"]["NivelCefr"];
             nome?: string;
             /** Format: email */
             email?: string;
@@ -5175,7 +5240,17 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Tamanho do teste: rapido (15), moderado (30) ou completo (50). Ignorado se já houver um em andamento.
+                     * @enum {string}
+                     */
+                    modo?: "rapido" | "moderado" | "completo";
+                };
+            };
+        };
         responses: {
             /** @description Estado do teste */
             200: {
@@ -5191,7 +5266,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Erro (409 se concluiu há menos de 30 dias) */
+            /** @description Erro (409 se concluiu há menos do prazo para refazer; 422 com modo inválido) */
             default: {
                 headers: {
                     [name: string]: unknown;
@@ -5230,13 +5305,50 @@ export interface operations {
                         /** @enum {boolean} */
                         success: true;
                         message: string;
-                        data: components["schemas"]["NivelamentoEstado"] & {
-                            correta: boolean;
-                        };
+                        data: components["schemas"]["NivelamentoEstado"];
                     };
                 };
             };
             /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    nivelamentoVoltar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Estado do teste na questão anterior */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: components["schemas"]["NivelamentoEstado"] & {
+                            /** @description Alternativa que o aluno tinha marcado na questão */
+                            alternativa_anterior: number | null;
+                        };
+                    };
+                };
+            };
+            /** @description Erro (422 na primeira questão ou com o teste concluído) */
             default: {
                 headers: {
                     [name: string]: unknown;

@@ -416,6 +416,8 @@ export default {
     salvar: 'Voorkeuren opslaan',
     salvarSucesso: 'Voorkeuren succesvol opgeslagen!',
     errorSave: 'Fout bij het opslaan van voorkeuren',
+    aparenciaNaHora: 'Thema en kleurenblindmodus worden direct toegepast en opgeslagen.',
+    aparenciaNaoSalva: 'De weergave kon niet worden opgeslagen. Probeer het opnieuw.',
   },
   idiomas: {
     pt: 'Portugees',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'E-mailadres komt niet overeen',
     deleteSuccess: 'Account succesvol verwijderd!',
     deleteError: 'Fout bij het verwijderen van het account',
+    nivelAjuda: 'Kies het niveau dat je denkt te hebben. De niveautest kan het later aanpassen.',
+    nivelAjudaPerfil: 'Als je het niveau hier wijzigt, vervangt het de testuitslag.',
   },
   admin: {
     title: 'Adminpaneel',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Niveautest',
-    subtitulo: 'Ontdek je Engelse niveau in ongeveer 5 minuten.',
+    subtitulo: 'Ontdek je Engelse niveau met een snelle, gemiddelde of volledige test.',
     seuNivel: 'Jouw niveau',
     acertos: '{acertos} van {total} goed',
     refazerEm: 'opnieuw doen kan vanaf {data}',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Voortgang van de test',
     posicao: 'Vraag {atual} van {total}',
     introTitulo: 'Zo werkt het',
-    introQuestoes: '12 vragen over grammatica en woordenschat, één voor één.',
+    introQuestoes: 'Vragen over grammatica, woordenschat en lezen, één voor één.',
     introAdaptativo: 'De test past zich aan: moeilijker als je het goed hebt en makkelijker als je het fout hebt.',
-    introResultado: 'Aan het eind krijg je je niveau (A1 tot C1), dat in je profiel komt.',
+    introResultado: 'Aan het eind krijg je je niveau (A1 tot C2), dat het niveau in je profiel vervangt.',
     comecar: 'Test starten',
     depois: 'Later doen',
-    correta: 'Goed antwoord.',
-    incorreta: 'Fout antwoord.',
     convite: 'Ontdek je Engelse niveau',
-    conviteTexto: 'Een korte test van 12 vragen stemt de inhoud af op je niveau.',
+    conviteTexto: 'Een korte test stemt de inhoud van de app af op je niveau.',
     niveis: {
       A1: {
         nome: 'Beginner',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Gevorderd',
         descricao: 'Gebruikt de taal flexibel in sociale, academische en professionele situaties.',
+      },
+      C2: {
+        nome: 'Vaardig',
+        descricao: 'Begrijpt vrijwel alles wat hij leest en hoort en drukt zich natuurlijk en precies uit.',
+      },
+    },
+    introVoltar: 'Je kunt teruggaan en een antwoord wijzigen; de volgende vragen worden vanaf daar opnieuw gesteld.',
+    conviteDeclarado: 'Voorlopig geldt het niveau dat je hebt opgegeven: {nivel}.',
+    escolhaModo: 'Kies de lengte van de test',
+    modoDetalhe: '{questoes} vragen · ongeveer {minutos} min',
+    voltar: 'Vorige vraag',
+    voltou: 'Je bent teruggegaan naar vraag {atual}. Als je antwoordt, gaat de test vanaf hier verder.',
+    respostaRegistrada: 'Antwoord opgeslagen.',
+    historico: 'Verloop',
+    origemTeste: 'Volgens de test van {data}',
+    origemAutodeclarado: 'Zelf ingeschat',
+    convitePerfil: 'Doe de test om het opgegeven niveau te bevestigen.',
+    fazerTeste: 'Niveautest doen',
+    verTeste: 'Niveautest bekijken',
+    modos: {
+      rapido: {
+        nome: 'Snel',
+        descricao: 'Om in een paar minuten een idee van je niveau te krijgen.',
+      },
+      moderado: {
+        nome: 'Gemiddeld',
+        descricao: 'Een goede balans tussen tijd en nauwkeurigheid.',
+      },
+      completo: {
+        nome: 'Volledig',
+        descricao: 'Het nauwkeurigste resultaat, met meer vragen per niveau.',
       },
     },
   },

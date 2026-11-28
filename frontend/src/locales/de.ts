@@ -416,6 +416,8 @@ export default {
     salvar: 'Einstellungen speichern',
     salvarSucesso: 'Einstellungen erfolgreich gespeichert!',
     errorSave: 'Fehler beim Speichern der Einstellungen',
+    aparenciaNaHora: 'Design und Farbenblind-Modus gelten sofort und werden direkt gespeichert.',
+    aparenciaNaoSalva: 'Die Darstellung konnte nicht gespeichert werden. Bitte versuche es erneut.',
   },
   idiomas: {
     pt: 'Portugiesisch',
@@ -487,6 +489,8 @@ export default {
     emailMismatch: 'E-Mail stimmt nicht überein',
     deleteSuccess: 'Konto erfolgreich gelöscht!',
     deleteError: 'Fehler beim Löschen des Kontos',
+    nivelAjuda: 'Wähle das Niveau, das du zu haben glaubst. Der Einstufungstest kann es später anpassen.',
+    nivelAjudaPerfil: 'Wenn du das Niveau hier änderst, ersetzt es das Testergebnis.',
   },
   admin: {
     title: 'Admin-Panel',
@@ -762,7 +766,7 @@ export default {
   },
   nivelamento: {
     titulo: 'Einstufungstest',
-    subtitulo: 'Finde dein Englischniveau in etwa 5 Minuten heraus.',
+    subtitulo: 'Finde dein Englischniveau mit einem kurzen, mittleren oder vollständigen Test heraus.',
     seuNivel: 'Dein Niveau',
     acertos: '{acertos} von {total} richtig',
     refazerEm: 'Wiederholung ab {data} möglich',
@@ -771,15 +775,13 @@ export default {
     progresso: 'Testfortschritt',
     posicao: 'Frage {atual} von {total}',
     introTitulo: 'So funktioniert es',
-    introQuestoes: '12 Fragen zu Grammatik und Wortschatz, eine nach der anderen.',
+    introQuestoes: 'Fragen zu Grammatik, Wortschatz und Leseverständnis, eine nach der anderen.',
     introAdaptativo: 'Der Test passt sich an: Er wird schwerer, wenn du richtig liegst, und leichter, wenn du falsch liegst.',
-    introResultado: 'Am Ende erhältst du dein Niveau (A1 bis C1), das in dein Profil übernommen wird.',
+    introResultado: 'Am Ende erhältst du dein Niveau (A1 bis C2), das das im Profil angegebene Niveau ersetzt.',
     comecar: 'Test starten',
     depois: 'Später',
-    correta: 'Richtige Antwort.',
-    incorreta: 'Falsche Antwort.',
     convite: 'Finde dein Englischniveau heraus',
-    conviteTexto: 'Ein kurzer Test mit 12 Fragen passt die Inhalte an dein Niveau an.',
+    conviteTexto: 'Ein kurzer Test passt die Inhalte der App an dein Niveau an.',
     niveis: {
       A1: {
         nome: 'Anfänger',
@@ -800,6 +802,37 @@ export default {
       C1: {
         nome: 'Fortgeschritten',
         descricao: 'Nutzt die Sprache flexibel im sozialen, akademischen und beruflichen Umfeld.',
+      },
+      C2: {
+        nome: 'Kompetente Sprachverwendung',
+        descricao: 'Versteht praktisch alles, was er liest oder hört, und drückt sich natürlich und präzise aus.',
+      },
+    },
+    introVoltar: 'Du kannst zurückgehen und eine Antwort ändern; die folgenden Fragen werden ab dort neu gestellt.',
+    conviteDeclarado: 'Bis dahin gilt dein angegebenes Niveau: {nivel}.',
+    escolhaModo: 'Wähle die Länge des Tests',
+    modoDetalhe: '{questoes} Fragen · etwa {minutos} Min.',
+    voltar: 'Vorherige Frage',
+    voltou: 'Du bist zu Frage {atual} zurückgekehrt. Wenn du antwortest, geht der Test von hier aus weiter.',
+    respostaRegistrada: 'Antwort gespeichert.',
+    historico: 'Verlauf',
+    origemTeste: 'Laut Test vom {data}',
+    origemAutodeclarado: 'Selbst eingeschätzt',
+    convitePerfil: 'Mach den Test, um dein angegebenes Niveau zu bestätigen.',
+    fazerTeste: 'Einstufungstest machen',
+    verTeste: 'Einstufungstest ansehen',
+    modos: {
+      rapido: {
+        nome: 'Kurz',
+        descricao: 'Um in wenigen Minuten eine Vorstellung von deinem Niveau zu bekommen.',
+      },
+      moderado: {
+        nome: 'Mittel',
+        descricao: 'Ein guter Kompromiss zwischen Zeit und Genauigkeit.',
+      },
+      completo: {
+        nome: 'Vollständig',
+        descricao: 'Das genaueste Ergebnis, mit mehr Fragen auf jedem Niveau.',
       },
     },
   },

@@ -64,9 +64,10 @@
         <BaseCard as="section" :title="$t('profile.learningPreferences')">
           <div class="edit-profile__fields flex flex-col gap-4">
             <BaseSelect
-              v-model="form.nivel_ingles"
+              v-model="form.nivel_cefr"
               :label="$t('profile.nivelIngles')"
               :placeholder="$t('profile.selecioneNivel')"
+              :hint="$t('profile.nivelAjudaPerfil')"
               :options="nivelOptions"
             />
             <BaseSelect
@@ -150,17 +151,14 @@ import {
   type SelectOption,
 } from '@/shared/components/ui'
 import { userLanguageOptions } from '@/locales'
+import { nivelCefrOptions } from '@/shared/utils/nivelCefr'
 import PasswordStrength from '../components/PasswordStrength.vue'
 import { useProfileEdit } from './ProfileEdit'
 
 const { t } = useI18n()
 const photoId = `profile-photo-${useId()}`
 
-const nivelOptions = computed<SelectOption[]>(() => [
-  { value: 'iniciante', label: t('profile.nivelIniciante') },
-  { value: 'intermediario', label: t('profile.nivelIntermediario') },
-  { value: 'avancado', label: t('profile.nivelAvancado') },
-])
+const nivelOptions = computed<SelectOption[]>(() => nivelCefrOptions(t))
 
 const idiomaOptions = computed<SelectOption[]>(() => userLanguageOptions(t))
 

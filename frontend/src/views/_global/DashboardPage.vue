@@ -12,9 +12,17 @@
         <div class="min-w-0 flex-1 basis-64">
           <h2 class="text-base font-semibold text-text">{{ $t('nivelamento.convite') }}</h2>
           <p class="mt-1 text-sm text-text-muted">{{ $t('nivelamento.conviteTexto') }}</p>
+          <p v-if="nivelDeclarado" class="mt-1 text-sm text-text-muted">
+            {{ $t('nivelamento.conviteDeclarado', { nivel: nivelDeclarado }) }}
+          </p>
         </div>
         <BaseButton to="/nivelamento" icon="academic-cap" size="sm">{{ $t('nivelamento.comecar') }}</BaseButton>
       </div>
+    </BaseCard>
+
+    <!-- Nível do aluno depois do teste, com a evolução entre os testes -->
+    <BaseCard v-else-if="resultadoNivel" as="section" class="dashboard__nivel mb-4" :title="$t('nivelamento.seuNivel')">
+      <NivelDoAluno :user="authStore.user" :historico="resultadoNivel.historico" />
     </BaseCard>
 
     <!-- Meta do dia: cards revisados hoje x meta das preferências -->
@@ -126,7 +134,10 @@ import { useAlert } from '@/shared/composables/useAlert'
 import { useRevisaoPendentes } from '@/modules/flashcards/composables/useRevisao'
 import { useConquistas } from '@/modules/conquistas/composables/useConquistas'
 import { conquistaService, type MetaDiaria } from '@/modules/conquistas/services/conquistaService'
-import { nivelamentoService } from '@/modules/nivelamento/services/nivelamentoService'
+import { nivelamentoService, type NivelamentoResultado } from '@/modules/nivelamento/services/nivelamentoService'
+import NivelDoAluno from '@/modules/nivelamento/components/NivelDoAluno.vue'
+import { useAuthStore } from '@/stores/auth'
+import { isNivelCefr, nomeNivelCefr } from '@/shared/utils/nivelCefr'
 import {
   BaseButton,
   BaseCard,
@@ -149,6 +160,13 @@ const router = useRouter()
 const { warning } = useAlert()
 const meta = ref<MetaDiaria | null>(null)
 const semNivelamento = ref(false)
+const resultadoNivel = ref<NivelamentoResultado | null>(null)
+const authStore = useAuthStore()
+// Nível que o aluno declarou, mostrado no convite enquanto ele não faz o teste
+const nivelDeclarado = computed(() => {
+  const nivel = authStore.user?.nivel_cefr
+  return isNivelCefr(nivel) ? nomeNivelCefr(t, nivel) : ''
+})
 const { checarNovas } = useConquistas()
 
 onMounted(() => {
@@ -160,7 +178,10 @@ onMounted(() => {
   checarNovas()
   nivelamentoService
     .resultado()
-    .then(({ data }) => (semNivelamento.value = data.data === null))
+    .then(({ data }) => {
+      resultadoNivel.value = data.data
+      semNivelamento.value = data.data === null
+    })
     .catch(() => undefined)
   if (route.query.error === 'no_permission') {
     warning(t('admin.noPermissionAction'))
