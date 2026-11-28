@@ -24,8 +24,9 @@
         <div class="user-profile__identity flex flex-wrap items-start gap-5">
           <span class="user-profile__avatar inline-flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-3 border-solid border-primary-soft bg-primary-soft text-3xl text-primary-soft-text">
             <img
-              v-if="user?.foto_perfil"
-              :src="user.foto_perfil"
+              v-if="fotoValida(user?.foto_perfil)"
+              :src="user?.foto_perfil ?? ''"
+              @error="marcarQuebrada(user?.foto_perfil)"
               :alt="$t('profile.fotoPerfil')"
               class="user-profile__avatar-image h-full w-full object-cover"
             />
@@ -125,6 +126,9 @@ import {
   PageHeader,
 } from '@/shared/components/ui'
 import { useProfile } from './useProfile'
+import { useFotoPerfil } from '@/shared/composables/useFotoPerfil'
+
+const { fotoValida, marcarQuebrada } = useFotoPerfil()
 
 const {
   user,

@@ -52,7 +52,7 @@
 
       <div class="app-nav__user ms-auto flex min-w-0 items-center gap-2">
         <span :class="avatarClass" aria-hidden="true">
-          <img v-if="user?.foto_perfil" :src="user.foto_perfil" alt="" width="36" height="36" class="app-nav__avatar-img size-full object-cover" />
+          <img v-if="fotoValida(user?.foto_perfil)" :src="user?.foto_perfil ?? ''" alt="" width="36" height="36" @error="marcarQuebrada(user?.foto_perfil)" class="app-nav__avatar-img size-full object-cover" />
           <span v-else>{{ userInitial }}</span>
         </span>
         <span class="app-nav__user-text hidden min-w-0 max-w-44 flex-col 2xl:flex">
@@ -97,7 +97,7 @@
         >
           <div class="app-nav__drawer-head flex items-center gap-3 border-0 border-b border-solid border-border px-4 py-3">
             <span :class="avatarClass" aria-hidden="true">
-              <img v-if="user?.foto_perfil" :src="user.foto_perfil" alt="" width="36" height="36" class="app-nav__avatar-img size-full object-cover" />
+              <img v-if="fotoValida(user?.foto_perfil)" :src="user?.foto_perfil ?? ''" alt="" width="36" height="36" @error="marcarQuebrada(user?.foto_perfil)" class="app-nav__avatar-img size-full object-cover" />
               <span v-else>{{ userInitial }}</span>
             </span>
             <span class="app-nav__drawer-user flex min-w-0 flex-1 flex-col">
@@ -147,6 +147,9 @@ import { BaseButton, BaseIcon } from '@/shared/components/ui'
 import { overlayTransition } from '@/shared/components/ui/transitions'
 import { useNavbarLogic } from './Navbar'
 
+import { useFotoPerfil } from '@/shared/composables/useFotoPerfil'
+
+const { fotoValida, marcarQuebrada } = useFotoPerfil()
 // Usuário e logout vêm do store de auth (ver Navbar.ts)
 const {
   user,
