@@ -28,6 +28,27 @@ class FakeGeradorTexto implements GeradorTextoInterface
         'pontuacao_confianca' => 0.97,
     ];
 
+    /**
+     * Resposta de avaliarProducao (escrita e fala do nivelamento)
+     *
+     * @var array{nivel: string, criterios: array{gramatica: int, vocabulario: int, coerencia: int, adequacao: int}, feedback: string}
+     */
+    public array $avaliacao = [
+        'nivel' => 'B2',
+        'criterios' => ['gramatica' => 4, 'vocabulario' => 4, 'coerencia' => 3, 'adequacao' => 4],
+        'feedback' => 'Bom texto, com conectivos variados.',
+    ];
+
+    public function avaliarProducao(string $habilidade, string $enunciado, string $resposta, string $nivelAlvo, string $idiomaFeedback): array
+    {
+        $this->chamadas[] = compact('habilidade', 'enunciado', 'resposta', 'nivelAlvo', 'idiomaFeedback');
+        if ($this->falha) {
+            throw $this->falha;
+        }
+
+        return $this->avaliacao;
+    }
+
     public function traduzir(string $texto, string $idiomaOrigem, string $idiomaDestino, ?string $contexto, ?string $nivelAluno = null): array
     {
         $this->chamadas[] = compact('texto', 'idiomaOrigem', 'idiomaDestino', 'contexto', 'nivelAluno');

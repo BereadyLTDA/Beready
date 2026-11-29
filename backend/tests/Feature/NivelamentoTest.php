@@ -55,7 +55,7 @@ class NivelamentoTest extends ApiTestCase
 
     public function test_regra_adaptativa_sobe_e_desce_com_duas_seguidas(): void
     {
-        $s = new NivelamentoService;
+        $s = app(NivelamentoService::class);
 
         $this->assertSame(['B1', 1, 0], $s->proximoNivel('B1', true, 0, 0));
         $this->assertSame(['B2', 0, 0], $s->proximoNivel('B1', true, 1, 0));

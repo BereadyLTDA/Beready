@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\LembreteService;
+use App\Services\NivelamentoService;
 use App\Services\RelatorioEstudoService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Inspiring;
@@ -14,6 +15,21 @@ Artisan::command('inspire', function () {
 Artisan::command('beready:lembretes', function (LembreteService $service) {
     $this->info($service->enviar().' lembrete(s) enviado(s)');
 })->purpose('Envia o lembrete de estudo para quem tem cards vencidos e parou de estudar');
+
+Artisan::command('beready:questoes-trocadas {--limite=20 : Quantas questões listar}', function (NivelamentoService $service) {
+    $linhas = $service->questoesMaisTrocadas(max(1, (int) $this->option('limite')));
+    if ($linhas === []) {
+        $this->info('Nenhuma questão do nivelamento foi trocada ainda.');
+
+        return 0;
+    }
+    $this->table(
+        ['ID', 'Nível', 'Categoria', 'Trocas', 'Não entendi', 'Com problema', 'Enunciado'],
+        array_map(fn ($l) => [$l['questao_id'], $l['nivel'], $l['categoria'], $l['total'], $l['nao_entendi'], $l['com_problema'], mb_strimwidth($l['enunciado'], 0, 70, '…')], $linhas),
+    );
+
+    return 0;
+})->purpose('Lista as questões do nivelamento mais trocadas pelos alunos, por motivo (para revisar o banco)');
 
 Artisan::command(
     'beready:relatorio-estudo

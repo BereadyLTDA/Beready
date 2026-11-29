@@ -2983,11 +2983,16 @@ paths:
               properties:
                 modo:
                   type: string
-                  description: 'Tamanho do teste: rapido (15), moderado (30) ou completo (50). Ignorado se já houver um em andamento.'
+                  description: 'Tamanho do teste: rapido, moderado ou completo (15/30/50 questões de gramática quando é só gramática; 12/24/40 com outras habilidades). Ignorado se já houver um em andamento.'
                   enum:
                     - rapido
                     - moderado
                     - completo
+                habilidades:
+                  type: array
+                  description: 'Habilidades opcionais incluídas (gramática e vocabulário sempre entram)'
+                  items:
+                    $ref: '#/components/schemas/NivelamentoHabilidade'
       responses:
         200:
           description: Estado do teste
@@ -3017,7 +3022,7 @@ paths:
   '/nivelamento/{id}/responder':
     post:
       operationId: nivelamentoResponder
-      summary: Corrige a resposta no servidor e avança o teste
+      summary: Responde o item atual da etapa (corrigido no servidor) e avança o teste
       tags:
         - Nivelamento
       parameters:
@@ -3031,12 +3036,26 @@ paths:
           application/json:
             schema:
               type: object
-              required:
-                - alternativa
+              description: 'Gramática: alternativa ou pular. Leitura: respostas. Escrita: texto. Fala: reconhecido.'
               properties:
                 alternativa:
                   type: integer
                   description: Índice da alternativa escolhida (começa em 0)
+                pular:
+                  type: boolean
+                  description: '"Não sei": conta como erro para a regra adaptativa e fica gravada como pulada'
+                respostas:
+                  type: array
+                  description: 'Leitura: uma alternativa por pergunta do texto (null = não sei)'
+                  items:
+                    type: integer
+                    nullable: true
+                texto:
+                  type: string
+                  description: 'Escrita: resposta de 40 a 120 palavras'
+                reconhecido:
+                  type: string
+                  description: 'Fala: o que o reconhecimento de voz entendeu'
       responses:
         200:
           description: Estado do teste depois da resposta
@@ -3104,8 +3123,157 @@ paths:
                             type: integer
                             nullable: true
                             description: Alternativa que o aluno tinha marcado na questão
+                          pulada_anterior:
+                            type: boolean
+                            description: O aluno tinha pulado a questão ("não sei")
         default:
-          description: 'Erro (422 na primeira questão ou com o teste concluído)'
+          description: 'Erro (422 na primeira questão, fora da etapa de gramática ou com o teste concluído)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  '/nivelamento/{id}/trocar':
+    post:
+      operationId: nivelamentoTrocar
+      summary: Troca a questão de gramática atual por outra do mesmo nível (limite por teste), gravando o motivo
+      tags:
+        - Nivelamento
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - motivo
+              properties:
+                motivo:
+                  type: string
+                  enum:
+                    - nao_entendi
+                    - com_problema
+      responses:
+        200:
+          description: Estado do teste com a questão nova
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/NivelamentoEstado'
+        default:
+          description: 'Erro (4xx/5xx)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  '/nivelamento/{id}/pular-etapa':
+    post:
+      operationId: nivelamentoPularEtapa
+      summary: Pula a etapa de fala (navegador sem reconhecimento de voz); o nível final sai sem ela
+      tags:
+        - Nivelamento
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Estado do teste na próxima etapa (ou concluído)
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/NivelamentoEstado'
+        default:
+          description: 'Erro (4xx/5xx)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  /admin/nivelamento/questoes-trocadas:
+    get:
+      operationId: adminNivelamentoQuestoesTrocadas
+      summary: Questões do nivelamento mais trocadas pelos alunos, com a contagem por motivo (admin)
+      tags:
+        - Admin
+      responses:
+        200:
+          description: Questões, da mais trocada para a menos
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - questao_id
+                        - nivel
+                        - categoria
+                        - enunciado
+                        - total
+                        - nao_entendi
+                        - com_problema
+                      properties:
+                        questao_id:
+                          type: integer
+                        nivel:
+                          type: string
+                        categoria:
+                          type: string
+                        enunciado:
+                          type: string
+                        total:
+                          type: integer
+                        nao_entendi:
+                          type: integer
+                        com_problema:
+                          type: integer
+        default:
+          description: 'Erro (403 sem permissão de admin)'
           content:
             application/json:
               schema:
@@ -4239,17 +4407,132 @@ components:
       required:
         - id
         - modo
+        - habilidades
+        - etapa
         - concluido
         - respondidas
         - total
+        - puladas
         - pode_voltar
+        - trocas_restantes
         - questao
+        - leitura
+        - escrita
+        - fala
         - resultado
       properties:
         id:
           type: integer
         modo:
           $ref: '#/components/schemas/NivelamentoModo'
+        habilidades:
+          type: array
+          description: Habilidades do teste, na ordem das etapas (gramatica sempre primeiro)
+          items:
+            type: string
+            enum:
+              - gramatica
+              - leitura
+              - escrita
+              - fala
+        etapa:
+          type: string
+          enum:
+            - gramatica
+            - leitura
+            - escrita
+            - fala
+            - concluido
+        puladas:
+          type: integer
+          description: Questões de gramática puladas ("não sei")
+        trocas_restantes:
+          type: integer
+          description: Quantas questões ainda dá para trocar (só na etapa de gramática)
+        leitura:
+          type: object
+          nullable: true
+          description: Texto atual da etapa de leitura, sem o gabarito
+          required:
+            - texto_id
+            - titulo
+            - texto
+            - perguntas
+            - bloco
+            - blocos
+          properties:
+            texto_id:
+              type: integer
+            titulo:
+              type: string
+            texto:
+              type: string
+            bloco:
+              type: integer
+            blocos:
+              type: integer
+            perguntas:
+              type: array
+              items:
+                type: object
+                required:
+                  - enunciado
+                  - alternativas
+                properties:
+                  enunciado:
+                    type: string
+                  alternativas:
+                    type: array
+                    items:
+                      type: string
+        escrita:
+          type: object
+          nullable: true
+          description: Tarefa atual da etapa de escrita
+          required:
+            - tarefa_id
+            - enunciado
+            - min_palavras
+            - max_palavras
+            - tarefa
+            - tarefas
+          properties:
+            tarefa_id:
+              type: integer
+            enunciado:
+              type: string
+            min_palavras:
+              type: integer
+            max_palavras:
+              type: integer
+            tarefa:
+              type: integer
+            tarefas:
+              type: integer
+        fala:
+          type: object
+          nullable: true
+          description: Item atual da etapa de fala (ler em voz alta ou responder)
+          required:
+            - item_id
+            - tipo
+            - texto
+            - item
+            - itens
+          properties:
+            item_id:
+              type: integer
+            tipo:
+              type: string
+              enum:
+                - leitura
+                - pergunta
+            texto:
+              type: string
+            item:
+              type: integer
+            itens:
+              type: integer
         concluido:
           type: boolean
         pode_voltar:
@@ -4295,14 +4578,95 @@ components:
         - rapido
         - moderado
         - completo
+    NivelamentoHabilidade:
+      type: string
+      description: Habilidade opcional do nivelamento
+      enum:
+        - leitura
+        - escrita
+        - fala
+    NivelamentoNiveis:
+      type: object
+      description: Nível de cada habilidade avaliada (null = não avaliada, ex. fala pulada)
+      required:
+        - gramatica
+      properties:
+        gramatica:
+          $ref: '#/components/schemas/NivelCefr'
+        leitura:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          nullable: true
+        escrita:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          nullable: true
+        fala:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          nullable: true
+    NivelamentoAvaliacao:
+      type: object
+      description: Avaliação de uma produção (escrita ou fala) pelos critérios do CEFR
+      required:
+        - nivel
+        - criterios
+        - feedback
+        - estimado
+      properties:
+        tipo:
+          type: string
+          enum:
+            - leitura
+            - pergunta
+        nota:
+          type: integer
+          nullable: true
+          description: 'Fala lida em voz alta: nota de 0 a 100'
+        palavras:
+          type: integer
+        nivel:
+          allOf:
+            - $ref: '#/components/schemas/NivelCefr'
+          nullable: true
+        criterios:
+          type: object
+          nullable: true
+          description: 'Nota de 0 a 5 por critério (null quando estimado sem IA)'
+          required:
+            - gramatica
+            - vocabulario
+            - coerencia
+            - adequacao
+          properties:
+            gramatica:
+              type: integer
+            vocabulario:
+              type: integer
+            coerencia:
+              type: integer
+            adequacao:
+              type: integer
+        feedback:
+          type: string
+          nullable: true
+        estimado:
+          type: boolean
+          description: 'A IA estava indisponível: nível estimado por métricas do texto'
     NivelamentoResultado:
       type: object
       required:
         - nivel
         - nivel_ingles
         - modo
+        - habilidades
+        - niveis
         - acertos
+        - puladas
         - total
+        - leitura
+        - avaliacoes
+        - fala_pulada
         - concluido_em
         - pode_refazer_em
         - historico
@@ -4311,6 +4675,41 @@ components:
           $ref: '#/components/schemas/NivelCefr'
         modo:
           $ref: '#/components/schemas/NivelamentoModo'
+        habilidades:
+          type: array
+          items:
+            type: string
+        niveis:
+          $ref: '#/components/schemas/NivelamentoNiveis'
+        puladas:
+          type: integer
+        leitura:
+          type: object
+          nullable: true
+          required:
+            - acertos
+            - total
+          properties:
+            acertos:
+              type: integer
+            total:
+              type: integer
+        avaliacoes:
+          type: object
+          required:
+            - escrita
+            - fala
+          properties:
+            escrita:
+              type: array
+              items:
+                $ref: '#/components/schemas/NivelamentoAvaliacao'
+            fala:
+              type: array
+              items:
+                $ref: '#/components/schemas/NivelamentoAvaliacao'
+        fala_pulada:
+          type: boolean
         historico:
           type: array
           description: Testes concluídos (até 10), do mais antigo para o mais recente
@@ -4319,12 +4718,15 @@ components:
             required:
               - nivel
               - modo
+              - niveis
               - concluido_em
             properties:
               nivel:
                 $ref: '#/components/schemas/NivelCefr'
               modo:
                 $ref: '#/components/schemas/NivelamentoModo'
+              niveis:
+                $ref: '#/components/schemas/NivelamentoNiveis'
               concluido_em:
                 type: string
                 format: date-time

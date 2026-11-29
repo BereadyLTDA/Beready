@@ -27,6 +27,10 @@ class Nivelamento extends Model
     {
         return [
             'respostas' => 'array',
+            'habilidades' => 'array',
+            'etapas' => 'array',
+            'niveis_habilidades' => 'array',
+            'trocas_usadas' => 'integer',
             'acertos_seguidos' => 'integer',
             'erros_seguidos' => 'integer',
             'iniciado_em' => 'datetime',

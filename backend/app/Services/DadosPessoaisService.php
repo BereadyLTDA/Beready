@@ -8,6 +8,7 @@ use App\Models\Flashcard;
 use App\Models\FraseSemelhante;
 use App\Models\ImagemGerada;
 use App\Models\Nivelamento;
+use App\Models\NivelamentoTroca;
 use App\Models\PreferenciaUsuario;
 use App\Models\ProgressoUsuario;
 use App\Models\Prompt;
@@ -57,6 +58,7 @@ class DadosPessoaisService
             'sessoes_estudo' => SessaoEstudo::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'conquistas' => ConquistaUsuario::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'nivelamentos' => Nivelamento::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
+            'nivelamento_trocas' => NivelamentoTroca::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             // Sem payment_id e stripe_subscription_id: são identificadores internos do Stripe
             'assinaturas' => Assinatura::where('usuario_id', $usuarioId)->orderBy('id')->get()
                 ->map(fn (Assinatura $a) => collect($a->toArray())->except(['payment_id', 'stripe_subscription_id'])->all())

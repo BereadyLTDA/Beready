@@ -32,4 +32,20 @@ interface GeradorTextoInterface
      *                                                                                                                           tipo_frase em TIPOS_FRASE, nivel_dificuldade em NIVEIS, pontuacao_semelhante de 0 a 1
      */
     public function frasesSemelhantes(string $texto, string $idioma, int $quantidade, ?string $contexto, ?string $nivelAluno = null): array;
+
+    /** Critérios do CEFR usados para avaliar escrita e fala (nota de 0 a 5 cada) */
+    public const CRITERIOS = ['gramatica', 'vocabulario', 'coerencia', 'adequacao'];
+
+    /**
+     * Avalia uma produção do aluno em inglês (texto escrito ou transcrição de uma resposta falada)
+     * pelos critérios do CEFR, para o teste de nivelamento.
+     *
+     * @param  string  $habilidade  escrita ou fala
+     * @param  string  $enunciado  a tarefa ou pergunta que o aluno respondeu
+     * @param  string  $nivelAlvo  nível (A1 a C2) da tarefa
+     * @param  string  $idiomaFeedback  idioma do feedback (ex.: pt-BR), o do aluno
+     * @return array{nivel: string, criterios: array{gramatica: int, vocabulario: int, coerencia: int, adequacao: int}, feedback: string}
+     *                                                                                                                                    nivel de A1 a C2, critérios de 0 a 5, feedback curto (até 2 frases)
+     */
+    public function avaliarProducao(string $habilidade, string $enunciado, string $resposta, string $nivelAlvo, string $idiomaFeedback): array;
 }
