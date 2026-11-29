@@ -1095,7 +1095,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Corrige a resposta no servidor e avança o teste */
+        /** Responde o item atual da etapa (corrigido no servidor) e avança o teste */
         post: operations["nivelamentoResponder"];
         delete?: never;
         options?: never;
@@ -1114,6 +1114,57 @@ export interface paths {
         put?: never;
         /** Desfaz a última resposta e volta para a questão dela; o caminho adaptativo é refeito */
         post: operations["nivelamentoVoltar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/nivelamento/{id}/trocar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Troca a questão de gramática atual por outra do mesmo nível (limite por teste), gravando o motivo */
+        post: operations["nivelamentoTrocar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/nivelamento/{id}/pular-etapa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pula a etapa de fala (navegador sem reconhecimento de voz); o nível final sai sem ela */
+        post: operations["nivelamentoPularEtapa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/nivelamento/questoes-trocadas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Questões do nivelamento mais trocadas pelos alunos, com a contagem por motivo (admin) */
+        get: operations["adminNivelamentoQuestoesTrocadas"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1581,6 +1632,44 @@ export interface components {
         NivelamentoEstado: {
             id: number;
             modo: components["schemas"]["NivelamentoModo"];
+            /** @description Habilidades do teste, na ordem das etapas (gramatica sempre primeiro) */
+            habilidades: ("gramatica" | "leitura" | "escrita" | "fala")[];
+            /** @enum {string} */
+            etapa: "gramatica" | "leitura" | "escrita" | "fala" | "concluido";
+            /** @description Questões de gramática puladas ("não sei") */
+            puladas: number;
+            /** @description Quantas questões ainda dá para trocar (só na etapa de gramática) */
+            trocas_restantes: number;
+            /** @description Texto atual da etapa de leitura, sem o gabarito */
+            leitura: {
+                texto_id: number;
+                titulo: string;
+                texto: string;
+                bloco: number;
+                blocos: number;
+                perguntas: {
+                    enunciado: string;
+                    alternativas: string[];
+                }[];
+            } | null;
+            /** @description Tarefa atual da etapa de escrita */
+            escrita: {
+                tarefa_id: number;
+                enunciado: string;
+                min_palavras: number;
+                max_palavras: number;
+                tarefa: number;
+                tarefas: number;
+            } | null;
+            /** @description Item atual da etapa de fala (ler em voz alta ou responder) */
+            fala: {
+                item_id: number;
+                /** @enum {string} */
+                tipo: "leitura" | "pergunta";
+                texto: string;
+                item: number;
+                itens: number;
+            } | null;
             concluido: boolean;
             pode_voltar: boolean;
             respondidas: number;
@@ -1600,13 +1689,57 @@ export interface components {
         NivelCefr: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
         /** @enum {string} */
         NivelamentoModo: "rapido" | "moderado" | "completo";
+        /**
+         * @description Habilidade opcional do nivelamento
+         * @enum {string}
+         */
+        NivelamentoHabilidade: "leitura" | "escrita" | "fala";
+        /** @description Nível de cada habilidade avaliada (null = não avaliada, ex. fala pulada) */
+        NivelamentoNiveis: {
+            gramatica: components["schemas"]["NivelCefr"];
+            leitura?: components["schemas"]["NivelCefr"] | null;
+            escrita?: components["schemas"]["NivelCefr"] | null;
+            fala?: components["schemas"]["NivelCefr"] | null;
+        };
+        /** @description Avaliação de uma produção (escrita ou fala) pelos critérios do CEFR */
+        NivelamentoAvaliacao: {
+            /** @enum {string} */
+            tipo?: "leitura" | "pergunta";
+            /** @description Fala lida em voz alta: nota de 0 a 100 */
+            nota?: number | null;
+            palavras?: number;
+            nivel: components["schemas"]["NivelCefr"] | null;
+            /** @description Nota de 0 a 5 por critério (null quando estimado sem IA) */
+            criterios: {
+                gramatica: number;
+                vocabulario: number;
+                coerencia: number;
+                adequacao: number;
+            } | null;
+            feedback: string | null;
+            /** @description A IA estava indisponível: nível estimado por métricas do texto */
+            estimado: boolean;
+        };
         NivelamentoResultado: {
             nivel: components["schemas"]["NivelCefr"];
             modo: components["schemas"]["NivelamentoModo"];
+            habilidades: string[];
+            niveis: components["schemas"]["NivelamentoNiveis"];
+            puladas: number;
+            leitura: {
+                acertos: number;
+                total: number;
+            } | null;
+            avaliacoes: {
+                escrita: components["schemas"]["NivelamentoAvaliacao"][];
+                fala: components["schemas"]["NivelamentoAvaliacao"][];
+            };
+            fala_pulada: boolean;
             /** @description Testes concluídos (até 10), do mais antigo para o mais recente */
             historico: {
                 nivel: components["schemas"]["NivelCefr"];
                 modo: components["schemas"]["NivelamentoModo"];
+                niveis: components["schemas"]["NivelamentoNiveis"];
                 /** Format: date-time */
                 concluido_em: string;
             }[];
@@ -5259,10 +5392,12 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @description Tamanho do teste: rapido (15), moderado (30) ou completo (50). Ignorado se já houver um em andamento.
+                     * @description Tamanho do teste: rapido, moderado ou completo (15/30/50 questões de gramática quando é só gramática; 12/24/40 com outras habilidades). Ignorado se já houver um em andamento.
                      * @enum {string}
                      */
                     modo?: "rapido" | "moderado" | "completo";
+                    /** @description Habilidades opcionais incluídas (gramática e vocabulário sempre entram) */
+                    habilidades?: components["schemas"]["NivelamentoHabilidade"][];
                 };
             };
         };
@@ -5305,7 +5440,15 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @description Índice da alternativa escolhida (começa em 0) */
-                    alternativa: number;
+                    alternativa?: number;
+                    /** @description "Não sei": conta como erro para a regra adaptativa e fica gravada como pulada */
+                    pular?: boolean;
+                    /** @description Leitura: uma alternativa por pergunta do texto (null = não sei) */
+                    respostas?: (number | null)[];
+                    /** @description Escrita: resposta de 40 a 120 palavras */
+                    texto?: string;
+                    /** @description Fala: o que o reconhecimento de voz entendeu */
+                    reconhecido?: string;
                 };
             };
         };
@@ -5359,11 +5502,134 @@ export interface operations {
                         data: components["schemas"]["NivelamentoEstado"] & {
                             /** @description Alternativa que o aluno tinha marcado na questão */
                             alternativa_anterior: number | null;
+                            /** @description O aluno tinha pulado a questão ("não sei") */
+                            pulada_anterior?: boolean;
                         };
                     };
                 };
             };
-            /** @description Erro (422 na primeira questão ou com o teste concluído) */
+            /** @description Erro (422 na primeira questão, fora da etapa de gramática ou com o teste concluído) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    nivelamentoTrocar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    motivo: "nao_entendi" | "com_problema";
+                };
+            };
+        };
+        responses: {
+            /** @description Estado do teste com a questão nova */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: components["schemas"]["NivelamentoEstado"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    nivelamentoPularEtapa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Estado do teste na próxima etapa (ou concluído) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: components["schemas"]["NivelamentoEstado"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    adminNivelamentoQuestoesTrocadas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Questões, da mais trocada para a menos */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: {
+                            questao_id: number;
+                            nivel: string;
+                            categoria: string;
+                            enunciado: string;
+                            total: number;
+                            nao_entendi: number;
+                            com_problema: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Erro (403 sem permissão de admin) */
             default: {
                 headers: {
                     [name: string]: unknown;

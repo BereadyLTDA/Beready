@@ -87,6 +87,7 @@ test.describe('Acessibilidade (axe)', () => {
     ['/dashboard', 'escuro'],
     ['/admin', 'claro'],
     ['/admin?tab=stats', 'escuro'],
+    ['/admin?tab=nivelamento', 'escuro'],
   ] as const) {
     test(`admin ${path} (${tema})`, async ({ page, api }) => {
       api.asUser(makeAdmin()).withPreferencias({ tema }).withFlashcards(makeFlashcards(1))

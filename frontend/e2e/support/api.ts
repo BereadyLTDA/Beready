@@ -517,60 +517,161 @@ export class ApiMock {
     }))
     this.def('POST', '/progresso/incrementar-tempo', requireUser(() => ok(s.progresso)))
 
-    // ---------------- nivelamento (mock com 3 questões; no backend são 15, 30 ou 50 e a regra é adaptativa)
-    const niv = { respostas: [] as number[], modo: 'rapido' }
+    // ---------------- nivelamento (mock: 3 questões de gramática e uma amostra de cada habilidade;
+    // no backend são 12 a 50 questões, a regra é adaptativa e a IA avalia escrita e fala)
+    const niv = {
+      respostas: [] as (number | null)[],
+      modo: 'rapido',
+      habilidades: ['gramatica'] as string[],
+      etapa: 'gramatica',
+      trocas: 0,
+      falaFeitos: 0,
+      falaPulada: false,
+      leitura: null as (number | null)[] | null,
+    }
+    const TROCAS_NIV = 1
     const questaoNiv = (n: number) => ({
-      id: 100 + n,
-      enunciado: `Question ${n + 1}: She ___ a teacher.`,
+      id: 100 + n + niv.trocas * 10,
+      enunciado: `Question ${n + 1}${niv.trocas ? ' (new)' : ''}: She ___ a teacher.`,
       alternativas: ['is', 'are', 'am', 'be'],
     })
+    const FALA_NIV = [
+      { item_id: 301, tipo: 'leitura', texto: 'I like to read books at night.' },
+      { item_id: 302, tipo: 'pergunta', texto: 'What do you usually do on weekends?' },
+    ]
     const acertosNiv = () => niv.respostas.filter((a) => a === 0).length
+    const proximaEtapaNiv = () => {
+      const i = niv.habilidades.indexOf(niv.etapa)
+      niv.etapa = niv.habilidades[i + 1] ?? 'concluido'
+    }
     const resultadoNiv = () => {
-      const nivel = s.nivelamentoFeito ? 'B1' : acertosNiv() >= 3 ? 'B2' : 'A2'
+      if (s.nivelamentoFeito) {
+        return {
+          nivel: 'B1', nivel_ingles: 'intermediario', modo: 'moderado',
+          habilidades: ['gramatica', 'leitura', 'escrita'],
+          niveis: { gramatica: 'B1', leitura: 'B2', escrita: 'B1' },
+          acertos: 2, puladas: 0, total: 3, leitura: { acertos: 3, total: 3 },
+          avaliacoes: { escrita: [], fala: [] }, fala_pulada: false,
+          concluido_em: '2026-11-20T10:00:00-03:00', pode_refazer_em: '2026-12-20T10:00:00-03:00',
+          // Quem já tinha feito tem dois testes, para mostrar a evolução
+          historico: [
+            { nivel: 'A2', modo: 'rapido', niveis: { gramatica: 'A2' }, concluido_em: '2026-10-01T10:00:00-03:00' },
+            { nivel: 'B1', modo: 'moderado', niveis: { gramatica: 'B1', leitura: 'B2', escrita: 'B1' }, concluido_em: '2026-11-20T10:00:00-03:00' },
+          ],
+        }
+      }
+      const gramatica = acertosNiv() >= 3 ? 'B2' : 'A2'
+      const niveis: Record<string, string | null> = { gramatica }
+      if (niv.habilidades.includes('leitura')) niveis.leitura = 'B1'
+      if (niv.habilidades.includes('escrita')) niveis.escrita = 'B2'
+      if (niv.habilidades.includes('fala')) niveis.fala = niv.falaPulada ? null : 'A2'
+      const nivel = niv.habilidades.length > 1 ? 'B1' : gramatica
+      const criterios = { gramatica: 4, vocabulario: 4, coerencia: 3, adequacao: 4 }
       return {
         nivel,
         nivel_ingles: nivel === 'A2' ? 'iniciante' : 'intermediario',
         modo: niv.modo,
-        acertos: s.nivelamentoFeito ? 2 : acertosNiv(),
-        total: 3,
+        habilidades: niv.habilidades,
+        niveis,
+        acertos: acertosNiv(),
+        puladas: niv.respostas.filter((a) => a === null).length,
+        total: niv.respostas.length,
+        leitura: niv.leitura ? { acertos: niv.leitura.filter((r) => r === 0).length, total: niv.leitura.length } : null,
+        avaliacoes: {
+          escrita: niv.habilidades.includes('escrita')
+            ? [{ nivel: 'B2', criterios, feedback: 'Good use of linking words.', estimado: false, palavras: 45 }]
+            : [],
+          fala: niv.habilidades.includes('fala') && !niv.falaPulada
+            ? [
+                { tipo: 'leitura', nota: 90, nivel: null, criterios: null, feedback: null, estimado: false },
+                { tipo: 'pergunta', nota: null, nivel: 'A2', criterios, feedback: 'Clear and simple answer.', estimado: false },
+              ]
+            : [],
+        },
+        fala_pulada: niv.falaPulada,
         concluido_em: '2026-11-20T10:00:00-03:00',
         pode_refazer_em: '2026-12-20T10:00:00-03:00',
-        // Quem já tinha feito tem dois testes, para mostrar a evolução
-        historico: s.nivelamentoFeito
-          ? [
-              { nivel: 'A2', modo: 'rapido', concluido_em: '2026-10-01T10:00:00-03:00' },
-              { nivel: 'B1', modo: 'moderado', concluido_em: '2026-11-20T10:00:00-03:00' },
-            ]
-          : [{ nivel, modo: niv.modo, concluido_em: '2026-11-20T10:00:00-03:00' }],
+        historico: [{ nivel, modo: niv.modo, niveis, concluido_em: '2026-11-20T10:00:00-03:00' }],
       }
     }
     const estadoNiv = () => {
-      const concluido = niv.respostas.length >= 3
+      const concluido = niv.etapa === 'concluido'
       return {
         id: 1,
         modo: niv.modo,
+        habilidades: niv.habilidades,
+        etapa: niv.etapa,
         concluido,
         respondidas: niv.respostas.length,
         total: 3,
-        pode_voltar: !concluido && niv.respostas.length > 0,
-        questao: concluido ? null : questaoNiv(niv.respostas.length),
+        puladas: niv.respostas.filter((a) => a === null).length,
+        pode_voltar: niv.etapa === 'gramatica' && niv.respostas.length > 0,
+        trocas_restantes: niv.etapa === 'gramatica' ? TROCAS_NIV - niv.trocas : 0,
+        questao: niv.etapa === 'gramatica' ? questaoNiv(niv.respostas.length) : null,
+        leitura: niv.etapa === 'leitura'
+          ? {
+              texto_id: 201, titulo: 'A Day at the Park', bloco: 1, blocos: 1,
+              texto: 'Tom goes to the park every Sunday. He plays football with his friends.',
+              perguntas: [
+                { enunciado: 'When does Tom go to the park?', alternativas: ['On Sundays', 'On Mondays', 'Every day', 'Never'] },
+                { enunciado: 'What does he play?', alternativas: ['Football', 'Tennis', 'Chess', 'Golf'] },
+              ],
+            }
+          : null,
+        escrita: niv.etapa === 'escrita'
+          ? { tarefa_id: 401, enunciado: 'Write about your favourite place in your city.', min_palavras: 40, max_palavras: 120, tarefa: 1, tarefas: 1 }
+          : null,
+        fala: niv.etapa === 'fala' ? { ...FALA_NIV[niv.falaFeitos]!, item: niv.falaFeitos + 1, itens: FALA_NIV.length } : null,
         resultado: concluido ? resultadoNiv() : null,
       }
     }
     this.def('GET', '/nivelamento/resultado', requireUser(() => ok(s.nivelamentoFeito ? resultadoNiv() : null)))
     this.def('POST', '/nivelamento/iniciar', requireUser(({ body }) => {
-      if (niv.respostas.length === 0 && body.modo) niv.modo = String(body.modo)
+      if (niv.respostas.length === 0) {
+        if (body.modo) niv.modo = String(body.modo)
+        const pedidas = Array.isArray(body.habilidades) ? (body.habilidades as string[]) : []
+        niv.habilidades = ['gramatica', ...['leitura', 'escrita', 'fala'].filter((h) => pedidas.includes(h))]
+      }
       return ok(estadoNiv())
     }))
     this.def('POST', '/nivelamento/:id/responder', requireUser(({ body }) => {
-      niv.respostas.push(Number(body.alternativa))
+      if (niv.etapa === 'gramatica') {
+        niv.respostas.push(body.pular ? null : Number(body.alternativa))
+        if (niv.respostas.length >= 3) proximaEtapaNiv()
+      } else if (niv.etapa === 'leitura') {
+        niv.leitura = body.respostas as (number | null)[]
+        proximaEtapaNiv()
+      } else if (niv.etapa === 'escrita') {
+        const palavras = String(body.texto ?? '').match(/[a-zA-Z']+/g)?.length ?? 0
+        if (palavras < 40 || palavras > 120) return fail(422, 'Escreva entre 40 e 120 palavras')
+        proximaEtapaNiv()
+      } else if (niv.etapa === 'fala') {
+        niv.falaFeitos++
+        if (niv.falaFeitos >= FALA_NIV.length) proximaEtapaNiv()
+      }
       return ok(estadoNiv())
     }))
     this.def('POST', '/nivelamento/:id/voltar', requireUser(() => {
       const desfeita = niv.respostas.pop()
       if (desfeita === undefined) return fail(422, 'Esta já é a primeira questão')
-      return ok({ ...estadoNiv(), alternativa_anterior: desfeita })
+      return ok({ ...estadoNiv(), alternativa_anterior: desfeita, pulada_anterior: desfeita === null })
     }))
+    this.def('POST', '/nivelamento/:id/trocar', requireUser(() => {
+      if (niv.trocas >= TROCAS_NIV) return fail(422, 'Você já usou todas as trocas deste teste')
+      niv.trocas++
+      return ok(estadoNiv())
+    }))
+    this.def('POST', '/nivelamento/:id/pular-etapa', requireUser(() => {
+      if (niv.etapa !== 'fala') return fail(422, 'Só a etapa de fala pode ser pulada')
+      niv.falaPulada = true
+      proximaEtapaNiv()
+      return ok(estadoNiv())
+    }))
+    this.def('GET', '/admin/nivelamento/questoes-trocadas', requireUser(() =>
+      ok([
+        { questao_id: 7, nivel: 'B1', categoria: 'gramatica', enunciado: 'If I ___ rich, I would travel.', total: 4, nao_entendi: 1, com_problema: 3 },
+      ]),
+    ))
 
     // ---------------- gamificação (as regras reais ficam no backend)
     this.def('GET', '/meta-diaria', requireUser(() => ok(s.metaDiaria)))

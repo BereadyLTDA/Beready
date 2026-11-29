@@ -94,6 +94,11 @@
         <PlanoManager />
       </template>
 
+      <!-- Questões do nivelamento mais trocadas -->
+      <template #nivelamento>
+        <QuestoesTrocadas />
+      </template>
+
       <!-- Estatísticas -->
       <template #stats>
         <h2 class="sr-only">{{ $t('admin.statistics') }}</h2>
@@ -143,6 +148,7 @@ import {
 // Abas pesadas carregam só quando abertas (a aba padrão é a de usuários)
 const RoleManager = defineAsyncComponent(() => import('@/components/admin/RoleManager.vue'))
 const PlanoManager = defineAsyncComponent(() => import('@/components/admin/PlanoManager.vue'))
+const QuestoesTrocadas = defineAsyncComponent(() => import('@/components/admin/QuestoesTrocadas.vue'))
 
 const route = useRoute()
 const router = useRouter()
@@ -165,6 +171,7 @@ const tabs = computed<TabItem[]>(() => [
   { id: 'users', icon: 'users', label: t('admin.users') },
   { id: 'roles', icon: 'shield-check', label: t('admin.roles.title') },
   { id: 'planos', icon: 'star', label: t('admin.planos.title') },
+  { id: 'nivelamento', icon: 'academic-cap', label: t('admin.trocadas.aba') },
   { id: 'stats', icon: 'chart-bar', label: t('admin.statistics') },
 ])
 
@@ -184,13 +191,13 @@ const setTab = (tab: string) => {
 
 onMounted(() => {
   const tab = route.query.tab as string
-  if (['users', 'roles', 'planos', 'stats'].includes(tab)) {
+  if (['users', 'roles', 'planos', 'nivelamento', 'stats'].includes(tab)) {
     activeTab.value = tab
   }
 })
 
 watch(() => route.query.tab, (newTab) => {
-  if (['users', 'roles', 'planos', 'stats'].includes(newTab as string)) {
+  if (['users', 'roles', 'planos', 'nivelamento', 'stats'].includes(newTab as string)) {
     activeTab.value = newTab as string
   }
 })

@@ -8,6 +8,14 @@
     </p>
     <p v-else class="text-base text-text">{{ $t('profile.naoInformado') }}</p>
 
+    <!-- Nível por habilidade no último teste (quando incluiu leitura, escrita ou fala) -->
+    <ul v-if="porHabilidade.length > 1" class="nivel-do-aluno__habilidades flex list-none flex-wrap gap-2 p-0" :aria-label="$t('nivelamento.porHabilidade')">
+      <li v-for="item in porHabilidade" :key="item.habilidade" class="rounded-md bg-surface-muted px-2 py-1 text-sm">
+        <span class="text-text-muted">{{ $t(`nivelamento.habilidades.${item.habilidade}`) }}</span>
+        <span class="ms-1 font-semibold text-text">{{ item.nivel ?? '–' }}</span>
+      </li>
+    </ul>
+
     <!-- Evolução entre os testes, do mais antigo para o mais recente -->
     <p v-if="historico && historico.length > 1" class="nivel-do-aluno__historico flex flex-wrap items-center gap-1 text-sm text-text-muted">
       <span>{{ $t('nivelamento.historico') }}:</span>
@@ -50,6 +58,10 @@ const nivel = computed<NivelCefr | null>(() => {
   const valor = props.user?.nivel_cefr
   return isNivelCefr(valor) ? valor : null
 })
+// Último teste (o histórico vem do mais antigo para o mais recente)
+const porHabilidade = computed(() =>
+  Object.entries(props.historico?.at(-1)?.niveis ?? {}).map(([habilidade, nivel]) => ({ habilidade, nivel: nivel as string | null })),
+)
 const porTeste = computed(() => nivel.value !== null && props.user?.nivel_origem === 'teste')
 const dataTeste = computed(() => {
   const data = props.user?.nivel_atualizado_em
