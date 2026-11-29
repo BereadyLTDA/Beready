@@ -9,9 +9,11 @@
         :variant="modelValue === opcao.valor ? 'primary' : 'secondary'"
         :aria-pressed="modelValue === opcao.valor"
         block
-        class="quiz-modo__opcao h-auto justify-between py-3 text-start"
+        wrap
+        class="quiz-modo__opcao h-auto py-3 text-start [&_.ui-button__label]:w-full"
         @click="emit('update:modelValue', opcao.valor)"
       >
+        <span class="flex w-full items-center justify-between gap-3">
         <span class="flex min-w-0 items-start gap-3">
           <BaseIcon :name="opcao.icone" class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
           <span class="flex min-w-0 flex-col">
@@ -20,6 +22,7 @@
           </span>
         </span>
         <BaseIcon name="check" class="size-5 shrink-0" :class="modelValue === opcao.valor ? '' : 'invisible'" aria-hidden="true" />
+        </span>
       </BaseButton>
     </div>
   </fieldset>
