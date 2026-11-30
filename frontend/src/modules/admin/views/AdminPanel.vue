@@ -99,6 +99,11 @@
         <QuestoesTrocadas />
       </template>
 
+      <!-- Depoimentos para moderar -->
+      <template #depoimentos>
+        <DepoimentosModeracao />
+      </template>
+
       <!-- Estatísticas -->
       <template #stats>
         <h2 class="sr-only">{{ $t('admin.statistics') }}</h2>
@@ -149,6 +154,7 @@ import {
 const RoleManager = defineAsyncComponent(() => import('@/components/admin/RoleManager.vue'))
 const PlanoManager = defineAsyncComponent(() => import('@/components/admin/PlanoManager.vue'))
 const QuestoesTrocadas = defineAsyncComponent(() => import('@/components/admin/QuestoesTrocadas.vue'))
+const DepoimentosModeracao = defineAsyncComponent(() => import('@/components/admin/DepoimentosModeracao.vue'))
 
 const route = useRoute()
 const router = useRouter()
@@ -172,6 +178,7 @@ const tabs = computed<TabItem[]>(() => [
   { id: 'roles', icon: 'shield-check', label: t('admin.roles.title') },
   { id: 'planos', icon: 'star', label: t('admin.planos.title') },
   { id: 'nivelamento', icon: 'academic-cap', label: t('admin.trocadas.aba') },
+  { id: 'depoimentos', icon: 'chat', label: t('admin.depoimentos.aba') },
   { id: 'stats', icon: 'chart-bar', label: t('admin.statistics') },
 ])
 
@@ -191,13 +198,13 @@ const setTab = (tab: string) => {
 
 onMounted(() => {
   const tab = route.query.tab as string
-  if (['users', 'roles', 'planos', 'nivelamento', 'stats'].includes(tab)) {
+  if (['users', 'roles', 'planos', 'nivelamento', 'depoimentos', 'stats'].includes(tab)) {
     activeTab.value = tab
   }
 })
 
 watch(() => route.query.tab, (newTab) => {
-  if (['users', 'roles', 'planos', 'nivelamento', 'stats'].includes(newTab as string)) {
+  if (['users', 'roles', 'planos', 'nivelamento', 'depoimentos', 'stats'].includes(newTab as string)) {
     activeTab.value = newTab as string
   }
 })

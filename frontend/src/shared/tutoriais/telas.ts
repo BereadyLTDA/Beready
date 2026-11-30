@@ -47,6 +47,9 @@ export const TUTORIAIS: Record<string, PassoTutorial[]> = {
   tags: [{ alvo: TITULO }, { alvo: '.tag-list__grid', opcional: true }],
   planos: [{ alvo: '.planos__grid, ' + TITULO }],
   ajuda: [{ alvo: '.ajuda__busca, ' + TITULO }],
+  trilha: [{ alvo: TITULO }, { alvo: '.trilha__niveis', opcional: true }],
+  'trilha-licao': [{ alvo: '.trilha-licao__explicacao', opcional: true }, { alvo: '.trilha-licao__exercicios', opcional: true }],
+  escrita: [{ alvo: '.escrita__tarefa', opcional: true }, { alvo: '.escrita__texto', opcional: true }, { alvo: TITULO }],
   admin: [{ alvo: TITULO }],
 }
 

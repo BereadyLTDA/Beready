@@ -117,6 +117,14 @@ export default {
       padrao: 'Setzen Sie Ihre Lernreise fort. Heute ist ein großartiger Tag, um etwas Neues zu lernen!',
     },
     features: {
+      trilha: {
+        desc: 'Kurze Lektionen auf deinem Niveau, mit Übungen und Zertifikat.',
+        link: 'Lernpfad öffnen',
+      },
+      escrita: {
+        desc: 'Schreib auf Englisch und erhalte die Korrektur der KI.',
+        link: 'Jetzt schreiben',
+      },
       flashcards: {
         desc: 'Lernen Sie mit interaktiven Karteikarten und beschleunigen Sie Ihr Lernen',
         link: 'Jetzt starten',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Wenn du das Niveau hier änderst, ersetzt es das Testergebnis.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Erfahrungsberichte',
+      titulo: 'Erfahrungsberichte der Lernenden',
+      ajuda: 'Nur freigegebene Berichte erscheinen auf der Seite „Über uns“, mit dem Vornamen der Person.',
+      aprovar: 'Freigeben',
+      recusar: 'Ablehnen',
+      vazio: 'Keine Erfahrungsberichte in dieser Liste.',
+    },
     title: 'Admin-Panel',
     welcome: 'Willkommen, {name}',
     badge: 'Administrator',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'Die Tipps für jeden Bildschirm erscheinen beim nächsten Besuch wieder.',
     revistos: 'Erledigt: Die Tipps erscheinen auf jedem Bildschirm wieder.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Lernpfad',
+          texto: 'Kurze Lektionen pro Niveau. Du startest auf deinem Niveau, und das nächste wird freigeschaltet, wenn du das aktuelle abschließt.',
+        },
+        '2': {
+          titulo: 'Dein Fortschritt',
+          texto: 'Jede Lektion zeigt dein bestes Ergebnis. Wenn du alle Lektionen eines Niveaus abschließt, bekommst du das Zertifikat dafür.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Lies die Erklärung',
+          texto: 'Die Erklärung enthält die Regel und Beispiele. Hör dir die Beispiele an, wenn du möchtest.',
+        },
+        '2': {
+          titulo: 'Mach die Übungen',
+          texto: 'Ab 70 % ist die Lektion abgeschlossen. Was du falsch machst, wird zur Lernkarte zum Wiederholen.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Wähle die Aufgabe',
+          texto: 'Die Aufgabe passt zu deinem Niveau. Wechsle Aufgabe oder Niveau, wann immer du willst.',
+        },
+        '2': {
+          titulo: 'Schreib',
+          texto: 'Schreib auf Englisch in der vorgegebenen Länge. Der Zähler zeigt, wie viele Wörter noch fehlen.',
+        },
+        '3': {
+          titulo: 'Korrektur',
+          texto: 'Die KI nennt das Niveau des Textes, eine Bewertung pro Kriterium und die Korrekturen. Die Korrekturen werden zu Lernkarten.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Dein Dashboard',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Konto, Tarife und Datenschutz',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Wie funktioniert der Lernpfad?',
+        resposta: 'Es gibt 6 Lektionen pro Niveau, von A1 bis C2. Du startest auf deinem Niveau; ab 70 % ist eine Lektion abgeschlossen, und wenn du alle abschließt, wird das nächste Niveau freigeschaltet und du erhältst das Zertifikat des Niveaus.',
+      },
+      escrita: {
+        pergunta: 'Wie funktioniert das Schreiben mit Korrektur?',
+        resposta: 'Wähle eine Aufgabe, schreib auf Englisch, und die KI gibt dir das Niveau des Textes, eine Bewertung pro Kriterium und die Korrekturen. Es gibt ein tägliches Limit für Korrekturen.',
+      },
+      erros: {
+        pergunta: 'Warum sind Lernkarten aufgetaucht, die ich nicht erstellt habe?',
+        resposta: 'Das sind deine Fehler aus Quiz, Lektionen und Schreiben, mit dem Tag „Erros para revisar“. Du kannst das unter Einstellungen ausschalten.',
+      },
+      notificacoes: {
+        pergunta: 'Wie bekomme ich Erinnerungen im Browser?',
+        resposta: 'Aktiviere unter Einstellungen „Browser-Benachrichtigungen“ und erlaube sie, wenn der Browser fragt. Die Erinnerung kommt um 19 Uhr, wenn dein Ziel noch nicht erreicht ist.',
+      },
+      offline: {
+        pergunta: 'Kann ich offline wiederholen?',
+        resposta: 'Ja. Öffne die Wiederholung einmal mit Internet; danach werden deine Wiederholungen offline gespeichert und gesendet, sobald das Internet wieder da ist.',
+      },
+      relatorio: {
+        pergunta: 'Was ist der Monatsbericht?',
+        resposta: 'Am 1. jedes Monats bekommst du per E-Mail eine Zusammenfassung des Vormonats: Lernzeit, Karten, richtige Antworten, Lektionen und Zertifikate. Er kommt nur, wenn du in dem Monat gelernt hast.',
+      },
+      depoimento: {
+        pergunta: 'Wie hinterlasse ich einen Erfahrungsbericht?',
+        resposta: 'Im Profil unter „Dein Erfahrungsbericht“. Nach der Freigabe erscheint er auf der Seite „Über uns“ mit deinem Vornamen.',
+      },
       oQueE: {
         pergunta: 'Was ist BeReady?',
         resposta: 'Eine Plattform zum Englischlernen mit Flashcards, Quizzen, Aussprache und künstlicher Intelligenz, die sich an dein Niveau (A1 bis C2) anpasst.',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Zu LinkedIn hinzufügen',
     titulo: 'Zertifikat',
     meus: 'Zertifikate',
     nenhum: 'Du hast noch keine Zertifikate. Schließe den Einstufungstest ab, um dein erstes zu erhalten.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, Plattform zum Sprachenlernen',
   },
   menuAjuda: 'Hilfe',
+  trilha: {
+    menu: 'Lernpfad',
+    titulo: 'Lernpfad',
+    subtitulo: 'Kurze Lektionen pro Niveau, von A1 bis C2',
+    seuNivel: 'Du startest auf Niveau {nivel}. Die nächsten Niveaus werden freigeschaltet, wenn du das vorherige abschließt.',
+    bloqueado: 'Schließe das vorherige Niveau ab, um es freizuschalten',
+    progresso: '{feitas} von {total} Lektionen',
+    concluido: 'Niveau abgeschlossen',
+    verCertificado: 'Zertifikat des Niveaus ansehen',
+    licao: 'Lektion {n}',
+    melhorNota: 'Bestes Ergebnis: {nota} %',
+    comecar: 'Starten',
+    refazer: 'Wiederholen',
+    explicacao: 'Erklärung',
+    exercicios: 'Übungen',
+    instrucao: 'Beantworte die Übungen. Ab 70 % ist die Lektion abgeschlossen.',
+    suaResposta: 'Deine Antwort',
+    corrigir: 'Prüfen',
+    aprovada: 'Lektion abgeschlossen! Ergebnis: {nota} %.',
+    reprovada: 'Ergebnis: {nota} %. Lies die Erklärung noch einmal und versuch es erneut (die Lektion braucht 70 %).',
+    certa: 'Richtig!',
+    errada: 'Richtige Antwort: {resposta}',
+    proxima: 'Nächste Lektion',
+    voltar: 'Zurück zum Lernpfad',
+    tentarDeNovo: 'Nochmal versuchen',
+    nivelConcluido: 'Du hast Niveau {nivel} abgeschlossen! Das Zertifikat ist schon in deinem Profil.',
+    errosViraramCards: 'kein Fehler wurde zur Lernkarte | 1 Fehler wurde zur Lernkarte zum Wiederholen | {n} Fehler wurden zu Lernkarten zum Wiederholen',
+  },
+  escrita: {
+    menu: 'Schreiben',
+    titulo: 'Schreiben mit Korrektur',
+    subtitulo: 'Schreib auf Englisch und erhalte die Korrektur der KI auf deinem Niveau',
+    tarefa: 'Aufgabe',
+    nivel: 'Niveau der Aufgabe',
+    outraTarefa: 'Andere Aufgabe',
+    suaResposta: 'Dein Text',
+    instrucao: 'Schreib auf Englisch, zwischen {min} und {max} Wörtern.',
+    corrigir: 'Mit KI korrigieren',
+    corrigindo: 'Wird korrigiert...',
+    restantes: 'Verbleibende Korrekturen heute: {n} von {total}',
+    limite: 'Du hast alle Korrekturen für heute verbraucht. Komm morgen wieder!',
+    resultado: 'Korrektur',
+    nivelTexto: 'Niveau des Textes: {nivel}',
+    correcoes: 'Korrekturen',
+    semCorrecoes: 'Keine wichtigen Fehler gefunden. Sehr gut!',
+    voceEscreveu: 'Du hast geschrieben',
+    fica: 'Besser so',
+    historico: 'Deine letzten Texte',
+    semHistorico: 'Du hast noch keinen Text eingereicht.',
+    escreverOutro: 'Neuen Text schreiben',
+  },
+  sobre: {
+    menu: 'Über uns',
+    titulo: 'Über BeReady',
+    subtitulo: 'Eine Plattform, um Englisch auf deinem Niveau zu lernen',
+    oQueE: 'Was ist das',
+    missao: 'BeReady hilft dir, Englisch mit täglicher Übung zu lernen: Finde dein Niveau heraus, folge kurzen Lektionen, wiederhole mit Lernkarten und trainiere Schreiben und Aussprache mit Hilfe künstlicher Intelligenz.',
+    recursosTitulo: 'Was dich erwartet',
+    recursos: {
+      trilha: {
+        titulo: 'Lernpfad nach Niveau',
+        texto: 'Kurze Lektionen von A1 bis C2, mit Übungen und einem Zertifikat für jedes abgeschlossene Niveau.',
+      },
+      nivelamento: {
+        titulo: 'Einstufungstest',
+        texto: 'Grammatik, Lesen, Schreiben und Sprechen, mit dem Niveau jeder Fertigkeit und Zertifikat.',
+      },
+      flashcards: {
+        titulo: 'Lernkarten mit verteilter Wiederholung',
+        texto: 'Wiederhole im richtigen Moment, damit du nichts vergisst. Deine Fehler werden automatisch zu Karten.',
+      },
+      ia: {
+        titulo: 'Künstliche Intelligenz',
+        texto: 'Übersetzungen, ähnliche Sätze und Korrektur deiner Texte, immer auf deinem Niveau.',
+      },
+      pronuncia: {
+        titulo: 'Aussprache',
+        texto: 'Hör dir Sätze mit dem Akzent deiner Wahl an und trainiere das Sprechen mit Bewertung Wort für Wort.',
+      },
+      progresso: {
+        titulo: 'Fortschritt und Ziele',
+        texto: 'Tagesziele, Erfolge, Fortschrittsdiagramme und ein monatlicher Bericht per E-Mail.',
+      },
+    },
+    comoTitulo: 'So funktioniert\'s',
+    passos: {
+      '1': 'Erstelle dein Konto und mach den Einstufungstest.',
+      '2': 'Folge dem Lernpfad deines Niveaus und wiederhole jeden Tag ein paar Lernkarten.',
+      '3': 'Verfolge deinen Fortschritt, sammle Erfolge und erhalte deine Zertifikate.',
+    },
+    depoimentosTitulo: 'Was Lernende sagen',
+    semDepoimentos: 'Noch keine Erfahrungsberichte veröffentlicht. Du nutzt BeReady schon? Schreib deinen im Profil.',
+    nota: 'Bewertung: {nota} von 5',
+    criarConta: 'Kostenloses Konto erstellen',
+  },
+  depoimento: {
+    titulo: 'Dein Erfahrungsbericht',
+    ajuda: 'Erzähl, wie BeReady dir hilft. Nach der Freigabe erscheint er auf der Seite „Über uns“ mit deinem Vornamen.',
+    texto: 'Erfahrungsbericht',
+    nota: 'Bewertung',
+    notaOpcao: '{n} von 5',
+    enviar: 'Erfahrungsbericht senden',
+    enviado: 'Erfahrungsbericht zur Freigabe gesendet.',
+    excluir: 'Erfahrungsbericht löschen',
+    excluido: 'Erfahrungsbericht gelöscht.',
+    status: {
+      pendente: 'Wartet auf Freigabe',
+      aprovado: 'Veröffentlicht',
+      recusado: 'Nicht freigegeben',
+    },
+  },
+  offline: {
+    aviso: 'Du bist offline. Deine Wiederholungen werden gespeichert und gesendet, sobald die Verbindung zurück ist.',
+    enviadas: 'keine Wiederholung gesendet | 1 offline gemachte Wiederholung wurde gesendet | {n} offline gemachte Wiederholungen wurden gesendet',
+  },
+  push: {
+    titulo: 'Browser-Benachrichtigungen',
+    ajuda: 'Eine Erinnerung um 19 Uhr auf diesem Gerät, wenn dein Tagesziel noch nicht erreicht ist.',
+    ativado: 'Benachrichtigungen in diesem Browser aktiviert.',
+    desativado: 'Benachrichtigungen in diesem Browser deaktiviert.',
+    negado: 'Der Browser hat die Benachrichtigungen blockiert. Erlaube sie in den Website-Einstellungen und versuch es erneut.',
+    indisponivel: 'Dieser Browser unterstützt keine Benachrichtigungen.',
+    naoConfigurado: 'Browser-Benachrichtigungen sind auf dem Server noch nicht eingerichtet.',
+  },
+  erros: {
+    titulo: 'Meine Fehler in Lernkarten verwandeln',
+    ajuda: 'Was du in Quiz, Lektionen des Lernpfads und beim Schreiben falsch machst, wird zu einer Karte mit dem Tag „Erros para revisar“.',
+    quiz: 'kein Fehler wurde zur Lernkarte | 1 Fehler wurde zur Lernkarte zum Wiederholen | {n} Fehler wurden zu Lernkarten zum Wiederholen',
+  },
   legal: {
     termos: 'Nutzungsbedingungen',
     privacidade: 'Datenschutzerklärung',

@@ -117,6 +117,14 @@ export default {
       padrao: 'Continua il tuo viaggio di apprendimento. Oggi è un grande giorno per imparare qualcosa di nuovo!',
     },
     features: {
+      trilha: {
+        desc: 'Lezioni brevi del tuo livello, con esercizi e certificato.',
+        link: 'Apri il percorso',
+      },
+      escrita: {
+        desc: 'Scrivi in inglese e ricevi la correzione dell\'IA.',
+        link: 'Scrivi ora',
+      },
       flashcards: {
         desc: 'Studia con flashcard interattive e accelera il tuo apprendimento',
         link: 'Inizia ora',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Cambiare il livello qui sostituisce il risultato del test con il livello scelto.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Testimonianze',
+      titulo: 'Testimonianze degli studenti',
+      ajuda: 'Solo quelle approvate compaiono nella pagina Informazioni, con il nome dello studente.',
+      aprovar: 'Approva',
+      recusar: 'Rifiuta',
+      vazio: 'Nessuna testimonianza in questo elenco.',
+    },
     title: 'Pannello di Amministrazione',
     welcome: 'Benvenuto, {name}',
     badge: 'Amministratore',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'I suggerimenti di ogni schermata riappariranno alla prossima visita.',
     revistos: 'Fatto: i suggerimenti riappariranno in ogni schermata.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Percorso di lezioni',
+          texto: 'Lezioni brevi per livello. Parti dal tuo livello e il successivo si apre quando completi quello attuale.',
+        },
+        '2': {
+          titulo: 'I tuoi progressi',
+          texto: 'Ogni lezione mostra il miglior voto. Completare tutte le lezioni di un livello dà il certificato del livello.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Leggi la spiegazione',
+          texto: 'La spiegazione contiene la regola e degli esempi. Ascolta gli esempi se vuoi.',
+        },
+        '2': {
+          titulo: 'Fai gli esercizi',
+          texto: 'Con il 70% o più la lezione è completata. Ciò che sbagli diventa una flashcard da ripassare.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Scegli il compito',
+          texto: 'Il compito dipende dal tuo livello. Cambia compito o livello quando vuoi.',
+        },
+        '2': {
+          titulo: 'Scrivi',
+          texto: 'Scrivi in inglese con la lunghezza richiesta. Il contatore mostra quante parole mancano.',
+        },
+        '3': {
+          titulo: 'Correzione',
+          texto: 'L\'IA indica il livello del testo, un voto per criterio e le correzioni. Le correzioni diventano flashcard.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'La tua dashboard',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Account, piani e privacy',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Come funziona il percorso di lezioni?',
+        resposta: 'Ci sono 6 lezioni per livello, dall\'A1 al C2. Parti dal tuo livello; con il 70% o più la lezione è completata, e completarle tutte sblocca il livello successivo e dà il certificato del livello.',
+      },
+      escrita: {
+        pergunta: 'Come funziona la scrittura corretta?',
+        resposta: 'Scegli un compito, scrivi in inglese e l\'IA restituisce il livello del testo, un voto per criterio e le correzioni. C\'è un limite di correzioni al giorno.',
+      },
+      erros: {
+        pergunta: 'Perché sono comparse flashcard che non ho creato?',
+        resposta: 'Sono i tuoi errori nei quiz, nelle lezioni e nella scrittura, con il tag "Errori da ripassare". Puoi disattivarle nelle Preferenze.',
+      },
+      notificacoes: {
+        pergunta: 'Come ricevo i promemoria nel browser?',
+        resposta: 'Nelle Preferenze, attiva "Notifiche del browser" e consenti quando il browser lo chiede. L\'avviso arriva alle 19 se manca ancora qualcosa all\'obiettivo.',
+      },
+      offline: {
+        pergunta: 'Posso ripassare senza internet?',
+        resposta: 'Sì. Apri il ripasso con internet una volta; poi, senza connessione, i ripassi vengono salvati e inviati quando internet torna.',
+      },
+      relatorio: {
+        pergunta: 'Che cos\'è il report mensile?',
+        resposta: 'Ogni 1° del mese ricevi via e-mail un riepilogo del mese precedente: tempo di studio, card, risposte corrette, lezioni e certificati. Arriva solo se hai studiato nel mese.',
+      },
+      depoimento: {
+        pergunta: 'Come lascio una testimonianza?',
+        resposta: 'Nel Profilo, in "La tua testimonianza". Dopo l\'approvazione, appare nella pagina Informazioni con il tuo nome.',
+      },
       oQueE: {
         pergunta: 'Che cos\'è BeReady?',
         resposta: 'Una piattaforma per studiare inglese con flashcard, quiz, pronuncia e intelligenza artificiale, che si adatta al tuo livello (da A1 a C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Aggiungi a LinkedIn',
     titulo: 'Certificato',
     meus: 'Certificati',
     nenhum: 'Non hai ancora certificati. Completa il test di livello per ricevere il primo.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, piattaforma per l\'apprendimento delle lingue',
   },
   menuAjuda: 'Aiuto',
+  trilha: {
+    menu: 'Percorso',
+    titulo: 'Percorso di lezioni',
+    subtitulo: 'Lezioni brevi per livello, dall\'A1 al C2',
+    seuNivel: 'Parti dal livello {nivel}. I livelli successivi si sbloccano quando completi quello precedente.',
+    bloqueado: 'Completa il livello precedente per sbloccarlo',
+    progresso: '{feitas} lezioni su {total}',
+    concluido: 'Livello completato',
+    verCertificado: 'Vedi il certificato del livello',
+    licao: 'Lezione {n}',
+    melhorNota: 'Miglior voto: {nota}%',
+    comecar: 'Inizia',
+    refazer: 'Rifai',
+    explicacao: 'Spiegazione',
+    exercicios: 'Esercizi',
+    instrucao: 'Rispondi agli esercizi. La lezione è completata con il 70% o più.',
+    suaResposta: 'La tua risposta',
+    corrigir: 'Correggi',
+    aprovada: 'Lezione completata! Voto {nota}%.',
+    reprovada: 'Voto {nota}%. Rivedi la spiegazione e riprova (la lezione richiede il 70%).',
+    certa: 'Giusto!',
+    errada: 'Risposta giusta: {resposta}',
+    proxima: 'Lezione successiva',
+    voltar: 'Torna al percorso',
+    tentarDeNovo: 'Riprova',
+    nivelConcluido: 'Hai completato il livello {nivel}! Il certificato è già nel tuo profilo.',
+    errosViraramCards: 'nessun errore è diventato una flashcard | 1 errore è diventato una flashcard da ripassare | {n} errori sono diventati flashcard da ripassare',
+  },
+  escrita: {
+    menu: 'Scrittura',
+    titulo: 'Scrittura corretta',
+    subtitulo: 'Scrivi in inglese e ricevi la correzione dell\'IA al tuo livello',
+    tarefa: 'Compito',
+    nivel: 'Livello del compito',
+    outraTarefa: 'Altro compito',
+    suaResposta: 'Il tuo testo',
+    instrucao: 'Scrivi in inglese, tra {min} e {max} parole.',
+    corrigir: 'Correggi con l\'IA',
+    corrigindo: 'Correzione in corso...',
+    restantes: 'Correzioni rimaste oggi: {n} su {total}',
+    limite: 'Hai usato tutte le correzioni di oggi. Torna domani!',
+    resultado: 'Correzione',
+    nivelTexto: 'Livello del testo: {nivel}',
+    correcoes: 'Correzioni',
+    semCorrecoes: 'Nessun errore importante trovato. Ottimo lavoro!',
+    voceEscreveu: 'Hai scritto',
+    fica: 'Meglio così',
+    historico: 'I tuoi ultimi testi',
+    semHistorico: 'Non hai ancora inviato nessun testo.',
+    escreverOutro: 'Scrivi un altro testo',
+  },
+  sobre: {
+    menu: 'Informazioni',
+    titulo: 'Informazioni su BeReady',
+    subtitulo: 'Una piattaforma per imparare l\'inglese al tuo livello',
+    oQueE: 'Che cos\'è',
+    missao: 'BeReady ti aiuta a imparare l\'inglese con la pratica ogni giorno: scopri il tuo livello, segui lezioni brevi, ripassa con le flashcard e allena scrittura e pronuncia con l\'aiuto dell\'intelligenza artificiale.',
+    recursosTitulo: 'Cosa trovi',
+    recursos: {
+      trilha: {
+        titulo: 'Percorso per livello',
+        texto: 'Lezioni brevi dall\'A1 al C2, con esercizi e certificato al termine di ogni livello.',
+      },
+      nivelamento: {
+        titulo: 'Test di livello',
+        texto: 'Grammatica, lettura, scrittura e parlato, con il livello di ogni abilità e il certificato.',
+      },
+      flashcards: {
+        titulo: 'Flashcard con ripetizione dilazionata',
+        texto: 'Ripassa al momento giusto per non dimenticare. I tuoi errori diventano card automaticamente.',
+      },
+      ia: {
+        titulo: 'Intelligenza artificiale',
+        texto: 'Traduzioni, frasi simili e correzione della tua scrittura, sempre al tuo livello.',
+      },
+      pronuncia: {
+        titulo: 'Pronuncia',
+        texto: 'Ascolta frasi con l\'accento che preferisci e allena il parlato con un voto parola per parola.',
+      },
+      progresso: {
+        titulo: 'Progressi e obiettivi',
+        texto: 'Obiettivi giornalieri, traguardi, grafici di crescita e un report via e-mail ogni mese.',
+      },
+    },
+    comoTitulo: 'Come funziona',
+    passos: {
+      '1': 'Crea il tuo account e fai il test di livello.',
+      '2': 'Segui il percorso del tuo livello e ripassa un po\' le flashcard ogni giorno.',
+      '3': 'Segui i tuoi progressi, ottieni traguardi e ricevi i certificati.',
+    },
+    depoimentosTitulo: 'Cosa dicono gli studenti',
+    semDepoimentos: 'Non ci sono ancora testimonianze pubblicate. Usi già BeReady? Scrivi la tua nel profilo.',
+    nota: 'Voto {nota} su 5',
+    criarConta: 'Crea un account gratuito',
+  },
+  depoimento: {
+    titulo: 'La tua testimonianza',
+    ajuda: 'Racconta come BeReady ti aiuta. Dopo l\'approvazione, appare nella pagina Informazioni con il tuo nome.',
+    texto: 'Testimonianza',
+    nota: 'Voto',
+    notaOpcao: '{n} su 5',
+    enviar: 'Invia testimonianza',
+    enviado: 'Testimonianza inviata per l\'approvazione.',
+    excluir: 'Elimina testimonianza',
+    excluido: 'Testimonianza eliminata.',
+    status: {
+      pendente: 'In attesa di approvazione',
+      aprovado: 'Pubblicata',
+      recusado: 'Non approvata',
+    },
+  },
+  offline: {
+    aviso: 'Sei offline. I ripassi vengono salvati e inviati quando torna la connessione.',
+    enviadas: 'nessun ripasso inviato | 1 ripasso fatto offline è stato inviato | {n} ripassi fatti offline sono stati inviati',
+  },
+  push: {
+    titulo: 'Notifiche del browser',
+    ajuda: 'Un avviso alle 19 su questo dispositivo quando manca ancora qualcosa all\'obiettivo del giorno.',
+    ativado: 'Notifiche attivate in questo browser.',
+    desativado: 'Notifiche disattivate in questo browser.',
+    negado: 'Il browser ha bloccato le notifiche. Sbloccale nelle impostazioni del sito e riprova.',
+    indisponivel: 'Questo browser non supporta le notifiche.',
+    naoConfigurado: 'Le notifiche del browser non sono ancora configurate sul server.',
+  },
+  erros: {
+    titulo: 'Trasforma i miei errori in flashcard',
+    ajuda: 'Gli errori che fai nei quiz, nelle lezioni del percorso e nella scrittura diventano card con il tag "Errori da ripassare".',
+    quiz: 'nessun errore è diventato una flashcard | 1 errore è diventato una flashcard da ripassare | {n} errori sono diventati flashcard da ripassare',
+  },
   legal: {
     termos: 'Termini di utilizzo',
     privacidade: 'Informativa sulla privacy',

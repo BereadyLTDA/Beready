@@ -55,6 +55,8 @@
       <div class="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
         <BaseButton icon="download" @click="baixar">{{ $t('certificado.baixar') }}</BaseButton>
         <BaseButton variant="secondary" icon="document" @click="copiar">{{ $t('certificado.copiarLink') }}</BaseButton>
+        <!-- LinkedIn: abre "Adicionar licença ou certificado" já preenchido -->
+        <BaseButton v-if="authStore.isAuthenticated" variant="secondary" icon="external-link" @click="abrirLinkedin">{{ $t('certificado.linkedin') }}</BaseButton>
       </div>
     </template>
 
@@ -83,6 +85,23 @@ const carregando = ref(true)
 const certificado = ref<Certificado | null>(null)
 const codigo = computed(() => String(route.params.codigo ?? '').toUpperCase())
 const link = computed(() => linkDoCertificado(codigo.value))
+// Formulário do LinkedIn "Adicionar ao perfil" (seção Licenças e certificados), já preenchido
+const abrirLinkedin = () => window.open(linkLinkedin.value, '_blank', 'noopener')
+const linkLinkedin = computed(() => {
+  const c = certificado.value
+  if (!c) return ''
+  const data = new Date(c.emitido_em)
+  const params = new URLSearchParams({
+    startTask: 'CERTIFICATION_NAME',
+    name: `${t(`certificado.tipos.${c.tipo}`)} ${c.nivel}`,
+    organizationName: 'BeReady',
+    issueYear: String(data.getFullYear()),
+    issueMonth: String(data.getMonth() + 1),
+    certUrl: link.value,
+    certId: c.codigo,
+  })
+  return `https://www.linkedin.com/profile/add?${params.toString()}`
+})
 const habilidades = computed(() =>
   Object.entries(certificado.value?.niveis ?? {}).map(([habilidade, nivel]) => ({ habilidade, nivel })),
 )

@@ -1121,6 +1121,197 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/trilha": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trilha de lições: níveis, o que está liberado e o progresso de cada lição */
+        get: operations["trilhaIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trilha/licoes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lição com explicação e exercícios (sem o gabarito) */
+        get: operations["trilhaLicao"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trilha/licoes/{id}/responder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Corrige os exercícios da lição, guarda o progresso e emite o certificado ao concluir o nível */
+        post: operations["trilhaResponder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/escrita": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Últimas escritas corrigidas e quantas correções ainda restam hoje */
+        get: operations["escritaIndex"];
+        put?: never;
+        /** Corrige o texto pela IA (nível, critérios do CEFR, feedback e correções) */
+        post: operations["escritaEnviar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/escrita/tarefa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Uma tarefa de escrita do nível pedido (padrão: o do aluno) */
+        get: operations["escritaTarefa"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/depoimentos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Depoimentos aprovados para a página Sobre (pública) */
+        get: operations["depoimentosPublicos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/depoimentos/meu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Depoimento do aluno (null se não escreveu) */
+        get: operations["depoimentosMeu"];
+        put?: never;
+        /** Cria ou edita o depoimento do aluno (volta para a moderação) */
+        post: operations["depoimentosSalvar"];
+        /** Exclui o depoimento do aluno */
+        delete: operations["depoimentosExcluir"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/depoimentos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Depoimentos para moderar (admin) */
+        get: operations["adminDepoimentosListar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/depoimentos/{id}/moderar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aprova ou recusa um depoimento (admin) */
+        post: operations["adminDepoimentosModerar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/push/chave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chave pública VAPID para o navegador se inscrever (null = não configurado) */
+        get: operations["pushChave"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/push/inscricao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ativa as notificações neste navegador (inscrição do PushManager) */
+        post: operations["pushInscrever"];
+        /** Desativa as notificações neste navegador */
+        delete: operations["pushCancelar"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/dashboard/resumo": {
         parameters: {
             query?: never;
@@ -1758,6 +1949,108 @@ export interface components {
         NivelCefr: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
         /** @enum {string} */
         NivelamentoModo: "rapido" | "moderado" | "completo";
+        TrilhaVisao: {
+            nivel_aluno: components["schemas"]["NivelCefr"];
+            niveis: {
+                nivel: components["schemas"]["NivelCefr"];
+                liberado: boolean;
+                concluido: boolean;
+                concluidas: number;
+                total: number;
+                /** @description Código do certificado de conclusão do nível */
+                certificado: string | null;
+                licoes: {
+                    id: number;
+                    ordem: number;
+                    titulo: string;
+                    objetivo: string;
+                    concluida: boolean;
+                    melhor_nota: number;
+                }[];
+            }[];
+        };
+        TrilhaLicao: {
+            id: number;
+            nivel: components["schemas"]["NivelCefr"];
+            ordem: number;
+            titulo: string;
+            objetivo: string;
+            explicacao: string;
+            exercicios: {
+                /** @enum {string} */
+                tipo: "multipla_escolha" | "completar";
+                enunciado: string;
+                alternativas?: string[];
+            }[];
+            concluida: boolean;
+            melhor_nota: number;
+            proxima_id: number | null;
+        };
+        TrilhaResultado: {
+            nota: number;
+            acertos: number;
+            total: number;
+            aprovada: boolean;
+            correcao: {
+                correta: boolean;
+                resposta_certa: string;
+                explicacao: string;
+            }[];
+            /** @description Erros que viraram flashcards (revisão dos erros) */
+            flashcards_criados: number;
+            /** @description Código do certificado, quando a lição concluiu o nível */
+            certificado: string | null;
+        };
+        EscritaTarefa: {
+            id: number;
+            nivel: components["schemas"]["NivelCefr"];
+            enunciado: string;
+            min_palavras: number;
+            max_palavras: number;
+        };
+        EscritaTentativa: {
+            id: number;
+            nivel_tarefa: string;
+            enunciado: string;
+            texto: string;
+            nivel: components["schemas"]["NivelCefr"];
+            criterios: {
+                [key: string]: number;
+            } | null;
+            feedback: string | null;
+            correcoes: {
+                trecho: string;
+                sugestao: string;
+                explicacao: string;
+            }[];
+            estimado: boolean;
+            /** Format: date-time */
+            criado_em: string;
+        };
+        EscritaHistorico: {
+            tentativas: components["schemas"]["EscritaTentativa"][];
+            restantes_hoje: number;
+            limite_diario: number;
+        };
+        Depoimento: {
+            id: number;
+            texto: string;
+            nota: number;
+            /** @enum {string} */
+            status: "pendente" | "aprovado" | "recusado";
+            /** Format: date-time */
+            criado_em: string;
+        };
+        DepoimentoPublico: {
+            id: number;
+            /** @description Primeiro nome e inicial do sobrenome */
+            nome: string;
+            nivel: string | null;
+            texto: string;
+            nota: number;
+            /** Format: date-time */
+            criado_em: string;
+        };
         /** @description Certificado com código de verificação público; os dados ficam congelados na emissão */
         Certificado: {
             /** @description Formato BR-XXXX-XXXX */
@@ -2313,6 +2606,8 @@ export interface components {
             resposta?: string;
         };
         QuizResultado: {
+            /** @description Questões erradas que viraram flashcards (revisão dos erros) */
+            flashcards_criados: number;
             acertos: number;
             correcao: {
                 alternativa_correta_id: number | null;
@@ -5618,6 +5913,579 @@ export interface operations {
             };
         };
     };
+    trilhaIndex: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Trilha */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["TrilhaVisao"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    trilhaLicao: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Lição */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["TrilhaLicao"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    trilhaResponder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Uma resposta por exercício: índice da alternativa, texto (completar) ou null */
+                    respostas: unknown[];
+                };
+            };
+        };
+        responses: {
+            /** @description Correção */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["TrilhaResultado"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    escritaIndex: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Histórico */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["EscritaHistorico"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    escritaEnviar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    tarefa_id: number;
+                    /** @description De 40 a 250 palavras */
+                    texto: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Correção */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["EscritaTentativa"] & {
+                            flashcards_criados: number;
+                            restantes_hoje: number;
+                        };
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    escritaTarefa: {
+        parameters: {
+            query?: {
+                nivel?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tarefa */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["EscritaTarefa"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    depoimentosPublicos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Depoimentos */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["DepoimentoPublico"][];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    depoimentosMeu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Depoimento */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["Depoimento"] | null;
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    depoimentosSalvar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    texto: string;
+                    nota: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Depoimento */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["Depoimento"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    depoimentosExcluir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Excluído */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: unknown;
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    adminDepoimentosListar: {
+        parameters: {
+            query?: {
+                status?: "pendente" | "aprovado" | "recusado";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Depoimentos */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: (components["schemas"]["Depoimento"] & {
+                            nome: string;
+                            email: string;
+                        })[];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    adminDepoimentosModerar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    status: "aprovado" | "recusado";
+                };
+            };
+        };
+        responses: {
+            /** @description Depoimento */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: components["schemas"]["Depoimento"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    pushChave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chave */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: {
+                            chave_publica: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    pushInscrever: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    endpoint: string;
+                    keys: {
+                        p256dh?: string;
+                        auth?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Ativado */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: unknown;
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    pushCancelar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    endpoint: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Desativado */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data?: unknown;
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
     dashboardResumo: {
         parameters: {
             query?: never;
@@ -6206,7 +7074,7 @@ export interface operations {
                 "application/json": {
                     segundos: number;
                     /** @enum {string} */
-                    atividade?: "flashcards" | "quiz" | "pronuncia";
+                    atividade?: "flashcards" | "quiz" | "pronuncia" | "trilha" | "escrita";
                 };
             };
         };

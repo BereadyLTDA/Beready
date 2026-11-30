@@ -42,7 +42,7 @@ const verificar = async (page: Page, tela: string): Promise<void> => {
 }
 
 test.describe('Acessibilidade (axe)', () => {
-  for (const path of ['/', '/login', '/register', '/planos', '/termos', '/privacidade']) {
+  for (const path of ['/', '/login', '/register', '/planos', '/termos', '/privacidade', '/sobre']) {
     test(`pública ${path}`, async ({ page }) => {
       await open(page, path)
       await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
@@ -64,6 +64,9 @@ test.describe('Acessibilidade (axe)', () => {
     '/conquistas',
     '/nivelamento',
     '/progresso',
+    '/trilha',
+    '/trilha/licoes/1',
+    '/escrita',
   ]
 
   for (const path of telasLogadas) {
@@ -88,6 +91,7 @@ test.describe('Acessibilidade (axe)', () => {
     ['/admin', 'claro'],
     ['/admin?tab=stats', 'escuro'],
     ['/admin?tab=nivelamento', 'escuro'],
+    ['/admin?tab=depoimentos', 'escuro'],
   ] as const) {
     test(`admin ${path} (${tema})`, async ({ page, api }) => {
       api.asUser(makeAdmin()).withPreferencias({ tema }).withFlashcards(makeFlashcards(1))

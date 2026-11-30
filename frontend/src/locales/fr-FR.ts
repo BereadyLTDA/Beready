@@ -117,6 +117,14 @@ export default {
       padrao: 'Continuez votre parcours d\'apprentissage. Aujourd\'hui est un grand jour pour apprendre quelque chose de nouveau !',
     },
     features: {
+      trilha: {
+        desc: 'Des leçons courtes à ton niveau, avec exercices et certificat.',
+        link: 'Ouvrir le parcours',
+      },
+      escrita: {
+        desc: 'Écris en anglais et reçois la correction de l\'IA.',
+        link: 'Écrire maintenant',
+      },
       flashcards: {
         desc: 'Étudiez avec des flashcards interactifs et accélérez votre apprentissage',
         link: 'Commencer maintenant',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Modifier le niveau ici remplace le résultat du test par le niveau choisi.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Témoignages',
+      titulo: 'Témoignages des élèves',
+      ajuda: 'Seuls les témoignages approuvés apparaissent sur la page À propos, avec le prénom de l\'élève.',
+      aprovar: 'Approuver',
+      recusar: 'Refuser',
+      vazio: 'Aucun témoignage dans cette liste.',
+    },
     title: 'Panneau d\'Administration',
     welcome: 'Bienvenue, {name}',
     badge: 'Administrateur',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'Les astuces de chaque écran réapparaîtront lors de ta prochaine visite.',
     revistos: 'C\'est fait : les astuces réapparaîtront sur chaque écran.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Parcours de leçons',
+          texto: 'Des leçons courtes par niveau. Tu commences à ton niveau, et le suivant se débloque quand tu termines l\'actuel.',
+        },
+        '2': {
+          titulo: 'Ta progression',
+          texto: 'Chaque leçon affiche ton meilleur score. Terminer toutes les leçons d\'un niveau te donne le certificat du niveau.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Lis l\'explication',
+          texto: 'L\'explication présente la règle et des exemples. Écoute les exemples si tu veux.',
+        },
+        '2': {
+          titulo: 'Fais les exercices',
+          texto: 'À partir de 70 %, la leçon est validée. Tes erreurs deviennent des flashcards à réviser.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Choisis le sujet',
+          texto: 'Le sujet correspond à ton niveau. Change de sujet ou de niveau quand tu veux.',
+        },
+        '2': {
+          titulo: 'Écris',
+          texto: 'Écris en anglais en respectant la longueur demandée. Le compteur indique combien de mots il reste.',
+        },
+        '3': {
+          titulo: 'Correction',
+          texto: 'L\'IA donne le niveau du texte, une note par critère et les corrections. Les corrections deviennent des flashcards.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Ton tableau de bord',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Compte, forfaits et confidentialité',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Comment fonctionne le parcours de leçons ?',
+        resposta: 'Il y a 6 leçons par niveau, du A1 au C2. Tu commences à ton niveau ; à partir de 70 % la leçon est validée, et les terminer toutes débloque le niveau suivant et te donne le certificat du niveau.',
+      },
+      escrita: {
+        pergunta: 'Comment fonctionne l\'écriture corrigée ?',
+        resposta: 'Choisis un sujet, écris en anglais et l\'IA te renvoie le niveau du texte, une note par critère et les corrections. Le nombre de corrections par jour est limité.',
+      },
+      erros: {
+        pergunta: 'Pourquoi des flashcards que je n\'ai pas créées sont-elles apparues ?',
+        resposta: 'Ce sont tes erreurs dans les quiz, les leçons et l\'écriture, avec l\'étiquette « Erros para revisar ». Tu peux désactiver cette option dans Préférences.',
+      },
+      notificacoes: {
+        pergunta: 'Comment recevoir des rappels dans le navigateur ?',
+        resposta: 'Dans Préférences, active « Notifications du navigateur » et accepte quand le navigateur le demande. Le rappel arrive à 19 h s\'il te reste encore à atteindre ton objectif.',
+      },
+      offline: {
+        pergunta: 'Puis-je réviser hors ligne ?',
+        resposta: 'Oui. Ouvre la révision une fois en ligne ; ensuite, sans connexion, tes révisions sont enregistrées et envoyées au retour d\'internet.',
+      },
+      relatorio: {
+        pergunta: 'Qu\'est-ce que le rapport mensuel ?',
+        resposta: 'Le 1er de chaque mois, tu reçois par e-mail un résumé du mois précédent : temps d\'étude, cartes, bonnes réponses, leçons et certificats. Il n\'est envoyé que si tu as étudié ce mois-là.',
+      },
+      depoimento: {
+        pergunta: 'Comment laisser un témoignage ?',
+        resposta: 'Dans Profil, rubrique « Ton témoignage ». Une fois approuvé, il apparaît sur la page À propos avec ton prénom.',
+      },
       oQueE: {
         pergunta: 'Qu\'est-ce que BeReady ?',
         resposta: 'Une plateforme pour apprendre l\'anglais avec des flashcards, des quiz, la prononciation et l\'intelligence artificielle, qui s\'adapte à ton niveau (A1 à C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Ajouter à LinkedIn',
     titulo: 'Certificat',
     meus: 'Certificats',
     nenhum: 'Tu n\'as pas encore de certificat. Termine le test de niveau pour recevoir le premier.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, plateforme d\'apprentissage des langues',
   },
   menuAjuda: 'Aide',
+  trilha: {
+    menu: 'Parcours',
+    titulo: 'Parcours de leçons',
+    subtitulo: 'Des leçons courtes par niveau, du A1 au C2',
+    seuNivel: 'Tu commences au niveau {nivel}. Les niveaux suivants se débloquent quand tu termines le précédent.',
+    bloqueado: 'Termine le niveau précédent pour le débloquer',
+    progresso: '{feitas} leçons sur {total}',
+    concluido: 'Niveau terminé',
+    verCertificado: 'Voir le certificat du niveau',
+    licao: 'Leçon {n}',
+    melhorNota: 'Meilleur score : {nota} %',
+    comecar: 'Commencer',
+    refazer: 'Recommencer',
+    explicacao: 'Explication',
+    exercicios: 'Exercices',
+    instrucao: 'Réponds aux exercices. La leçon est validée à partir de 70 %.',
+    suaResposta: 'Ta réponse',
+    corrigir: 'Corriger',
+    aprovada: 'Leçon terminée ! Score : {nota} %.',
+    reprovada: 'Score : {nota} %. Relis l\'explication et réessaie (la leçon demande 70 %).',
+    certa: 'Correct !',
+    errada: 'Bonne réponse : {resposta}',
+    proxima: 'Leçon suivante',
+    voltar: 'Retour au parcours',
+    tentarDeNovo: 'Réessayer',
+    nivelConcluido: 'Tu as terminé le niveau {nivel} ! Le certificat est déjà dans ton profil.',
+    errosViraramCards: 'aucune erreur n\'est devenue une flashcard | 1 erreur est devenue une flashcard à réviser | {n} erreurs sont devenues des flashcards à réviser',
+  },
+  escrita: {
+    menu: 'Écriture',
+    titulo: 'Écriture corrigée',
+    subtitulo: 'Écris en anglais et reçois la correction de l\'IA à ton niveau',
+    tarefa: 'Sujet',
+    nivel: 'Niveau du sujet',
+    outraTarefa: 'Autre sujet',
+    suaResposta: 'Ton texte',
+    instrucao: 'Écris en anglais, entre {min} et {max} mots.',
+    corrigir: 'Corriger avec l\'IA',
+    corrigindo: 'Correction en cours...',
+    restantes: 'Corrections restantes aujourd\'hui : {n} sur {total}',
+    limite: 'Tu as utilisé toutes les corrections du jour. Reviens demain !',
+    resultado: 'Correction',
+    nivelTexto: 'Niveau du texte : {nivel}',
+    correcoes: 'Corrections',
+    semCorrecoes: 'Aucune erreur importante trouvée. Bravo !',
+    voceEscreveu: 'Tu as écrit',
+    fica: 'C\'est mieux ainsi',
+    historico: 'Tes derniers textes',
+    semHistorico: 'Tu n\'as encore envoyé aucun texte.',
+    escreverOutro: 'Écrire un autre texte',
+  },
+  sobre: {
+    menu: 'À propos',
+    titulo: 'À propos de BeReady',
+    subtitulo: 'Une plateforme pour apprendre l\'anglais à ton niveau',
+    oQueE: 'Qu\'est-ce que c\'est',
+    missao: 'BeReady t\'aide à apprendre l\'anglais en pratiquant chaque jour : découvre ton niveau, suis des leçons courtes, révise avec des flashcards et entraîne-toi à l\'écrit et à la prononciation avec l\'aide de l\'intelligence artificielle.',
+    recursosTitulo: 'Ce que tu y trouves',
+    recursos: {
+      trilha: {
+        titulo: 'Parcours par niveau',
+        texto: 'Des leçons courtes du A1 au C2, avec des exercices et un certificat à la fin de chaque niveau.',
+      },
+      nivelamento: {
+        titulo: 'Test de niveau',
+        texto: 'Grammaire, lecture, écriture et oral, avec le niveau de chaque compétence et un certificat.',
+      },
+      flashcards: {
+        titulo: 'Flashcards à répétition espacée',
+        texto: 'Révise au bon moment pour ne pas oublier. Tes erreurs deviennent des cartes automatiquement.',
+      },
+      ia: {
+        titulo: 'Intelligence artificielle',
+        texto: 'Traductions, phrases similaires et correction de tes textes, toujours à ton niveau.',
+      },
+      pronuncia: {
+        titulo: 'Prononciation',
+        texto: 'Écoute des phrases avec l\'accent de ton choix et entraîne-toi à l\'oral avec un score mot par mot.',
+      },
+      progresso: {
+        titulo: 'Progrès et objectifs',
+        texto: 'Objectifs quotidiens, succès, graphiques de progression et un rapport mensuel par e-mail.',
+      },
+    },
+    comoTitulo: 'Comment ça marche',
+    passos: {
+      '1': 'Crée ton compte et passe le test de niveau.',
+      '2': 'Suis le parcours de ton niveau et révise tes flashcards un peu chaque jour.',
+      '3': 'Suis tes progrès, débloque des succès et reçois tes certificats.',
+    },
+    depoimentosTitulo: 'Ce qu\'en disent les élèves',
+    semDepoimentos: 'Aucun témoignage publié pour l\'instant. Tu utilises déjà BeReady ? Écris le tien dans ton profil.',
+    nota: 'Note : {nota} sur 5',
+    criarConta: 'Créer un compte gratuit',
+  },
+  depoimento: {
+    titulo: 'Ton témoignage',
+    ajuda: 'Raconte comment BeReady t\'aide. Une fois approuvé, il apparaît sur la page À propos avec ton prénom.',
+    texto: 'Témoignage',
+    nota: 'Note',
+    notaOpcao: '{n} sur 5',
+    enviar: 'Envoyer le témoignage',
+    enviado: 'Témoignage envoyé pour approbation.',
+    excluir: 'Supprimer le témoignage',
+    excluido: 'Témoignage supprimé.',
+    status: {
+      pendente: 'En attente d\'approbation',
+      aprovado: 'Publié',
+      recusado: 'Non approuvé',
+    },
+  },
+  offline: {
+    aviso: 'Tu es hors ligne. Tes révisions sont enregistrées et seront envoyées dès le retour de la connexion.',
+    enviadas: 'aucune révision envoyée | 1 révision faite hors ligne a été envoyée | {n} révisions faites hors ligne ont été envoyées',
+  },
+  push: {
+    titulo: 'Notifications du navigateur',
+    ajuda: 'Un rappel à 19 h sur cet appareil s\'il te reste encore à atteindre l\'objectif du jour.',
+    ativado: 'Notifications activées dans ce navigateur.',
+    desativado: 'Notifications désactivées dans ce navigateur.',
+    negado: 'Le navigateur a bloqué les notifications. Autorise-les dans les paramètres du site et réessaie.',
+    indisponivel: 'Ce navigateur ne prend pas en charge les notifications.',
+    naoConfigurado: 'Les notifications du navigateur ne sont pas encore configurées sur le serveur.',
+  },
+  erros: {
+    titulo: 'Transformer mes erreurs en flashcards',
+    ajuda: 'Tes erreurs dans les quiz, les leçons du parcours et l\'écriture deviennent des cartes avec l\'étiquette « Erros para revisar ».',
+    quiz: 'aucune erreur n\'est devenue une flashcard | 1 erreur est devenue une flashcard à réviser | {n} erreurs sont devenues des flashcards à réviser',
+  },
   legal: {
     termos: 'Conditions d’utilisation',
     privacidade: 'Politique de confidentialité',

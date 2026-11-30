@@ -117,6 +117,14 @@ export default {
       padrao: '학습 여정을 계속하세요. 오늘은 새로운 것을 배우기에 좋은 날입니다!',
     },
     features: {
+      trilha: {
+        desc: '내 레벨에 맞는 짧은 레슨, 연습 문제와 수료증까지.',
+        link: '코스 열기',
+      },
+      escrita: {
+        desc: '영어로 쓰고 AI 첨삭을 받아 보세요.',
+        link: '지금 쓰기',
+      },
       flashcards: {
         desc: '인터랙티브 플래시카드로 학습을 가속화하세요',
         link: '지금 시작',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: '여기서 레벨을 바꾸면 테스트 결과 대신 선택한 레벨이 적용됩니다.',
   },
   admin: {
+    depoimentos: {
+      aba: '후기',
+      titulo: '학습자 후기',
+      ajuda: '승인된 후기만 학습자의 이름과 함께 소개 페이지에 표시돼요.',
+      aprovar: '승인',
+      recusar: '거절',
+      vazio: '이 목록에는 후기가 없어요.',
+    },
     title: '관리자 패널',
     welcome: '환영합니다, {name}님',
     badge: '관리자',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: '다음 방문 때 각 화면의 팁이 다시 나타나요.',
     revistos: '완료: 각 화면에서 팁이 다시 나타나요.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: '레슨 코스',
+          texto: '레벨별 짧은 레슨이에요. 내 레벨에서 시작하고, 현재 레벨을 완료하면 다음 레벨이 열려요.',
+        },
+        '2': {
+          titulo: '내 진행 상황',
+          texto: '각 레슨에 최고 점수가 표시돼요. 한 레벨의 모든 레슨을 완료하면 레벨 수료증을 받아요.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: '설명 읽기',
+          texto: '설명에는 규칙과 예문이 있어요. 원하면 예문을 들어 보세요.',
+        },
+        '2': {
+          titulo: '연습 문제 풀기',
+          texto: '70% 이상이면 레슨이 완료돼요. 틀린 문제는 복습용 플래시카드가 돼요.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: '과제 고르기',
+          texto: '과제는 내 레벨에 맞게 나와요. 과제나 레벨은 언제든 바꿀 수 있어요.',
+        },
+        '2': {
+          titulo: '글쓰기',
+          texto: '요청된 분량에 맞춰 영어로 써 보세요. 카운터에서 남은 단어 수를 볼 수 있어요.',
+        },
+        '3': {
+          titulo: '첨삭',
+          texto: 'AI가 글의 레벨, 기준별 점수, 첨삭 내용을 알려 줘요. 첨삭 내용은 플래시카드가 돼요.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: '내 대시보드',
@@ -1220,6 +1270,34 @@ export default {
       conta: '계정, 요금제, 개인정보',
     },
     perguntas: {
+      trilha: {
+        pergunta: '레슨 코스는 어떻게 진행되나요?',
+        resposta: '레벨마다 A1부터 C2까지 6개의 레슨이 있어요. 내 레벨에서 시작하고, 70% 이상이면 레슨이 완료돼요. 모두 완료하면 다음 레벨이 열리고 레벨 수료증을 받아요.',
+      },
+      escrita: {
+        pergunta: '첨삭 글쓰기는 어떻게 하나요?',
+        resposta: '과제를 고르고 영어로 쓰면 AI가 글의 레벨, 기준별 점수, 첨삭 내용을 알려 줘요. 하루 첨삭 횟수에는 제한이 있어요.',
+      },
+      erros: {
+        pergunta: '제가 만들지 않은 플래시카드가 왜 생겼나요?',
+        resposta: '퀴즈, 레슨, 글쓰기에서 틀린 내용이 "Erros para revisar" 태그와 함께 만들어진 거예요. 환경설정에서 끌 수 있어요.',
+      },
+      notificacoes: {
+        pergunta: '브라우저에서 알림은 어떻게 받나요?',
+        resposta: '환경설정에서 "브라우저 알림"을 켜고, 브라우저가 물어볼 때 허용해 주세요. 목표를 아직 채우지 못했다면 오후 7시에 알림이 와요.',
+      },
+      offline: {
+        pergunta: '인터넷 없이도 복습할 수 있나요?',
+        resposta: '네. 인터넷이 연결된 상태에서 복습 화면을 한 번 열어 두면, 연결이 없어도 복습 내용이 저장되었다가 인터넷이 돌아오면 전송돼요.',
+      },
+      relatorio: {
+        pergunta: '월간 리포트는 무엇인가요?',
+        resposta: '매달 1일에 지난달 요약(학습 시간, 카드, 정답 수, 레슨, 수료증)을 이메일로 보내 드려요. 그달에 공부했을 때만 발송돼요.',
+      },
+      depoimento: {
+        pergunta: '후기는 어떻게 남기나요?',
+        resposta: '프로필의 "내 후기"에서 남길 수 있어요. 승인되면 이름만 표시되어 소개 페이지에 게시돼요.',
+      },
       oQueE: {
         pergunta: 'BeReady는 무엇인가요?',
         resposta: '플래시카드, 퀴즈, 발음, 인공지능으로 영어를 공부하는 플랫폼으로, 내 레벨(A1~C2)에 맞춰 조정돼요.',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'LinkedIn에 추가',
     titulo: '인증서',
     meus: '인증서',
     nenhum: '아직 인증서가 없어요. 레벨 테스트를 마치면 첫 인증서를 받을 수 있어요.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, 언어 학습 플랫폼',
   },
   menuAjuda: '도움말',
+  trilha: {
+    menu: '학습 코스',
+    titulo: '레슨 코스',
+    subtitulo: 'A1부터 C2까지 레벨별 짧은 레슨',
+    seuNivel: '{nivel} 레벨부터 시작합니다. 이전 레벨을 완료하면 다음 레벨이 열립니다.',
+    bloqueado: '이전 레벨을 완료하면 열립니다',
+    progresso: '{total}개 중 {feitas}개 레슨 완료',
+    concluido: '레벨 완료',
+    verCertificado: '레벨 수료증 보기',
+    licao: '레슨 {n}',
+    melhorNota: '최고 점수: {nota}%',
+    comecar: '시작하기',
+    refazer: '다시 하기',
+    explicacao: '설명',
+    exercicios: '연습 문제',
+    instrucao: '연습 문제에 답해 보세요. 70% 이상이면 레슨이 완료됩니다.',
+    suaResposta: '내 답',
+    corrigir: '채점하기',
+    aprovada: '레슨 완료! 점수 {nota}%.',
+    reprovada: '점수 {nota}%. 설명을 다시 보고 도전해 보세요 (레슨 완료에는 70%가 필요해요).',
+    certa: '정답!',
+    errada: '정답: {resposta}',
+    proxima: '다음 레슨',
+    voltar: '코스로 돌아가기',
+    tentarDeNovo: '다시 도전',
+    nivelConcluido: '{nivel} 레벨을 완료했어요! 수료증은 프로필에서 확인할 수 있어요.',
+    errosViraramCards: '플래시카드가 된 오답이 없어요 | 오답 1개가 복습용 플래시카드가 되었어요 | 오답 {n}개가 복습용 플래시카드가 되었어요',
+  },
+  escrita: {
+    menu: '글쓰기',
+    titulo: '첨삭 글쓰기',
+    subtitulo: '영어로 쓰면 AI가 내 레벨에 맞게 첨삭해 드려요',
+    tarefa: '과제',
+    nivel: '과제 레벨',
+    outraTarefa: '다른 과제',
+    suaResposta: '내 글',
+    instrucao: '영어로 {min}단어에서 {max}단어 사이로 써 보세요.',
+    corrigir: 'AI로 첨삭받기',
+    corrigindo: '첨삭 중...',
+    restantes: '오늘 남은 첨삭 횟수: {total}회 중 {n}회',
+    limite: '오늘의 첨삭을 모두 사용했어요. 내일 다시 오세요!',
+    resultado: '첨삭 결과',
+    nivelTexto: '글의 레벨: {nivel}',
+    correcoes: '첨삭 내용',
+    semCorrecoes: '눈에 띄는 오류가 없어요. 잘했어요!',
+    voceEscreveu: '내가 쓴 문장',
+    fica: '이렇게 쓰면 더 좋아요',
+    historico: '최근 작성한 글',
+    semHistorico: '아직 제출한 글이 없어요.',
+    escreverOutro: '다른 글 쓰기',
+  },
+  sobre: {
+    menu: '소개',
+    titulo: 'BeReady 소개',
+    subtitulo: '내 레벨에 맞춰 영어를 배우는 플랫폼',
+    oQueE: 'BeReady란',
+    missao: 'BeReady는 매일 연습하며 영어를 배울 수 있도록 도와드려요. 내 레벨을 확인하고, 짧은 레슨을 따라가고, 플래시카드로 복습하고, 인공지능의 도움으로 글쓰기와 발음을 연습해 보세요.',
+    recursosTitulo: '이런 기능이 있어요',
+    recursos: {
+      trilha: {
+        titulo: '레벨별 코스',
+        texto: 'A1부터 C2까지 짧은 레슨과 연습 문제, 레벨을 완료할 때마다 수료증을 드려요.',
+      },
+      nivelamento: {
+        titulo: '레벨 테스트',
+        texto: '문법, 읽기, 쓰기, 말하기로 영역별 레벨을 확인하고 수료증을 받아요.',
+      },
+      flashcards: {
+        titulo: '간격 반복 플래시카드',
+        texto: '잊기 전에 딱 맞는 때에 복습해요. 틀린 문제는 자동으로 카드가 돼요.',
+      },
+      ia: {
+        titulo: '인공지능',
+        texto: '번역, 비슷한 문장, 글쓰기 첨삭을 항상 내 레벨에 맞춰 제공해요.',
+      },
+      pronuncia: {
+        titulo: '발음',
+        texto: '원하는 억양으로 문장을 듣고, 단어별 점수와 함께 말하기를 연습해요.',
+      },
+      progresso: {
+        titulo: '학습 현황과 목표',
+        texto: '일일 목표, 업적, 성장 그래프, 그리고 매달 이메일로 받는 리포트.',
+      },
+    },
+    comoTitulo: '이용 방법',
+    passos: {
+      '1': '계정을 만들고 레벨 테스트를 해 보세요.',
+      '2': '내 레벨의 코스를 따라가고, 매일 조금씩 플래시카드를 복습하세요.',
+      '3': '성장을 확인하고, 업적을 모으고, 수료증을 받아 보세요.',
+    },
+    depoimentosTitulo: '학습자 후기',
+    semDepoimentos: '아직 게시된 후기가 없어요. BeReady를 쓰고 계신가요? 프로필에서 후기를 남겨 주세요.',
+    nota: '5점 만점에 {nota}점',
+    criarConta: '무료로 계정 만들기',
+  },
+  depoimento: {
+    titulo: '내 후기',
+    ajuda: 'BeReady가 어떻게 도움이 되는지 들려주세요. 승인되면 이름만 표시되어 소개 페이지에 게시돼요.',
+    texto: '후기',
+    nota: '평점',
+    notaOpcao: '5점 만점에 {n}점',
+    enviar: '후기 보내기',
+    enviado: '후기를 승인 대기 상태로 보냈어요.',
+    excluir: '후기 삭제',
+    excluido: '후기를 삭제했어요.',
+    status: {
+      pendente: '승인 대기 중',
+      aprovado: '게시됨',
+      recusado: '승인되지 않음',
+    },
+  },
+  offline: {
+    aviso: '인터넷에 연결되어 있지 않아요. 복습 내용은 저장되었다가 연결이 돌아오면 전송돼요.',
+    enviadas: '전송된 복습이 없어요 | 오프라인에서 한 복습 1개를 전송했어요 | 오프라인에서 한 복습 {n}개를 전송했어요',
+  },
+  push: {
+    titulo: '브라우저 알림',
+    ajuda: '오늘 목표를 아직 채우지 못했다면 이 기기에서 오후 7시에 알려 드려요.',
+    ativado: '이 브라우저에서 알림을 켰어요.',
+    desativado: '이 브라우저에서 알림을 껐어요.',
+    negado: '브라우저가 알림을 차단했어요. 사이트 설정에서 허용한 뒤 다시 시도해 주세요.',
+    indisponivel: '이 브라우저는 알림을 지원하지 않아요.',
+    naoConfigurado: '브라우저 알림이 아직 서버에 설정되지 않았어요.',
+  },
+  erros: {
+    titulo: '내 오답을 플래시카드로 만들기',
+    ajuda: '퀴즈, 코스 레슨, 글쓰기에서 틀린 내용이 "Erros para revisar" 태그가 붙은 카드가 돼요.',
+    quiz: '플래시카드가 된 오답이 없어요 | 오답 1개가 복습용 플래시카드가 되었어요 | 오답 {n}개가 복습용 플래시카드가 되었어요',
+  },
   legal: {
     termos: '이용약관',
     privacidade: '개인정보 처리방침',

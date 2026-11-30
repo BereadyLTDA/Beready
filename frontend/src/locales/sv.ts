@@ -117,6 +117,14 @@ export default {
       padrao: 'Fortsätt din inlärningsresa. Idag är en bra dag att lära sig något nytt!',
     },
     features: {
+      trilha: {
+        desc: 'Korta lektioner på din nivå, med övningar och certifikat.',
+        link: 'Öppna spåret',
+      },
+      escrita: {
+        desc: 'Skriv på engelska och få AI:ns rättning.',
+        link: 'Skriv nu',
+      },
       flashcards: {
         desc: 'Studera med interaktiva flashcards och påskynda ditt lärande',
         link: 'Starta nu',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Om du ändrar nivån här ersätts testresultatet med den nivå du väljer.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Omdömen',
+      titulo: 'Elevernas omdömen',
+      ajuda: 'Bara godkända visas på sidan Om oss, med elevens förnamn.',
+      aprovar: 'Godkänn',
+      recusar: 'Avslå',
+      vazio: 'Inga omdömen i den här listan.',
+    },
     title: 'Adminpanel',
     welcome: 'Välkommen, {name}',
     badge: 'Administratör',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'Tipsen för varje skärm visas igen vid ditt nästa besök.',
     revistos: 'Klart: tipsen visas igen på varje skärm.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Lektionsspår',
+          texto: 'Korta lektioner per nivå. Du börjar på din nivå, och nästa öppnas när du klarat den nuvarande.',
+        },
+        '2': {
+          titulo: 'Dina framsteg',
+          texto: 'Varje lektion visar ditt bästa resultat. När du klarat alla lektioner i en nivå får du nivåns certifikat.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Läs förklaringen',
+          texto: 'Förklaringen innehåller regeln och exempel. Lyssna på exemplen om du vill.',
+        },
+        '2': {
+          titulo: 'Gör övningarna',
+          texto: 'Med 70% eller mer är lektionen klar. Det du svarar fel på blir flashcards att repetera.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Välj uppgift',
+          texto: 'Uppgiften kommer från din nivå. Byt uppgift eller nivå när du vill.',
+        },
+        '2': {
+          titulo: 'Skriv',
+          texto: 'Skriv på engelska i den längd som efterfrågas. Räknaren visar hur många ord som saknas.',
+        },
+        '3': {
+          titulo: 'Rättning',
+          texto: 'AI:n ger textens nivå, ett betyg per kriterium och rättningarna. Rättningarna blir flashcards.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Din översikt',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Konto, planer och integritet',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Hur fungerar lektionsspåret?',
+        resposta: 'Det finns 6 lektioner per nivå, från A1 till C2. Du börjar på din nivå; med 70% eller mer är lektionen klar, och när du klarat alla öppnas nästa nivå och du får nivåns certifikat.',
+      },
+      escrita: {
+        pergunta: 'Hur fungerar det rättade skrivandet?',
+        resposta: 'Välj en uppgift, skriv på engelska så ger AI:n tillbaka textens nivå, ett betyg per kriterium och rättningarna. Det finns en gräns för antal rättningar per dag.',
+      },
+      erros: {
+        pergunta: 'Varför dök det upp flashcards som jag inte skapat?',
+        resposta: 'Det är dina fel i quiz, lektioner och skrivande, med taggen "Fel att repetera". Du kan stänga av det i Inställningar.',
+      },
+      notificacoes: {
+        pergunta: 'Hur får jag påminnelser i webbläsaren?',
+        resposta: 'Aktivera "Webbläsarnotiser" i Inställningar och tillåt när webbläsaren frågar. Påminnelsen kommer kl. 19 om målet inte är nått.',
+      },
+      offline: {
+        pergunta: 'Kan jag repetera utan internet?',
+        resposta: 'Ja. Öppna repetitionen med internet en gång; sedan, utan anslutning, sparas repetitionerna och skickas när internet är tillbaka.',
+      },
+      relatorio: {
+        pergunta: 'Vad är månadsrapporten?',
+        resposta: 'Den 1:a varje månad får du en sammanfattning av förra månaden via e-post: studietid, kort, rätta svar, lektioner och certifikat. Den kommer bara om du har pluggat under månaden.',
+      },
+      depoimento: {
+        pergunta: 'Hur lämnar jag ett omdöme?',
+        resposta: 'I Profilen, under "Ditt omdöme". När det är godkänt visas det på sidan Om oss med ditt förnamn.',
+      },
       oQueE: {
         pergunta: 'Vad är BeReady?',
         resposta: 'En plattform för att lära sig engelska med flashcards, quiz, uttal och artificiell intelligens, som anpassar sig efter din nivå (A1 till C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Lägg till på LinkedIn',
     titulo: 'Certifikat',
     meus: 'Certifikat',
     nenhum: 'Du har inga certifikat än. Slutför nivåtestet för att få ditt första.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, plattform för språkinlärning',
   },
   menuAjuda: 'Hjälp',
+  trilha: {
+    menu: 'Spår',
+    titulo: 'Lektionsspår',
+    subtitulo: 'Korta lektioner per nivå, från A1 till C2',
+    seuNivel: 'Du börjar på nivå {nivel}. Nästa nivåer öppnas när du klarat den förra.',
+    bloqueado: 'Klara den förra nivån för att låsa upp',
+    progresso: '{feitas} av {total} lektioner',
+    concluido: 'Nivån klar',
+    verCertificado: 'Visa nivåns certifikat',
+    licao: 'Lektion {n}',
+    melhorNota: 'Bästa resultat: {nota}%',
+    comecar: 'Börja',
+    refazer: 'Gör om',
+    explicacao: 'Förklaring',
+    exercicios: 'Övningar',
+    instrucao: 'Svara på övningarna. Lektionen är klar med 70% eller mer.',
+    suaResposta: 'Ditt svar',
+    corrigir: 'Rätta',
+    aprovada: 'Lektionen klar! Resultat {nota}%.',
+    reprovada: 'Resultat {nota}%. Läs förklaringen igen och försök på nytt (lektionen kräver 70%).',
+    certa: 'Rätt!',
+    errada: 'Rätt svar: {resposta}',
+    proxima: 'Nästa lektion',
+    voltar: 'Tillbaka till spåret',
+    tentarDeNovo: 'Försök igen',
+    nivelConcluido: 'Du har klarat nivå {nivel}! Certifikatet finns redan i din profil.',
+    errosViraramCards: 'inget fel blev ett flashcard | 1 fel blev ett flashcard att repetera | {n} fel blev flashcards att repetera',
+  },
+  escrita: {
+    menu: 'Skrivande',
+    titulo: 'Rättat skrivande',
+    subtitulo: 'Skriv på engelska och få AI:ns rättning på din nivå',
+    tarefa: 'Uppgift',
+    nivel: 'Uppgiftens nivå',
+    outraTarefa: 'Annan uppgift',
+    suaResposta: 'Din text',
+    instrucao: 'Skriv på engelska, mellan {min} och {max} ord.',
+    corrigir: 'Rätta med AI',
+    corrigindo: 'Rättar...',
+    restantes: 'Återstående rättningar idag: {n} av {total}',
+    limite: 'Du har använt alla dagens rättningar. Kom tillbaka imorgon!',
+    resultado: 'Rättning',
+    nivelTexto: 'Textens nivå: {nivel}',
+    correcoes: 'Rättningar',
+    semCorrecoes: 'Inga viktiga fel hittades. Bra jobbat!',
+    voceEscreveu: 'Du skrev',
+    fica: 'Blir bättre',
+    historico: 'Dina senaste texter',
+    semHistorico: 'Du har ännu inte skickat in någon text.',
+    escreverOutro: 'Skriv en ny text',
+  },
+  sobre: {
+    menu: 'Om oss',
+    titulo: 'Om BeReady',
+    subtitulo: 'En plattform för att lära sig engelska på din nivå',
+    oQueE: 'Vad är det',
+    missao: 'BeReady hjälper dig att lära dig engelska med daglig träning: ta reda på din nivå, följ korta lektioner, repetera med flashcards och träna skrivande och uttal med hjälp av artificiell intelligens.',
+    recursosTitulo: 'Det här får du',
+    recursos: {
+      trilha: {
+        titulo: 'Spår per nivå',
+        texto: 'Korta lektioner från A1 till C2, med övningar och certifikat när du klarar varje nivå.',
+      },
+      nivelamento: {
+        titulo: 'Nivåtest',
+        texto: 'Grammatik, läsning, skrivande och tal, med nivå för varje färdighet och certifikat.',
+      },
+      flashcards: {
+        titulo: 'Flashcards med spridd repetition',
+        texto: 'Repetera i rätt ögonblick så att du inte glömmer. Dina fel blir automatiskt kort.',
+      },
+      ia: {
+        titulo: 'Artificiell intelligens',
+        texto: 'Översättningar, liknande meningar och rättning av ditt skrivande, alltid på din nivå.',
+      },
+      pronuncia: {
+        titulo: 'Uttal',
+        texto: 'Lyssna på meningar med den brytning du föredrar och träna tal med betyg ord för ord.',
+      },
+      progresso: {
+        titulo: 'Framsteg och mål',
+        texto: 'Dagliga mål, prestationer, utvecklingsdiagram och en rapport via e-post varje månad.',
+      },
+    },
+    comoTitulo: 'Så fungerar det',
+    passos: {
+      '1': 'Skapa ditt konto och gör nivåtestet.',
+      '2': 'Följ spåret för din nivå och repetera flashcards lite varje dag.',
+      '3': 'Följ din utveckling, samla prestationer och få certifikaten.',
+    },
+    depoimentosTitulo: 'Vad eleverna säger',
+    semDepoimentos: 'Det finns inga publicerade omdömen ännu. Använder du redan BeReady? Skriv ditt i profilen.',
+    nota: 'Betyg {nota} av 5',
+    criarConta: 'Skapa gratis konto',
+  },
+  depoimento: {
+    titulo: 'Ditt omdöme',
+    ajuda: 'Berätta hur BeReady hjälper dig. När det är godkänt visas det på sidan Om oss med ditt förnamn.',
+    texto: 'Omdöme',
+    nota: 'Betyg',
+    notaOpcao: '{n} av 5',
+    enviar: 'Skicka omdöme',
+    enviado: 'Omdömet skickades för godkännande.',
+    excluir: 'Ta bort omdöme',
+    excluido: 'Omdömet har tagits bort.',
+    status: {
+      pendente: 'Väntar på godkännande',
+      aprovado: 'Publicerat',
+      recusado: 'Inte godkänt',
+    },
+  },
+  offline: {
+    aviso: 'Du är offline. Repetitionerna sparas och skickas när anslutningen är tillbaka.',
+    enviadas: 'ingen repetition skickades | 1 repetition som gjordes offline skickades | {n} repetitioner som gjordes offline skickades',
+  },
+  push: {
+    titulo: 'Webbläsarnotiser',
+    ajuda: 'En påminnelse kl. 19 på den här enheten om dagens mål inte är nått.',
+    ativado: 'Notiser aktiverade i den här webbläsaren.',
+    desativado: 'Notiser avaktiverade i den här webbläsaren.',
+    negado: 'Webbläsaren blockerade notiserna. Tillåt dem i sidans inställningar och försök igen.',
+    indisponivel: 'Den här webbläsaren stöder inte notiser.',
+    naoConfigurado: 'Webbläsarnotiser är ännu inte konfigurerade på servern.',
+  },
+  erros: {
+    titulo: 'Gör mina fel till flashcards',
+    ajuda: 'Det du svarar fel på i quiz, spårlektioner och skrivande blir ett kort med taggen "Fel att repetera".',
+    quiz: 'inget fel blev ett flashcard | 1 fel blev ett flashcard att repetera | {n} fel blev flashcards att repetera',
+  },
   legal: {
     termos: 'Användarvillkor',
     privacidade: 'Integritetspolicy',

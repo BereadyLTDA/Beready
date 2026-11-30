@@ -21,7 +21,7 @@ export const progressoService = {
 
   // tempo_total_estudo é acumulado em segundos; cada trecho também fica guardado com a data
   // (gráfico de tempo por semana)
-  incrementarTempo(segundos: number, usuario_id: number, atividade?: 'flashcards' | 'quiz' | 'pronuncia') {
+  incrementarTempo(segundos: number, usuario_id: number, atividade?: 'flashcards' | 'quiz' | 'pronuncia' | 'trilha' | 'escrita') {
     return api.post<ApiResponse<Progresso>>('/progresso/incrementar-tempo', {
       usuario_id,
       segundos,

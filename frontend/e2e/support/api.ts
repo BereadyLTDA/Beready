@@ -693,6 +693,108 @@ export class ApiMock {
       return ok({ tutoriais_vistos: [] })
     }))
 
+    // ---------------- trilha de lições (a correção real fica no TrilhaService)
+    const LICOES = [
+      {
+        id: 1, nivel: 'A1', ordem: 1, titulo: 'The Verb To Be', objetivo: 'You will learn to use am, is and are.',
+        explicacao: 'We use the verb to be to say who people are.\n\n• I am a student.\n• She is from Spain.',
+        exercicios: [
+          { tipo: 'multipla_escolha', enunciado: 'She ___ a doctor.', alternativas: ['am', 'is', 'are', 'be'] },
+          { tipo: 'completar', enunciado: 'I ___ twelve years old.' },
+        ],
+        certas: [1, 'am'],
+      },
+      {
+        id: 2, nivel: 'A1', ordem: 2, titulo: 'Present Simple', objetivo: 'You will learn to talk about routines.',
+        explicacao: 'We use the present simple for habits.\n\n• I work every day.',
+        exercicios: [{ tipo: 'multipla_escolha', enunciado: 'He ___ in London.', alternativas: ['live', 'lives', 'living', 'lived'] }],
+        certas: [1],
+      },
+    ]
+    const trilha = { notas: {} as Record<number, number> }
+    const licaoPublica = (l: (typeof LICOES)[number]) => {
+      const { certas: _certas, ...resto } = l
+      const proxima = LICOES.find((o) => o.nivel === l.nivel && o.ordem === l.ordem + 1)
+      return { ...resto, concluida: (trilha.notas[l.id] ?? 0) >= 70, melhor_nota: trilha.notas[l.id] ?? 0, proxima_id: proxima?.id ?? null }
+    }
+    this.def('GET', '/trilha', requireUser(() => {
+      const concluidas = LICOES.filter((l) => (trilha.notas[l.id] ?? 0) >= 70).length
+      return ok({
+        nivel_aluno: 'A1',
+        niveis: [
+          {
+            nivel: 'A1', liberado: true, concluido: concluidas === LICOES.length, concluidas, total: LICOES.length,
+            certificado: concluidas === LICOES.length ? 'BR-TRIL-HA01' : null,
+            licoes: LICOES.map((l) => ({ id: l.id, ordem: l.ordem, titulo: l.titulo, objetivo: l.objetivo, concluida: (trilha.notas[l.id] ?? 0) >= 70, melhor_nota: trilha.notas[l.id] ?? 0 })),
+          },
+          { nivel: 'A2', liberado: false, concluido: false, concluidas: 0, total: 6, certificado: null, licoes: [] },
+        ],
+      })
+    }))
+    this.def('GET', '/trilha/licoes/:id', requireUser(({ params }) => {
+      const l = LICOES.find((o) => o.id === Number(params.id))
+      return l ? ok(licaoPublica(l)) : fail(404, 'Lição não encontrada')
+    }))
+    this.def('POST', '/trilha/licoes/:id/responder', requireUser(({ params, body }) => {
+      const l = LICOES.find((o) => o.id === Number(params.id))
+      if (!l) return fail(404, 'Lição não encontrada')
+      const respostas = Array.isArray(body.respostas) ? body.respostas : []
+      const correcao = l.certas.map((c, i) => {
+        const r = respostas[i]
+        const correta = typeof c === 'number' ? Number(r) === c : String(r ?? '').trim().toLowerCase() === c
+        return { correta, resposta_certa: typeof c === 'number' ? String(l.exercicios[i]?.alternativas?.[c]) : c, explicacao: 'We use is with he, she and it.' }
+      })
+      const acertos = correcao.filter((c) => c.correta).length
+      const nota = Math.round((acertos / correcao.length) * 100)
+      trilha.notas[l.id] = Math.max(trilha.notas[l.id] ?? 0, nota)
+      const todas = LICOES.every((o) => (trilha.notas[o.id] ?? 0) >= 70)
+      return ok({
+        nota, acertos, total: correcao.length, aprovada: nota >= 70, correcao,
+        flashcards_criados: correcao.length - acertos,
+        certificado: todas && nota >= 70 ? 'BR-TRIL-HA01' : null,
+      })
+    }))
+
+    // ---------------- escrita corrigida (a avaliação real é da IA, no EscritaService)
+    const escrita = { tentativas: [] as Record<string, unknown>[], restantes: 10 }
+    const TAREFA = { id: 3, nivel: 'A2', enunciado: 'Write about your last weekend.', min_palavras: 40, max_palavras: 250 }
+    this.def('GET', '/escrita', requireUser(() => ok({ tentativas: escrita.tentativas, restantes_hoje: escrita.restantes, limite_diario: 10 })))
+    this.def('GET', '/escrita/tarefa', requireUser(() => ok(TAREFA)))
+    this.def('POST', '/escrita', requireUser(({ body }) => {
+      escrita.restantes--
+      const tentativa = {
+        id: escrita.tentativas.length + 1, nivel_tarefa: 'A2', enunciado: TAREFA.enunciado, texto: String(body.texto), nivel: 'A2',
+        criterios: { gramatica: 70, vocabulario: 65, coerencia: 80 }, feedback: 'Good text. Check the past tense.',
+        correcoes: [{ trecho: 'I go to the beach', sugestao: 'I went to the beach', explicacao: 'Use the past simple for finished actions.' }],
+        estimado: false, criado_em: new Date().toISOString(),
+      }
+      escrita.tentativas.unshift(tentativa)
+      return ok({ ...tentativa, flashcards_criados: 1, restantes_hoje: escrita.restantes }, 'Texto corrigido', 201)
+    }))
+
+    // ---------------- depoimentos (moderados pelo admin) e notificações no navegador
+    const depo = { meu: null as Record<string, unknown> | null }
+    this.def('GET', '/depoimentos', () =>
+      ok([{ id: 1, nome: 'Ana L.', nivel: 'B1', texto: 'A trilha e os flashcards me ajudaram muito a manter a rotina.', nota: 5, criado_em: '2026-11-10T10:00:00-03:00' }]),
+    )
+    this.def('GET', '/depoimentos/meu', requireUser(() => ok(depo.meu)))
+    this.def('POST', '/depoimentos/meu', requireUser(({ body }) => {
+      depo.meu = { id: 9, texto: String(body.texto), nota: Number(body.nota), status: 'pendente', criado_em: new Date().toISOString() }
+      return ok(depo.meu, 'Depoimento enviado para aprovação', 201)
+    }))
+    this.def('DELETE', '/depoimentos/meu', requireUser(() => {
+      depo.meu = null
+      return ok(null)
+    }))
+    this.def('GET', '/admin/depoimentos', requireUser(() =>
+      ok([{ id: 4, texto: 'Gostei muito das lições curtas da trilha.', nota: 4, status: 'pendente', criado_em: '2026-11-28T10:00:00-03:00', nome: 'João Souza', email: 'joao@example.com' }]),
+    ))
+    this.def('POST', '/admin/depoimentos/:id/moderar', requireUser(({ params, body }) =>
+      ok({ id: Number(params.id), texto: 'Gostei muito das lições curtas da trilha.', nota: 4, status: String(body.status), criado_em: '2026-11-28T10:00:00-03:00' }),
+    ))
+    // Sem chave VAPID: a tela mostra "não configurado" (o navegador do teste não assina push)
+    this.def('GET', '/push/chave', requireUser(() => ok({ chave_publica: null })))
+
     // Dashboard numa chamada (no backend: DashboardController); mesmos dados das rotas separadas
     this.def('GET', '/dashboard/resumo', requireUser(() => {
       const agora = Date.now()
@@ -938,6 +1040,7 @@ export class ApiMock {
             erros: total - acertos,
             percentual: total ? Math.round((acertos / total) * 100) : 0,
             correcao,
+            flashcards_criados: total - acertos,
           },
           'Tentativa registrada com sucesso',
         )

@@ -42,6 +42,8 @@
           <p class="quiz-play__result-text text-lg text-text-muted">
             {{ $t('quizPlay.result', { acertos: resultado.acertos, total: resultado.total }) }}
           </p>
+          <!-- Revisão dos erros: as erradas viraram flashcards -->
+          <p v-if="resultado.flashcards_criados" class="text-sm text-text-muted">{{ $t('erros.quiz', resultado.flashcards_criados) }}</p>
           <BaseProgress
             class="w-full"
             :value="resultado.percentual"

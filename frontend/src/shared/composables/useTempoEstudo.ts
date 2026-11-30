@@ -3,7 +3,7 @@ import { API_BASE_URL } from '@/shared/config/env'
 import { progressoService } from '@/modules/progresso/services/progressoService'
 import { useAuthStore } from '@/stores/auth'
 
-export type AtividadeEstudo = 'flashcards' | 'quiz' | 'pronuncia'
+export type AtividadeEstudo = 'flashcards' | 'quiz' | 'pronuncia' | 'trilha' | 'escrita'
 
 // Sem mexer na tela por esse tempo, para de contar (aba aberta esquecida não vira horas de estudo)
 const OCIOSO_MS = 2 * 60 * 1000

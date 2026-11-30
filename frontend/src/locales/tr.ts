@@ -117,6 +117,14 @@ export default {
       padrao: 'Öğrenme yolculuğunuza devam edin. Bugün yeni bir şey öğrenmek için harika bir gün!',
     },
     features: {
+      trilha: {
+        desc: 'Seviyene uygun kısa dersler, alıştırmalar ve sertifika.',
+        link: 'Yolu aç',
+      },
+      escrita: {
+        desc: 'İngilizce yaz ve yapay zekânın düzeltmesini al.',
+        link: 'Şimdi yaz',
+      },
       flashcards: {
         desc: 'İnteraktif bilgi kartlarıyla öğrenin ve öğrenmenizi hızlandırın',
         link: 'Şimdi Başla',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Seviyeyi burada değiştirmek, test sonucunun yerine seçtiğin seviyeyi koyar.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Yorumlar',
+      titulo: 'Öğrenci yorumları',
+      ajuda: 'Yalnızca onaylananlar Hakkında sayfasında, öğrencinin ilk adıyla görünür.',
+      aprovar: 'Onayla',
+      recusar: 'Reddet',
+      vazio: 'Bu listede yorum yok.',
+    },
     title: 'Yönetim Paneli',
     welcome: 'Hoş geldiniz, {name}',
     badge: 'Yönetici',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'Her ekranın ipuçları bir sonraki ziyaretinde yeniden görünür.',
     revistos: 'Tamam: ipuçları her ekranda yeniden görünecek.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Ders yolu',
+          texto: 'Seviyeye göre kısa dersler. Kendi seviyenden başlarsın, mevcut seviyeyi bitirince sonraki açılır.',
+        },
+        '2': {
+          titulo: 'İlerlemen',
+          texto: 'Her ders en iyi puanı gösterir. Bir seviyenin tüm derslerini bitirmek seviye sertifikası kazandırır.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Açıklamayı oku',
+          texto: 'Açıklamada kural ve örnekler var. İstersen örnekleri dinle.',
+        },
+        '2': {
+          titulo: 'Alıştırmaları yap',
+          texto: '%70 veya üzerinde ders tamamlanır. Yanlış yaptıkların tekrar için flash karta dönüşür.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Görevi seç',
+          texto: 'Görev senin seviyenden gelir. İstediğin zaman görevi veya seviyeyi değiştir.',
+        },
+        '2': {
+          titulo: 'Yaz',
+          texto: 'İstenen uzunlukta İngilizce yaz. Sayaç kaç kelime kaldığını gösterir.',
+        },
+        '3': {
+          titulo: 'Düzeltme',
+          texto: 'Yapay zekâ metnin seviyesini, her ölçüt için bir puanı ve düzeltmeleri verir. Düzeltmeler flash karta dönüşür.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Panelin',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Hesap, planlar ve gizlilik',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Ders yolu nasıl çalışır?',
+        resposta: 'Her seviyede 6 ders var, A1\'den C2\'ye. Kendi seviyenden başlarsın; %70 veya üzeri puanla ders tamamlanır, hepsini bitirince sonraki seviye açılır ve seviye sertifikası verilir.',
+      },
+      escrita: {
+        pergunta: 'Düzeltmeli yazma nasıl çalışır?',
+        resposta: 'Bir görev seç, İngilizce yaz; yapay zekâ metnin seviyesini, her ölçüt için bir puanı ve düzeltmeleri verir. Günlük düzeltme sınırı vardır.',
+      },
+      erros: {
+        pergunta: 'Neden benim oluşturmadığım flash kartlar çıktı?',
+        resposta: 'Bunlar quizlerde, derslerde ve yazmada yaptığın hatalar; "Tekrar edilecek hatalar" etiketi taşır. Tercihler bölümünden kapatabilirsin.',
+      },
+      notificacoes: {
+        pergunta: 'Tarayıcıda hatırlatmaları nasıl alırım?',
+        resposta: 'Tercihler bölümünde "Tarayıcı bildirimleri" seçeneğini aç ve tarayıcı sorunca izin ver. Hedefte eksik varsa hatırlatma saat 19\'da gelir.',
+      },
+      offline: {
+        pergunta: 'İnternetsiz tekrar yapabilir miyim?',
+        resposta: 'Evet. Tekrar ekranını bir kez internetle aç; sonra bağlantı olmadan yaptığın tekrarlar saklanır ve internet gelince gönderilir.',
+      },
+      relatorio: {
+        pergunta: 'Aylık rapor nedir?',
+        resposta: 'Her ayın 1\'inde e-posta ile önceki ayın özetini alırsın: çalışma süresi, kartlar, doğrular, dersler ve sertifikalar. Yalnızca o ay çalıştıysan gelir.',
+      },
+      depoimento: {
+        pergunta: 'Nasıl yorum bırakırım?',
+        resposta: 'Profilde "Yorumun" bölümünde. Onaylandıktan sonra Hakkında sayfasında ilk adınla görünür.',
+      },
       oQueE: {
         pergunta: 'BeReady nedir?',
         resposta: 'Flashcard\'lar, quiz\'ler, telaffuz ve yapay zekâ ile İngilizce çalışmak için seviyene (A1 ile C2 arası) uyum sağlayan bir platform.',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'LinkedIn\'e ekle',
     titulo: 'Sertifika',
     meus: 'Sertifikalar',
     nenhum: 'Henüz sertifikan yok. İlkini almak için seviye belirleme sınavını tamamla.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, dil öğrenme platformu',
   },
   menuAjuda: 'Yardım',
+  trilha: {
+    menu: 'Yol',
+    titulo: 'Ders yolu',
+    subtitulo: 'Seviyeye göre kısa dersler, A1\'den C2\'ye',
+    seuNivel: '{nivel} seviyesinden başlıyorsun. Sonraki seviyeler, öncekini tamamlayınca açılır.',
+    bloqueado: 'Açmak için önceki seviyeyi tamamla',
+    progresso: '{total} dersin {feitas} tanesi',
+    concluido: 'Seviye tamamlandı',
+    verCertificado: 'Seviye sertifikasını gör',
+    licao: 'Ders {n}',
+    melhorNota: 'En iyi puan: %{nota}',
+    comecar: 'Başla',
+    refazer: 'Tekrar yap',
+    explicacao: 'Açıklama',
+    exercicios: 'Alıştırmalar',
+    instrucao: 'Alıştırmaları yanıtla. Ders %70 veya üzeri puanla tamamlanır.',
+    suaResposta: 'Yanıtın',
+    corrigir: 'Kontrol et',
+    aprovada: 'Ders tamamlandı! Puan %{nota}.',
+    reprovada: 'Puan %{nota}. Açıklamayı tekrar oku ve yeniden dene (ders için %70 gerekir).',
+    certa: 'Doğru!',
+    errada: 'Doğru yanıt: {resposta}',
+    proxima: 'Sonraki ders',
+    voltar: 'Yola geri dön',
+    tentarDeNovo: 'Tekrar dene',
+    nivelConcluido: '{nivel} seviyesini tamamladın! Sertifika profilinde seni bekliyor.',
+    errosViraramCards: 'hiçbir hata flash karta dönüşmedi | 1 hata tekrar için flash karta dönüştü | {n} hata tekrar için flash kartlara dönüştü',
+  },
+  escrita: {
+    menu: 'Yazma',
+    titulo: 'Düzeltmeli yazma',
+    subtitulo: 'İngilizce yaz ve yapay zekânın seviyene uygun düzeltmesini al',
+    tarefa: 'Görev',
+    nivel: 'Görev seviyesi',
+    outraTarefa: 'Başka görev',
+    suaResposta: 'Metnin',
+    instrucao: 'İngilizce yaz, {min} ile {max} kelime arasında.',
+    corrigir: 'Yapay zekâ ile düzelt',
+    corrigindo: 'Düzeltiliyor...',
+    restantes: 'Bugün kalan düzeltme: {total} hakkın {n} tanesi',
+    limite: 'Bugünkü tüm düzeltme haklarını kullandın. Yarın tekrar gel!',
+    resultado: 'Düzeltme',
+    nivelTexto: 'Metnin seviyesi: {nivel}',
+    correcoes: 'Düzeltmeler',
+    semCorrecoes: 'Önemli bir hata bulunamadı. Harika!',
+    voceEscreveu: 'Senin yazdığın',
+    fica: 'Daha iyi olur',
+    historico: 'Son yazdıkların',
+    semHistorico: 'Henüz hiç metin göndermedin.',
+    escreverOutro: 'Yeni metin yaz',
+  },
+  sobre: {
+    menu: 'Hakkında',
+    titulo: 'BeReady hakkında',
+    subtitulo: 'Seviyene göre İngilizce öğrenme platformu',
+    oQueE: 'Nedir',
+    missao: 'BeReady, her gün pratikle İngilizce öğrenmene yardım eder: seviyeni keşfet, kısa dersleri izle, flash kartlarla tekrar et ve yapay zekâ yardımıyla yazma ve telaffuzu çalış.',
+    recursosTitulo: 'Neler var',
+    recursos: {
+      trilha: {
+        titulo: 'Seviyeye göre yol',
+        texto: 'A1\'den C2\'ye kısa dersler, alıştırmalar ve her seviye bitince sertifika.',
+      },
+      nivelamento: {
+        titulo: 'Seviye belirleme testi',
+        texto: 'Dilbilgisi, okuma, yazma ve konuşma; her becerinin seviyesi ve sertifika ile.',
+      },
+      flashcards: {
+        titulo: 'Aralıklı tekrarlı flash kartlar',
+        texto: 'Unutmamak için tam zamanında tekrar et. Hataların otomatik olarak karta dönüşür.',
+      },
+      ia: {
+        titulo: 'Yapay zekâ',
+        texto: 'Çeviriler, benzer cümleler ve yazının düzeltilmesi, her zaman seviyene uygun.',
+      },
+      pronuncia: {
+        titulo: 'Telaffuz',
+        texto: 'Cümleleri istediğin aksanla dinle ve konuşmanı kelime kelime puanla çalış.',
+      },
+      progresso: {
+        titulo: 'İlerleme ve hedefler',
+        texto: 'Günlük hedefler, başarılar, gelişim grafikleri ve her ay e-posta ile rapor.',
+      },
+    },
+    comoTitulo: 'Nasıl çalışır',
+    passos: {
+      '1': 'Hesabını oluştur ve seviye belirleme testini yap.',
+      '2': 'Seviyenin yolunu izle ve her gün biraz flash kart tekrar et.',
+      '3': 'Gelişimini takip et, başarılar kazan ve sertifikalarını al.',
+    },
+    depoimentosTitulo: 'Öğrenciler ne diyor',
+    semDepoimentos: 'Henüz yayınlanmış yorum yok. BeReady\'yi kullanıyor musun? Kendi yorumunu profilinde yaz.',
+    nota: '5 üzerinden {nota} puan',
+    criarConta: 'Ücretsiz hesap oluştur',
+  },
+  depoimento: {
+    titulo: 'Yorumun',
+    ajuda: 'BeReady\'nin sana nasıl yardım ettiğini anlat. Onaylandıktan sonra Hakkında sayfasında ilk adınla görünür.',
+    texto: 'Yorum',
+    nota: 'Puan',
+    notaOpcao: '5 üzerinden {n}',
+    enviar: 'Yorumu gönder',
+    enviado: 'Yorum onay için gönderildi.',
+    excluir: 'Yorumu sil',
+    excluido: 'Yorum silindi.',
+    status: {
+      pendente: 'Onay bekliyor',
+      aprovado: 'Yayınlandı',
+      recusado: 'Onaylanmadı',
+    },
+  },
+  offline: {
+    aviso: 'İnternet bağlantın yok. Tekrarlar saklanır ve bağlantı gelince gönderilir.',
+    enviadas: 'hiçbir tekrar gönderilmedi | İnternetsiz yapılan 1 tekrar gönderildi | İnternetsiz yapılan {n} tekrar gönderildi',
+  },
+  push: {
+    titulo: 'Tarayıcı bildirimleri',
+    ajuda: 'Günlük hedefe hâlâ eksik varsa bu cihazda saat 19\'da bir hatırlatma.',
+    ativado: 'Bu tarayıcıda bildirimler açıldı.',
+    desativado: 'Bu tarayıcıda bildirimler kapatıldı.',
+    negado: 'Tarayıcı bildirimleri engelledi. Sitenin ayarlarından izin ver ve tekrar dene.',
+    indisponivel: 'Bu tarayıcı bildirimleri desteklemiyor.',
+    naoConfigurado: 'Tarayıcı bildirimleri sunucuda henüz yapılandırılmadı.',
+  },
+  erros: {
+    titulo: 'Hatalarımı flash karta dönüştür',
+    ajuda: 'Quizlerde, yol derslerinde ve yazmada yaptığın hatalar "Tekrar edilecek hatalar" etiketli kart olur.',
+    quiz: 'hiçbir hata flash karta dönüşmedi | 1 hata tekrar için flash karta dönüştü | {n} hata tekrar için flash kartlara dönüştü',
+  },
   legal: {
     termos: 'Kullanım koşulları',
     privacidade: 'Gizlilik politikası',

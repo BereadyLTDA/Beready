@@ -42,10 +42,10 @@ import { BaseIcon, BaseInput, PageContainer, PageHeader } from '@/shared/compone
 /** Perguntas por tema, na ordem da tela (os textos ficam em faq.perguntas.{id}) */
 const CATEGORIAS: Record<string, string[]> = {
   comecar: ['oQueE', 'porOnde', 'tutorial'],
-  estudo: ['repeticao', 'meta', 'quizModo', 'pronuncia', 'tempo'],
+  estudo: ['trilha', 'escrita', 'repeticao', 'erros', 'meta', 'quizModo', 'pronuncia', 'tempo', 'offline', 'notificacoes'],
   ia: ['iaFaz', 'iaLimite', 'iaDados'],
   nivelamento: ['comoFunciona', 'naoSei', 'refazer', 'certificado', 'verificar'],
-  conta: ['plano', 'exportar', 'excluir', 'idioma'],
+  conta: ['plano', 'relatorio', 'depoimento', 'exportar', 'excluir', 'idioma'],
 }
 
 const { t } = useI18n()

@@ -195,6 +195,20 @@ interface DashboardFeature {
 
 const features = computed<DashboardFeature[]>(() => [
   {
+    to: '/trilha',
+    icon: 'academic-cap',
+    title: t('trilha.titulo'),
+    description: t('dashboard.features.trilha.desc'),
+    cta: t('dashboard.features.trilha.link'),
+  },
+  {
+    to: '/escrita',
+    icon: 'pencil',
+    title: t('escrita.titulo'),
+    description: t('dashboard.features.escrita.desc'),
+    cta: t('dashboard.features.escrita.link'),
+  },
+  {
     to: '/flashcards',
     icon: 'document',
     title: t('common.flashcards'),

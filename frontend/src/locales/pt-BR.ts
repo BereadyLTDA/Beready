@@ -117,6 +117,14 @@ export default {
       padrao: 'Continue sua jornada de aprendizado. Hoje é um ótimo dia para aprender algo novo!',
     },
     features: {
+      trilha: {
+        desc: 'Lições curtas do seu nível, com exercícios e certificado.',
+        link: 'Abrir a trilha',
+      },
+      escrita: {
+        desc: 'Escreva em inglês e receba a correção da IA.',
+        link: 'Escrever agora',
+      },
       flashcards: {
         desc: 'Estude com flashcards interativos e acelere seu aprendizado',
         link: 'Começar agora',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Mudar o nível aqui substitui o resultado do teste pelo nível que você escolher.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Depoimentos',
+      titulo: 'Depoimentos dos alunos',
+      ajuda: 'Só os aprovados aparecem na página Sobre, com o primeiro nome do aluno.',
+      aprovar: 'Aprovar',
+      recusar: 'Recusar',
+      vazio: 'Nenhum depoimento nesta lista.',
+    },
     title: 'Painel Administrativo',
     welcome: 'Bem-vindo, {name}',
     badge: 'Administrador',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'As dicas de cada tela aparecem outra vez na próxima visita.',
     revistos: 'Pronto: as dicas vão aparecer de novo em cada tela.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Trilha de lições',
+          texto: 'Lições curtas por nível. Você começa no seu nível, e o seguinte abre quando conclui o atual.',
+        },
+        '2': {
+          titulo: 'Seu progresso',
+          texto: 'Cada lição mostra a melhor nota. Concluir todas as lições de um nível dá o certificado do nível.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Leia a explicação',
+          texto: 'A explicação traz a regra e exemplos. Ouça os exemplos se quiser.',
+        },
+        '2': {
+          titulo: 'Faça os exercícios',
+          texto: 'Com 70% ou mais, a lição fica concluída. O que você errar vira flashcard para revisar.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Escolha a tarefa',
+          texto: 'A tarefa vem do seu nível. Troque de tarefa ou de nível quando quiser.',
+        },
+        '2': {
+          titulo: 'Escreva',
+          texto: 'Escreva em inglês no tamanho pedido. O contador mostra quantas palavras faltam.',
+        },
+        '3': {
+          titulo: 'Correção',
+          texto: 'A IA dá o nível do texto, uma nota por critério e as correções. As correções viram flashcards.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Seu painel',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Conta, planos e privacidade',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Como funciona a trilha de lições?',
+        resposta: 'São 6 lições por nível, do A1 ao C2. Você começa no seu nível; com 70% ou mais a lição fica concluída, e concluir todas libera o nível seguinte e dá o certificado do nível.',
+      },
+      escrita: {
+        pergunta: 'Como funciona a escrita corrigida?',
+        resposta: 'Escolha uma tarefa, escreva em inglês e a IA devolve o nível do texto, uma nota por critério e as correções. Há um limite de correções por dia.',
+      },
+      erros: {
+        pergunta: 'Por que apareceram flashcards que eu não criei?',
+        resposta: 'São os seus erros em quizzes, lições e escrita, com a tag "Erros para revisar". Dá para desligar em Preferências.',
+      },
+      notificacoes: {
+        pergunta: 'Como recebo lembretes no navegador?',
+        resposta: 'Em Preferências, ative "Notificações no navegador" e permita quando o navegador perguntar. O aviso chega às 19h se ainda faltar para a meta.',
+      },
+      offline: {
+        pergunta: 'Posso revisar sem internet?',
+        resposta: 'Sim. Abra a revisão com internet uma vez; depois, sem conexão, as revisões ficam guardadas e são enviadas quando a internet voltar.',
+      },
+      relatorio: {
+        pergunta: 'O que é o relatório mensal?',
+        resposta: 'Todo dia 1º você recebe por e-mail um resumo do mês anterior: tempo de estudo, cards, acertos, lições e certificados. Ele vem só se você estudou no mês.',
+      },
+      depoimento: {
+        pergunta: 'Como deixo um depoimento?',
+        resposta: 'No Perfil, em "Seu depoimento". Depois de aprovado, ele aparece na página Sobre com o seu primeiro nome.',
+      },
       oQueE: {
         pergunta: 'O que é o BeReady?',
         resposta: 'Uma plataforma para estudar inglês com flashcards, quizzes, pronúncia e inteligência artificial, que se ajusta ao seu nível (A1 a C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Adicionar ao LinkedIn',
     titulo: 'Certificado',
     meus: 'Certificados',
     nenhum: 'Você ainda não tem certificados. Conclua o teste de nivelamento para receber o primeiro.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, plataforma de ensino de idiomas',
   },
   menuAjuda: 'Ajuda',
+  trilha: {
+    menu: 'Trilha',
+    titulo: 'Trilha de lições',
+    subtitulo: 'Lições curtas por nível, do A1 ao C2',
+    seuNivel: 'Você começa pelo nível {nivel}. Os níveis seguintes abrem quando você conclui o anterior.',
+    bloqueado: 'Conclua o nível anterior para liberar',
+    progresso: '{feitas} de {total} lições',
+    concluido: 'Nível concluído',
+    verCertificado: 'Ver certificado do nível',
+    licao: 'Lição {n}',
+    melhorNota: 'Melhor nota: {nota}%',
+    comecar: 'Começar',
+    refazer: 'Refazer',
+    explicacao: 'Explicação',
+    exercicios: 'Exercícios',
+    instrucao: 'Responda os exercícios. A lição fica concluída com 70% ou mais.',
+    suaResposta: 'Sua resposta',
+    corrigir: 'Corrigir',
+    aprovada: 'Lição concluída! Nota {nota}%.',
+    reprovada: 'Nota {nota}%. Revise a explicação e tente de novo (a lição precisa de 70%).',
+    certa: 'Certo!',
+    errada: 'Resposta certa: {resposta}',
+    proxima: 'Próxima lição',
+    voltar: 'Voltar à trilha',
+    tentarDeNovo: 'Tentar de novo',
+    nivelConcluido: 'Você concluiu o nível {nivel}! O certificado já está no seu perfil.',
+    errosViraramCards: 'nenhum erro virou flashcard | 1 erro virou flashcard para revisar | {n} erros viraram flashcards para revisar',
+  },
+  escrita: {
+    menu: 'Escrita',
+    titulo: 'Escrita corrigida',
+    subtitulo: 'Escreva em inglês e receba a correção da IA no seu nível',
+    tarefa: 'Tarefa',
+    nivel: 'Nível da tarefa',
+    outraTarefa: 'Outra tarefa',
+    suaResposta: 'Seu texto',
+    instrucao: 'Escreva em inglês, entre {min} e {max} palavras.',
+    corrigir: 'Corrigir com a IA',
+    corrigindo: 'Corrigindo...',
+    restantes: 'Correções restantes hoje: {n} de {total}',
+    limite: 'Você usou todas as correções de hoje. Volte amanhã!',
+    resultado: 'Correção',
+    nivelTexto: 'Nível do texto: {nivel}',
+    correcoes: 'Correções',
+    semCorrecoes: 'Nenhum erro importante encontrado. Muito bem!',
+    voceEscreveu: 'Você escreveu',
+    fica: 'Fica melhor',
+    historico: 'Suas últimas escritas',
+    semHistorico: 'Você ainda não enviou nenhum texto.',
+    escreverOutro: 'Escrever outro texto',
+  },
+  sobre: {
+    menu: 'Sobre',
+    titulo: 'Sobre o BeReady',
+    subtitulo: 'Uma plataforma para aprender inglês no seu nível',
+    oQueE: 'O que é',
+    missao: 'O BeReady ajuda você a aprender inglês com prática todo dia: descubra o seu nível, siga lições curtas, revise com flashcards e treine escrita e pronúncia com a ajuda da inteligência artificial.',
+    recursosTitulo: 'O que você encontra',
+    recursos: {
+      trilha: {
+        titulo: 'Trilha por nível',
+        texto: 'Lições curtas do A1 ao C2, com exercícios e certificado ao concluir cada nível.',
+      },
+      nivelamento: {
+        titulo: 'Teste de nivelamento',
+        texto: 'Gramática, leitura, escrita e fala, com o nível de cada habilidade e certificado.',
+      },
+      flashcards: {
+        titulo: 'Flashcards com repetição espaçada',
+        texto: 'Revise na hora certa para não esquecer. Seus erros viram cards automaticamente.',
+      },
+      ia: {
+        titulo: 'Inteligência artificial',
+        texto: 'Traduções, frases parecidas e correção da sua escrita, sempre no seu nível.',
+      },
+      pronuncia: {
+        titulo: 'Pronúncia',
+        texto: 'Ouça frases com o sotaque que preferir e treine a fala com nota palavra por palavra.',
+      },
+      progresso: {
+        titulo: 'Progresso e metas',
+        texto: 'Metas diárias, conquistas, gráficos de evolução e um relatório por e-mail todo mês.',
+      },
+    },
+    comoTitulo: 'Como funciona',
+    passos: {
+      '1': 'Crie a sua conta e faça o teste de nivelamento.',
+      '2': 'Siga a trilha do seu nível e revise os flashcards um pouco todo dia.',
+      '3': 'Acompanhe a evolução, ganhe conquistas e receba os certificados.',
+    },
+    depoimentosTitulo: 'O que dizem os alunos',
+    semDepoimentos: 'Ainda não há depoimentos publicados. Já usa o BeReady? Escreva o seu no perfil.',
+    nota: 'Nota {nota} de 5',
+    criarConta: 'Criar conta grátis',
+  },
+  depoimento: {
+    titulo: 'Seu depoimento',
+    ajuda: 'Conte como o BeReady ajuda você. Depois de aprovado, ele aparece na página Sobre com o seu primeiro nome.',
+    texto: 'Depoimento',
+    nota: 'Nota',
+    notaOpcao: '{n} de 5',
+    enviar: 'Enviar depoimento',
+    enviado: 'Depoimento enviado para aprovação.',
+    excluir: 'Excluir depoimento',
+    excluido: 'Depoimento excluído.',
+    status: {
+      pendente: 'Aguardando aprovação',
+      aprovado: 'Publicado',
+      recusado: 'Não aprovado',
+    },
+  },
+  offline: {
+    aviso: 'Você está sem internet. As revisões ficam guardadas e são enviadas quando a conexão voltar.',
+    enviadas: 'nenhuma revisão enviada | 1 revisão feita sem internet foi enviada | {n} revisões feitas sem internet foram enviadas',
+  },
+  push: {
+    titulo: 'Notificações no navegador',
+    ajuda: 'Um aviso às 19h neste aparelho quando ainda faltar para a meta do dia.',
+    ativado: 'Notificações ativadas neste navegador.',
+    desativado: 'Notificações desativadas neste navegador.',
+    negado: 'O navegador bloqueou as notificações. Libere nas configurações do site e tente de novo.',
+    indisponivel: 'Este navegador não aceita notificações.',
+    naoConfigurado: 'As notificações no navegador ainda não estão configuradas no servidor.',
+  },
+  erros: {
+    titulo: 'Transformar meus erros em flashcards',
+    ajuda: 'O que você erra em quizzes, lições da trilha e escrita vira card com a tag "Erros para revisar".',
+    quiz: 'nenhum erro virou flashcard | 1 erro virou flashcard para revisar | {n} erros viraram flashcards para revisar',
+  },
   legal: {
     termos: 'Termos de uso',
     privacidade: 'Política de privacidade',

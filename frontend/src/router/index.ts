@@ -43,6 +43,10 @@ const AdminPanel = () => import('../modules/admin/views/AdminPanel.vue')
 
 // Ajuda (FAQ) e certificados
 const AjudaPage = () => import('../modules/ajuda/views/AjudaPage.vue')
+const TrilhaPage = () => import('../modules/trilha/views/TrilhaPage.vue')
+const TrilhaLicaoPage = () => import('../modules/trilha/views/TrilhaLicaoPage.vue')
+const EscritaPage = () => import('../modules/escrita/views/EscritaPage.vue')
+const SobrePage = () => import('../views/SobrePage.vue')
 const CertificadoPage = () => import('../modules/certificados/views/CertificadoPage.vue')
 
 // CORRIGIDO: Caminho correto para PlanosPage
@@ -100,6 +104,8 @@ const router = createRouter({
       component: CertificadoPage,
       meta: { requiresAuth: false },
     },
+    // Sobre o BeReady (pública), com os depoimentos aprovados
+    { path: '/sobre', name: 'sobre', component: SobrePage, meta: { requiresAuth: false } },
     // Planos Page (Publica)
     {
       path: '/planos',
@@ -220,6 +226,9 @@ const router = createRouter({
           meta: { requiresAuth: true },
         },
         { path: '/ajuda', name: 'ajuda', component: AjudaPage, meta: { requiresAuth: true } },
+        { path: '/trilha', name: 'trilha', component: TrilhaPage, meta: { requiresAuth: true } },
+        { path: '/trilha/licoes/:id', name: 'trilha-licao', component: TrilhaLicaoPage, meta: { requiresAuth: true } },
+        { path: '/escrita', name: 'escrita', component: EscritaPage, meta: { requiresAuth: true } },
         // Rota Admin com permissao
         {
           path: '/admin',

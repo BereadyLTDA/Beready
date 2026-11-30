@@ -78,6 +78,8 @@
     </BaseCard>
 
     <!-- Certificados (o de nível sai ao concluir o teste de nivelamento) -->
+    <DepoimentoForm class="user-profile__depoimento mt-6" />
+
     <BaseCard as="section" class="user-profile__certificados mt-6" :title="$t('certificado.meus')">
       <p v-if="!certificados.length" class="text-text-muted">{{ $t('certificado.nenhum') }}</p>
       <ul v-else class="flex list-none flex-col gap-3 p-0" role="list">
@@ -145,6 +147,7 @@ import NivelDoAluno from '@/modules/nivelamento/components/NivelDoAluno.vue'
 import { nivelamentoService, type NivelamentoResultado } from '@/modules/nivelamento/services/nivelamentoService'
 import { useFotoPerfil } from '@/shared/composables/useFotoPerfil'
 import { certificadoService, type Certificado } from '@/modules/certificados/services/certificadoService'
+import DepoimentoForm from '@/modules/depoimentos/components/DepoimentoForm.vue'
 import { formatDate } from '@/shared/utils/intl'
 
 const { fotoValida, marcarQuebrada } = useFotoPerfil()

@@ -117,6 +117,14 @@ export default {
       padrao: 'Ga verder met uw leerreis. Vandaag is een geweldige dag om iets nieuws te leren!',
     },
     features: {
+      trilha: {
+        desc: 'Korte lessen van jouw niveau, met oefeningen en certificaat.',
+        link: 'Leerpad openen',
+      },
+      escrita: {
+        desc: 'Schrijf in het Engels en krijg de correctie van de AI.',
+        link: 'Nu schrijven',
+      },
       flashcards: {
         desc: 'Leer met interactieve flitskaarten en versnel uw leerproces',
         link: 'Nu starten',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Als je het niveau hier wijzigt, vervangt het de testuitslag.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Ervaringen',
+      titulo: 'Ervaringen van leerlingen',
+      ajuda: 'Alleen goedgekeurde ervaringen verschijnen op de pagina Over, met de voornaam van de leerling.',
+      aprovar: 'Goedkeuren',
+      recusar: 'Afwijzen',
+      vazio: 'Geen ervaringen in deze lijst.',
+    },
     title: 'Adminpaneel',
     welcome: 'Welkom, {name}',
     badge: 'Beheerder',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'De tips van elk scherm verschijnen opnieuw bij je volgende bezoek.',
     revistos: 'Klaar: de tips verschijnen weer op elk scherm.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Lessenpad',
+          texto: 'Korte lessen per niveau. Je begint op jouw niveau en het volgende gaat open als je het huidige afrondt.',
+        },
+        '2': {
+          titulo: 'Jouw voortgang',
+          texto: 'Elke les toont de beste score. Als je alle lessen van een niveau afrondt, krijg je het certificaat van het niveau.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Lees de uitleg',
+          texto: 'De uitleg bevat de regel en voorbeelden. Luister naar de voorbeelden als je wilt.',
+        },
+        '2': {
+          titulo: 'Maak de oefeningen',
+          texto: 'Bij 70% of meer is de les afgerond. Wat je fout doet, wordt een flashcard om te herhalen.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Kies de opdracht',
+          texto: 'De opdracht komt van jouw niveau. Wissel van opdracht of niveau wanneer je wilt.',
+        },
+        '2': {
+          titulo: 'Schrijf',
+          texto: 'Schrijf in het Engels met de gevraagde lengte. De teller toont hoeveel woorden er nog nodig zijn.',
+        },
+        '3': {
+          titulo: 'Correctie',
+          texto: 'De AI geeft het niveau van de tekst, een score per criterium en de correcties. De correcties worden flashcards.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Je dashboard',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Account, abonnementen en privacy',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Hoe werkt het lessenpad?',
+        resposta: 'Er zijn 6 lessen per niveau, van A1 tot C2. Je begint op jouw niveau; bij 70% of meer is de les afgerond, en als je ze allemaal afrondt, gaat het volgende niveau open en krijg je het certificaat van het niveau.',
+      },
+      escrita: {
+        pergunta: 'Hoe werkt het nagekeken schrijven?',
+        resposta: 'Kies een opdracht, schrijf in het Engels en de AI geeft het niveau van de tekst, een score per criterium en de correcties. Er is een limiet aan correcties per dag.',
+      },
+      erros: {
+        pergunta: 'Waarom staan er flashcards die ik niet heb gemaakt?',
+        resposta: 'Dat zijn je fouten in quizzen, lessen en schrijfopdrachten, met de tag "Fouten om te herhalen". Je kunt dit uitzetten bij Voorkeuren.',
+      },
+      notificacoes: {
+        pergunta: 'Hoe krijg ik herinneringen in de browser?',
+        resposta: 'Zet bij Voorkeuren "Browsermeldingen" aan en geef toestemming als de browser erom vraagt. De melding komt om 19.00 uur als je doel nog niet gehaald is.',
+      },
+      offline: {
+        pergunta: 'Kan ik herhalen zonder internet?',
+        resposta: 'Ja. Open de herhaling één keer met internet; daarna worden herhalingen zonder verbinding bewaard en verstuurd zodra het internet terug is.',
+      },
+      relatorio: {
+        pergunta: 'Wat is het maandrapport?',
+        resposta: 'Elke 1e van de maand krijg je per e-mail een samenvatting van de vorige maand: studietijd, kaarten, goede antwoorden, lessen en certificaten. Je krijgt het alleen als je in die maand hebt gestudeerd.',
+      },
+      depoimento: {
+        pergunta: 'Hoe laat ik een ervaring achter?',
+        resposta: 'In het Profiel, onder "Jouw ervaring". Na goedkeuring verschijnt die op de pagina Over met je voornaam.',
+      },
       oQueE: {
         pergunta: 'Wat is BeReady?',
         resposta: 'Een platform om Engels te leren met flashcards, quizzen, uitspraak en kunstmatige intelligentie, dat zich aanpast aan je niveau (A1 tot C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Toevoegen aan LinkedIn',
     titulo: 'Certificaat',
     meus: 'Certificaten',
     nenhum: 'Je hebt nog geen certificaten. Rond de niveautest af om je eerste te ontvangen.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, platform om talen te leren',
   },
   menuAjuda: 'Help',
+  trilha: {
+    menu: 'Leerpad',
+    titulo: 'Lessenpad',
+    subtitulo: 'Korte lessen per niveau, van A1 tot C2',
+    seuNivel: 'Je begint op niveau {nivel}. De volgende niveaus gaan open als je het vorige afrondt.',
+    bloqueado: 'Rond het vorige niveau af om te ontgrendelen',
+    progresso: '{feitas} van {total} lessen',
+    concluido: 'Niveau afgerond',
+    verCertificado: 'Certificaat van het niveau bekijken',
+    licao: 'Les {n}',
+    melhorNota: 'Beste score: {nota}%',
+    comecar: 'Beginnen',
+    refazer: 'Opnieuw doen',
+    explicacao: 'Uitleg',
+    exercicios: 'Oefeningen',
+    instrucao: 'Beantwoord de oefeningen. De les is afgerond bij 70% of meer.',
+    suaResposta: 'Jouw antwoord',
+    corrigir: 'Nakijken',
+    aprovada: 'Les afgerond! Score {nota}%.',
+    reprovada: 'Score {nota}%. Lees de uitleg nog eens door en probeer opnieuw (de les vereist 70%).',
+    certa: 'Goed!',
+    errada: 'Juiste antwoord: {resposta}',
+    proxima: 'Volgende les',
+    voltar: 'Terug naar het leerpad',
+    tentarDeNovo: 'Opnieuw proberen',
+    nivelConcluido: 'Je hebt niveau {nivel} afgerond! Het certificaat staat al in je profiel.',
+    errosViraramCards: 'geen fout is een flashcard geworden | 1 fout is een flashcard geworden om te herhalen | {n} fouten zijn flashcards geworden om te herhalen',
+  },
+  escrita: {
+    menu: 'Schrijven',
+    titulo: 'Nagekeken schrijfopdracht',
+    subtitulo: 'Schrijf in het Engels en krijg de correctie van de AI op jouw niveau',
+    tarefa: 'Opdracht',
+    nivel: 'Niveau van de opdracht',
+    outraTarefa: 'Andere opdracht',
+    suaResposta: 'Jouw tekst',
+    instrucao: 'Schrijf in het Engels, tussen {min} en {max} woorden.',
+    corrigir: 'Laten nakijken door de AI',
+    corrigindo: 'Bezig met nakijken...',
+    restantes: 'Resterende correcties vandaag: {n} van {total}',
+    limite: 'Je hebt alle correcties van vandaag gebruikt. Kom morgen terug!',
+    resultado: 'Correctie',
+    nivelTexto: 'Niveau van de tekst: {nivel}',
+    correcoes: 'Correcties',
+    semCorrecoes: 'Geen belangrijke fouten gevonden. Goed gedaan!',
+    voceEscreveu: 'Jij schreef',
+    fica: 'Beter zo',
+    historico: 'Je laatste teksten',
+    semHistorico: 'Je hebt nog geen tekst verstuurd.',
+    escreverOutro: 'Nog een tekst schrijven',
+  },
+  sobre: {
+    menu: 'Over',
+    titulo: 'Over BeReady',
+    subtitulo: 'Een platform om Engels te leren op jouw niveau',
+    oQueE: 'Wat is het',
+    missao: 'BeReady helpt je Engels te leren met elke dag oefening: ontdek je niveau, volg korte lessen, herhaal met flashcards en train schrijven en uitspraak met hulp van kunstmatige intelligentie.',
+    recursosTitulo: 'Wat je vindt',
+    recursos: {
+      trilha: {
+        titulo: 'Leerpad per niveau',
+        texto: 'Korte lessen van A1 tot C2, met oefeningen en een certificaat na elk afgerond niveau.',
+      },
+      nivelamento: {
+        titulo: 'Niveautest',
+        texto: 'Grammatica, lezen, schrijven en spreken, met het niveau van elke vaardigheid en een certificaat.',
+      },
+      flashcards: {
+        titulo: 'Flashcards met gespreide herhaling',
+        texto: 'Herhaal op het juiste moment om niets te vergeten. Je fouten worden automatisch kaarten.',
+      },
+      ia: {
+        titulo: 'Kunstmatige intelligentie',
+        texto: 'Vertalingen, vergelijkbare zinnen en correctie van je schrijfwerk, altijd op jouw niveau.',
+      },
+      pronuncia: {
+        titulo: 'Uitspraak',
+        texto: 'Luister naar zinnen met het accent dat je wilt en train spreken met een score per woord.',
+      },
+      progresso: {
+        titulo: 'Voortgang en doelen',
+        texto: 'Dagelijkse doelen, prestaties, voortgangsgrafieken en elke maand een rapport per e-mail.',
+      },
+    },
+    comoTitulo: 'Hoe het werkt',
+    passos: {
+      '1': 'Maak je account aan en doe de niveautest.',
+      '2': 'Volg het leerpad van jouw niveau en herhaal elke dag een beetje met flashcards.',
+      '3': 'Volg je voortgang, verdien prestaties en ontvang certificaten.',
+    },
+    depoimentosTitulo: 'Wat leerlingen zeggen',
+    semDepoimentos: 'Er zijn nog geen ervaringen gepubliceerd. Gebruik je BeReady al? Schrijf de jouwe in je profiel.',
+    nota: 'Score {nota} van 5',
+    criarConta: 'Gratis account aanmaken',
+  },
+  depoimento: {
+    titulo: 'Jouw ervaring',
+    ajuda: 'Vertel hoe BeReady je helpt. Na goedkeuring verschijnt je ervaring op de pagina Over met je voornaam.',
+    texto: 'Ervaring',
+    nota: 'Score',
+    notaOpcao: '{n} van 5',
+    enviar: 'Ervaring versturen',
+    enviado: 'Ervaring verstuurd ter goedkeuring.',
+    excluir: 'Ervaring verwijderen',
+    excluido: 'Ervaring verwijderd.',
+    status: {
+      pendente: 'Wacht op goedkeuring',
+      aprovado: 'Gepubliceerd',
+      recusado: 'Niet goedgekeurd',
+    },
+  },
+  offline: {
+    aviso: 'Je bent offline. Herhalingen worden bewaard en verstuurd zodra de verbinding terug is.',
+    enviadas: 'geen herhaling verstuurd | 1 herhaling die offline is gedaan is verstuurd | {n} herhalingen die offline zijn gedaan zijn verstuurd',
+  },
+  push: {
+    titulo: 'Browsermeldingen',
+    ajuda: 'Een melding om 19.00 uur op dit apparaat als je dagdoel nog niet gehaald is.',
+    ativado: 'Meldingen ingeschakeld in deze browser.',
+    desativado: 'Meldingen uitgeschakeld in deze browser.',
+    negado: 'De browser heeft de meldingen geblokkeerd. Sta ze toe in de sitesinstellingen en probeer opnieuw.',
+    indisponivel: 'Deze browser ondersteunt geen meldingen.',
+    naoConfigurado: 'Browsermeldingen zijn nog niet ingesteld op de server.',
+  },
+  erros: {
+    titulo: 'Mijn fouten omzetten in flashcards',
+    ajuda: 'Wat je fout doet in quizzen, lessen van het leerpad en schrijfopdrachten wordt een kaart met de tag "Fouten om te herhalen".',
+    quiz: 'geen fout is een flashcard geworden | 1 fout is een flashcard geworden om te herhalen | {n} fouten zijn flashcards geworden om te herhalen',
+  },
   legal: {
     termos: 'Gebruiksvoorwaarden',
     privacidade: 'Privacybeleid',

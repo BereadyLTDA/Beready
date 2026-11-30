@@ -293,7 +293,7 @@ test.describe('Quizes: jogar', () => {
     api.withQuizes([{ ...quizComQuestoes(1), modo_estudo: 'escrita' }])
     await open(page, '/quizes/1/play')
 
-    await expect(page.getByText(t('quizes.modoEstudo.escrita.nome'))).toBeVisible()
+    await expect(page.locator('#conteudo').getByText(t('quizes.modoEstudo.escrita.nome'))).toBeVisible()
     // Sem as alternativas: a resposta é digitada
     await expect(page.getByRole('radio')).toHaveCount(0)
     await page.getByRole('textbox', { name: t('quizPlay.typeAnswer') }).fill('Grape')

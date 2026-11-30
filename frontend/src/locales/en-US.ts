@@ -117,6 +117,14 @@ export default {
       padrao: 'Continue your learning journey. Today is a great day to learn something new!',
     },
     features: {
+      trilha: {
+        desc: 'Short lessons at your level, with exercises and a certificate.',
+        link: 'Open the path',
+      },
+      escrita: {
+        desc: 'Write in English and get AI feedback.',
+        link: 'Write now',
+      },
       flashcards: {
         desc: 'Study with interactive flashcards and accelerate your learning',
         link: 'Start now',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Changing the level here replaces the test result with the level you choose.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Testimonials',
+      titulo: 'Student testimonials',
+      ajuda: 'Only approved ones appear on the About page, with the student\'s first name.',
+      aprovar: 'Approve',
+      recusar: 'Reject',
+      vazio: 'No testimonials in this list.',
+    },
     title: 'Admin Panel',
     welcome: 'Welcome, {name}',
     badge: 'Administrator',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'Each screen\'s tips will appear again on your next visit.',
     revistos: 'Done: the tips will show up again on each screen.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Learning path',
+          texto: 'Short lessons by level. You start at your level, and the next one unlocks when you finish the current one.',
+        },
+        '2': {
+          titulo: 'Your progress',
+          texto: 'Each lesson shows your best score. Finishing all the lessons in a level earns you that level\'s certificate.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Read the explanation',
+          texto: 'The explanation covers the rule and examples. Listen to the examples if you like.',
+        },
+        '2': {
+          titulo: 'Do the exercises',
+          texto: 'With 70% or more, the lesson is completed. Whatever you get wrong becomes a flashcard to review.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Choose the task',
+          texto: 'The task matches your level. Switch the task or level whenever you want.',
+        },
+        '2': {
+          titulo: 'Write',
+          texto: 'Write in English at the requested length. The counter shows how many words are left.',
+        },
+        '3': {
+          titulo: 'Correction',
+          texto: 'The AI gives the text\'s level, a score for each criterion and the corrections. The corrections become flashcards.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Your dashboard',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Account, plans and privacy',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'How does the learning path work?',
+        resposta: 'There are 6 lessons per level, from A1 to C2. You start at your level; with 70% or more the lesson is completed, and finishing them all unlocks the next level and earns you the level certificate.',
+      },
+      escrita: {
+        pergunta: 'How does corrected writing work?',
+        resposta: 'Choose a task, write in English, and the AI returns the text\'s level, a score for each criterion and the corrections. There\'s a daily limit on corrections.',
+      },
+      erros: {
+        pergunta: 'Why did flashcards I didn\'t create show up?',
+        resposta: 'They\'re your mistakes from quizzes, lessons and writing, with the tag "Erros para revisar". You can turn this off in Preferences.',
+      },
+      notificacoes: {
+        pergunta: 'How do I get reminders in the browser?',
+        resposta: 'In Preferences, turn on "Browser notifications" and allow them when the browser asks. The reminder arrives at 7 p.m. if you haven\'t reached your goal yet.',
+      },
+      offline: {
+        pergunta: 'Can I review offline?',
+        resposta: 'Yes. Open the review once while online; after that, without a connection, your reviews are saved and sent when you\'re back online.',
+      },
+      relatorio: {
+        pergunta: 'What is the monthly report?',
+        resposta: 'On the 1st of every month you get an email summary of the previous month: study time, cards, correct answers, lessons and certificates. It\'s only sent if you studied that month.',
+      },
+      depoimento: {
+        pergunta: 'How do I leave a testimonial?',
+        resposta: 'In Profile, under "Your testimonial". Once approved, it appears on the About page with your first name.',
+      },
       oQueE: {
         pergunta: 'What is BeReady?',
         resposta: 'A platform for learning English with flashcards, quizzes, pronunciation and artificial intelligence, adapted to your level (A1 to C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Add to LinkedIn',
     titulo: 'Certificate',
     meus: 'Certificates',
     nenhum: 'You don\'t have any certificates yet. Finish the placement test to get your first one.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, a language learning platform',
   },
   menuAjuda: 'Help',
+  trilha: {
+    menu: 'Path',
+    titulo: 'Learning path',
+    subtitulo: 'Short lessons by level, from A1 to C2',
+    seuNivel: 'You start at level {nivel}. The next levels unlock when you finish the previous one.',
+    bloqueado: 'Finish the previous level to unlock',
+    progresso: '{feitas} of {total} lessons',
+    concluido: 'Level completed',
+    verCertificado: 'View level certificate',
+    licao: 'Lesson {n}',
+    melhorNota: 'Best score: {nota}%',
+    comecar: 'Start',
+    refazer: 'Redo',
+    explicacao: 'Explanation',
+    exercicios: 'Exercises',
+    instrucao: 'Answer the exercises. The lesson is completed with 70% or more.',
+    suaResposta: 'Your answer',
+    corrigir: 'Check',
+    aprovada: 'Lesson completed! Score {nota}%.',
+    reprovada: 'Score {nota}%. Review the explanation and try again (the lesson needs 70%).',
+    certa: 'Correct!',
+    errada: 'Correct answer: {resposta}',
+    proxima: 'Next lesson',
+    voltar: 'Back to the path',
+    tentarDeNovo: 'Try again',
+    nivelConcluido: 'You finished level {nivel}! The certificate is already in your profile.',
+    errosViraramCards: 'no mistakes became flashcards | 1 mistake became a flashcard to review | {n} mistakes became flashcards to review',
+  },
+  escrita: {
+    menu: 'Writing',
+    titulo: 'Corrected writing',
+    subtitulo: 'Write in English and get AI feedback at your level',
+    tarefa: 'Task',
+    nivel: 'Task level',
+    outraTarefa: 'Another task',
+    suaResposta: 'Your text',
+    instrucao: 'Write in English, between {min} and {max} words.',
+    corrigir: 'Correct with AI',
+    corrigindo: 'Correcting...',
+    restantes: 'Corrections left today: {n} of {total}',
+    limite: 'You\'ve used all of today\'s corrections. Come back tomorrow!',
+    resultado: 'Correction',
+    nivelTexto: 'Text level: {nivel}',
+    correcoes: 'Corrections',
+    semCorrecoes: 'No major mistakes found. Well done!',
+    voceEscreveu: 'You wrote',
+    fica: 'Better',
+    historico: 'Your recent writing',
+    semHistorico: 'You haven\'t submitted any text yet.',
+    escreverOutro: 'Write another text',
+  },
+  sobre: {
+    menu: 'About',
+    titulo: 'About BeReady',
+    subtitulo: 'A platform for learning English at your level',
+    oQueE: 'What it is',
+    missao: 'BeReady helps you learn English with daily practice: find your level, follow short lessons, review with flashcards, and practice writing and pronunciation with the help of artificial intelligence.',
+    recursosTitulo: 'What you\'ll find',
+    recursos: {
+      trilha: {
+        titulo: 'Path by level',
+        texto: 'Short lessons from A1 to C2, with exercises and a certificate when you finish each level.',
+      },
+      nivelamento: {
+        titulo: 'Placement test',
+        texto: 'Grammar, reading, writing and speaking, with the level of each skill and a certificate.',
+      },
+      flashcards: {
+        titulo: 'Spaced repetition flashcards',
+        texto: 'Review at the right time so you don\'t forget. Your mistakes become cards automatically.',
+      },
+      ia: {
+        titulo: 'Artificial intelligence',
+        texto: 'Translations, similar sentences and corrections of your writing, always at your level.',
+      },
+      pronuncia: {
+        titulo: 'Pronunciation',
+        texto: 'Listen to sentences in the accent you prefer and practice speaking with a word-by-word score.',
+      },
+      progresso: {
+        titulo: 'Progress and goals',
+        texto: 'Daily goals, achievements, progress charts and a monthly email report.',
+      },
+    },
+    comoTitulo: 'How it works',
+    passos: {
+      '1': 'Create your account and take the placement test.',
+      '2': 'Follow the path for your level and review your flashcards a little every day.',
+      '3': 'Track your progress, earn achievements and get your certificates.',
+    },
+    depoimentosTitulo: 'What students say',
+    semDepoimentos: 'No testimonials published yet. Already using BeReady? Write yours in your profile.',
+    nota: 'Rated {nota} out of 5',
+    criarConta: 'Create a free account',
+  },
+  depoimento: {
+    titulo: 'Your testimonial',
+    ajuda: 'Tell us how BeReady helps you. Once approved, it appears on the About page with your first name.',
+    texto: 'Testimonial',
+    nota: 'Rating',
+    notaOpcao: '{n} out of 5',
+    enviar: 'Submit testimonial',
+    enviado: 'Testimonial submitted for approval.',
+    excluir: 'Delete testimonial',
+    excluido: 'Testimonial deleted.',
+    status: {
+      pendente: 'Awaiting approval',
+      aprovado: 'Published',
+      recusado: 'Not approved',
+    },
+  },
+  offline: {
+    aviso: 'You\'re offline. Your reviews are saved and will be sent when the connection is back.',
+    enviadas: 'no reviews sent | 1 review done offline was sent | {n} reviews done offline were sent',
+  },
+  push: {
+    titulo: 'Browser notifications',
+    ajuda: 'A reminder at 7 p.m. on this device if you haven\'t reached your daily goal yet.',
+    ativado: 'Notifications turned on in this browser.',
+    desativado: 'Notifications turned off in this browser.',
+    negado: 'Your browser blocked notifications. Allow them in the site settings and try again.',
+    indisponivel: 'This browser doesn\'t support notifications.',
+    naoConfigurado: 'Browser notifications aren\'t set up on the server yet.',
+  },
+  erros: {
+    titulo: 'Turn my mistakes into flashcards',
+    ajuda: 'Mistakes you make in quizzes, path lessons and writing become cards with the tag "Erros para revisar".',
+    quiz: 'no mistakes became flashcards | 1 mistake became a flashcard to review | {n} mistakes became flashcards to review',
+  },
   legal: {
     termos: 'Terms of use',
     privacidade: 'Privacy policy',

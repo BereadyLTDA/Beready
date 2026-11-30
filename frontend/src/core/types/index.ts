@@ -226,6 +226,8 @@ export interface QuizResultado {
   erros: number
   percentual: number
   correcao: QuizCorrecao[]
+  /** Erros que viraram flashcards (tag "Erros para revisar"); 0 com a preferência desligada */
+  flashcards_criados?: number
 }
 
 // POST /quizes/gerar
@@ -266,6 +268,8 @@ export interface Preferencia {
   meta_diaria_cards?: number
   /** Sotaque para ouvir as frases em inglês */
   sotaque?: 'en-US' | 'en-GB'
+  /** Erros de quiz, trilha e escrita viram flashcards (tag "Erros para revisar") */
+  erros_viram_flashcards?: boolean
   criado_em?: string
   atualizado_em?: string
 }

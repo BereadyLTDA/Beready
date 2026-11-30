@@ -117,6 +117,14 @@ export default {
       padrao: 'Kontynuuj swoją podróż edukacyjną. Dzisiaj jest świetny dzień, aby nauczyć się czegoś nowego!',
     },
     features: {
+      trilha: {
+        desc: 'Krótkie lekcje na Twoim poziomie, z ćwiczeniami i certyfikatem.',
+        link: 'Otwórz ścieżkę',
+      },
+      escrita: {
+        desc: 'Pisz po angielsku i otrzymaj poprawki od AI.',
+        link: 'Pisz teraz',
+      },
       flashcards: {
         desc: 'Ucz się z interaktywnymi fiszkami i przyspiesz naukę',
         link: 'Zacznij teraz',
@@ -525,6 +533,14 @@ export default {
     nivelAjudaPerfil: 'Zmiana poziomu tutaj zastępuje wynik testu wybranym poziomem.',
   },
   admin: {
+    depoimentos: {
+      aba: 'Opinie',
+      titulo: 'Opinie uczniów',
+      ajuda: 'Tylko zatwierdzone opinie pojawiają się na stronie O nas, z imieniem ucznia.',
+      aprovar: 'Zatwierdź',
+      recusar: 'Odrzuć',
+      vazio: 'Brak opinii na tej liście.',
+    },
     title: 'Panel administracyjny',
     welcome: 'Witaj, {name}',
     badge: 'Administrator',
@@ -970,6 +986,40 @@ export default {
     reverAjuda: 'Wskazówki dla każdego ekranu pojawią się ponownie przy następnej wizycie.',
     revistos: 'Gotowe: wskazówki znów pojawią się na każdym ekranie.',
     telas: {
+      trilha: {
+        '1': {
+          titulo: 'Ścieżka lekcji',
+          texto: 'Krótkie lekcje według poziomu. Zaczynasz od swojego poziomu, a następny otwiera się, gdy ukończysz obecny.',
+        },
+        '2': {
+          titulo: 'Twoje postępy',
+          texto: 'Każda lekcja pokazuje najlepszy wynik. Ukończenie wszystkich lekcji poziomu daje certyfikat poziomu.',
+        },
+      },
+      'trilha-licao': {
+        '1': {
+          titulo: 'Przeczytaj wyjaśnienie',
+          texto: 'Wyjaśnienie zawiera regułę i przykłady. Posłuchaj przykładów, jeśli chcesz.',
+        },
+        '2': {
+          titulo: 'Zrób ćwiczenia',
+          texto: 'Przy 70% lub więcej lekcja jest ukończona. To, w czym się pomylisz, staje się fiszką do powtórki.',
+        },
+      },
+      escrita: {
+        '1': {
+          titulo: 'Wybierz zadanie',
+          texto: 'Zadanie zależy od Twojego poziomu. Zmień zadanie lub poziom, kiedy chcesz.',
+        },
+        '2': {
+          titulo: 'Pisz',
+          texto: 'Pisz po angielsku w wymaganej długości. Licznik pokazuje, ile słów jeszcze brakuje.',
+        },
+        '3': {
+          titulo: 'Poprawka',
+          texto: 'AI podaje poziom tekstu, ocenę za każde kryterium i poprawki. Poprawki stają się fiszkami.',
+        },
+      },
       dashboard: {
         '1': {
           titulo: 'Twój pulpit',
@@ -1220,6 +1270,34 @@ export default {
       conta: 'Konto, plany i prywatność',
     },
     perguntas: {
+      trilha: {
+        pergunta: 'Jak działa ścieżka lekcji?',
+        resposta: 'Na każdym poziomie, od A1 do C2, jest 6 lekcji. Zaczynasz od swojego poziomu; przy 70% lub więcej lekcja jest ukończona, a ukończenie wszystkich odblokowuje kolejny poziom i daje certyfikat poziomu.',
+      },
+      escrita: {
+        pergunta: 'Jak działa sprawdzane pisanie?',
+        resposta: 'Wybierz zadanie, napisz po angielsku, a AI zwróci poziom tekstu, ocenę za każde kryterium i poprawki. Dziennie obowiązuje limit poprawek.',
+      },
+      erros: {
+        pergunta: 'Skąd wzięły się fiszki, których nie tworzyłem?',
+        resposta: 'To Twoje błędy z quizów, lekcji i pisania, z tagiem "Błędy do powtórki". Możesz to wyłączyć w Preferencjach.',
+      },
+      notificacoes: {
+        pergunta: 'Jak otrzymywać przypomnienia w przeglądarce?',
+        resposta: 'W Preferencjach włącz "Powiadomienia w przeglądarce" i zezwól, gdy przeglądarka zapyta. Przypomnienie przychodzi o 19:00, jeśli do celu jeszcze czegoś brakuje.',
+      },
+      offline: {
+        pergunta: 'Czy mogę powtarzać bez internetu?',
+        resposta: 'Tak. Otwórz powtórkę raz z internetem; potem, bez połączenia, powtórki są zapisywane i wysyłane, gdy internet wróci.',
+      },
+      relatorio: {
+        pergunta: 'Czym jest raport miesięczny?',
+        resposta: 'Pierwszego dnia każdego miesiąca dostajesz e-mailem podsumowanie poprzedniego miesiąca: czas nauki, karty, poprawne odpowiedzi, lekcje i certyfikaty. Przychodzi tylko, jeśli uczyłeś się w tym miesiącu.',
+      },
+      depoimento: {
+        pergunta: 'Jak zostawić opinię?',
+        resposta: 'W Profilu, w sekcji "Twoja opinia". Po zatwierdzeniu pojawi się na stronie O nas z Twoim imieniem.',
+      },
       oQueE: {
         pergunta: 'Czym jest BeReady?',
         resposta: 'Platformą do nauki angielskiego z fiszkami, quizami, wymową i sztuczną inteligencją, która dopasowuje się do Twojego poziomu (od A1 do C2).',
@@ -1303,6 +1381,7 @@ export default {
     },
   },
   certificado: {
+    linkedin: 'Dodaj do LinkedIn',
     titulo: 'Certyfikat',
     meus: 'Certyfikaty',
     nenhum: 'Nie masz jeszcze certyfikatów. Ukończ test poziomujący, aby otrzymać pierwszy.',
@@ -1328,6 +1407,135 @@ export default {
     assinatura: 'BeReady, platforma do nauki języków',
   },
   menuAjuda: 'Pomoc',
+  trilha: {
+    menu: 'Ścieżka',
+    titulo: 'Ścieżka lekcji',
+    subtitulo: 'Krótkie lekcje według poziomu, od A1 do C2',
+    seuNivel: 'Zaczynasz od poziomu {nivel}. Kolejne poziomy otwierają się, gdy ukończysz poprzedni.',
+    bloqueado: 'Ukończ poprzedni poziom, aby odblokować',
+    progresso: '{feitas} z {total} lekcji',
+    concluido: 'Poziom ukończony',
+    verCertificado: 'Zobacz certyfikat poziomu',
+    licao: 'Lekcja {n}',
+    melhorNota: 'Najlepszy wynik: {nota}%',
+    comecar: 'Zacznij',
+    refazer: 'Powtórz',
+    explicacao: 'Wyjaśnienie',
+    exercicios: 'Ćwiczenia',
+    instrucao: 'Rozwiąż ćwiczenia. Lekcja jest ukończona przy wyniku 70% lub wyższym.',
+    suaResposta: 'Twoja odpowiedź',
+    corrigir: 'Sprawdź',
+    aprovada: 'Lekcja ukończona! Wynik {nota}%.',
+    reprovada: 'Wynik {nota}%. Przeczytaj wyjaśnienie jeszcze raz i spróbuj ponownie (lekcja wymaga 70%).',
+    certa: 'Dobrze!',
+    errada: 'Poprawna odpowiedź: {resposta}',
+    proxima: 'Następna lekcja',
+    voltar: 'Wróć do ścieżki',
+    tentarDeNovo: 'Spróbuj ponownie',
+    nivelConcluido: 'Ukończyłeś poziom {nivel}! Certyfikat jest już w Twoim profilu.',
+    errosViraramCards: 'żaden błąd nie stał się fiszką | 1 błąd stał się fiszką do powtórki | {n} błędów stało się fiszkami do powtórki',
+  },
+  escrita: {
+    menu: 'Pisanie',
+    titulo: 'Sprawdzane pisanie',
+    subtitulo: 'Pisz po angielsku i otrzymaj poprawki od AI na swoim poziomie',
+    tarefa: 'Zadanie',
+    nivel: 'Poziom zadania',
+    outraTarefa: 'Inne zadanie',
+    suaResposta: 'Twój tekst',
+    instrucao: 'Napisz po angielsku, od {min} do {max} słów.',
+    corrigir: 'Sprawdź z AI',
+    corrigindo: 'Sprawdzanie...',
+    restantes: 'Pozostałe poprawki na dziś: {n} z {total}',
+    limite: 'Wykorzystałeś wszystkie dzisiejsze poprawki. Wróć jutro!',
+    resultado: 'Poprawka',
+    nivelTexto: 'Poziom tekstu: {nivel}',
+    correcoes: 'Poprawki',
+    semCorrecoes: 'Nie znaleziono ważnych błędów. Świetna robota!',
+    voceEscreveu: 'Napisałeś',
+    fica: 'Lepiej tak',
+    historico: 'Twoje ostatnie teksty',
+    semHistorico: 'Nie wysłałeś jeszcze żadnego tekstu.',
+    escreverOutro: 'Napisz kolejny tekst',
+  },
+  sobre: {
+    menu: 'O nas',
+    titulo: 'O BeReady',
+    subtitulo: 'Platforma do nauki angielskiego na Twoim poziomie',
+    oQueE: 'Czym jest',
+    missao: 'BeReady pomaga Ci uczyć się angielskiego dzięki codziennej praktyce: poznaj swój poziom, korzystaj z krótkich lekcji, powtarzaj z fiszkami i ćwicz pisanie oraz wymowę z pomocą sztucznej inteligencji.',
+    recursosTitulo: 'Co znajdziesz',
+    recursos: {
+      trilha: {
+        titulo: 'Ścieżka według poziomu',
+        texto: 'Krótkie lekcje od A1 do C2, z ćwiczeniami i certyfikatem po ukończeniu każdego poziomu.',
+      },
+      nivelamento: {
+        titulo: 'Test poziomujący',
+        texto: 'Gramatyka, czytanie, pisanie i mówienie, z poziomem każdej umiejętności i certyfikatem.',
+      },
+      flashcards: {
+        titulo: 'Fiszki z powtórkami w odstępach',
+        texto: 'Powtarzaj we właściwym momencie, aby nie zapominać. Twoje błędy automatycznie stają się kartami.',
+      },
+      ia: {
+        titulo: 'Sztuczna inteligencja',
+        texto: 'Tłumaczenia, podobne zdania i poprawianie Twoich tekstów, zawsze na Twoim poziomie.',
+      },
+      pronuncia: {
+        titulo: 'Wymowa',
+        texto: 'Słuchaj zdań z wybranym akcentem i ćwicz mówienie z oceną słowo po słowie.',
+      },
+      progresso: {
+        titulo: 'Postępy i cele',
+        texto: 'Codzienne cele, osiągnięcia, wykresy postępów i comiesięczny raport e-mailem.',
+      },
+    },
+    comoTitulo: 'Jak to działa',
+    passos: {
+      '1': 'Załóż konto i zrób test poziomujący.',
+      '2': 'Idź ścieżką swojego poziomu i codziennie trochę powtarzaj fiszki.',
+      '3': 'Śledź postępy, zdobywaj osiągnięcia i odbieraj certyfikaty.',
+    },
+    depoimentosTitulo: 'Co mówią uczniowie',
+    semDepoimentos: 'Nie opublikowano jeszcze żadnych opinii. Korzystasz już z BeReady? Napisz swoją w profilu.',
+    nota: 'Ocena {nota} na 5',
+    criarConta: 'Załóż darmowe konto',
+  },
+  depoimento: {
+    titulo: 'Twoja opinia',
+    ajuda: 'Opowiedz, jak BeReady Ci pomaga. Po zatwierdzeniu opinia pojawi się na stronie O nas z Twoim imieniem.',
+    texto: 'Opinia',
+    nota: 'Ocena',
+    notaOpcao: '{n} na 5',
+    enviar: 'Wyślij opinię',
+    enviado: 'Opinia wysłana do zatwierdzenia.',
+    excluir: 'Usuń opinię',
+    excluido: 'Opinia usunięta.',
+    status: {
+      pendente: 'Czeka na zatwierdzenie',
+      aprovado: 'Opublikowana',
+      recusado: 'Niezatwierdzona',
+    },
+  },
+  offline: {
+    aviso: 'Jesteś offline. Powtórki są zapisywane i wysyłane, gdy wróci połączenie.',
+    enviadas: 'nie wysłano żadnej powtórki | wysłano 1 powtórkę wykonaną offline | wysłano {n} powtórek wykonanych offline',
+  },
+  push: {
+    titulo: 'Powiadomienia w przeglądarce',
+    ajuda: 'Przypomnienie o 19:00 na tym urządzeniu, gdy do dziennego celu jeszcze coś brakuje.',
+    ativado: 'Powiadomienia włączone w tej przeglądarce.',
+    desativado: 'Powiadomienia wyłączone w tej przeglądarce.',
+    negado: 'Przeglądarka zablokowała powiadomienia. Odblokuj je w ustawieniach witryny i spróbuj ponownie.',
+    indisponivel: 'Ta przeglądarka nie obsługuje powiadomień.',
+    naoConfigurado: 'Powiadomienia w przeglądarce nie są jeszcze skonfigurowane na serwerze.',
+  },
+  erros: {
+    titulo: 'Zamień moje błędy w fiszki',
+    ajuda: 'Błędy z quizów, lekcji ze ścieżki i pisania stają się kartami z tagiem "Błędy do powtórki".',
+    quiz: 'żaden błąd nie stał się fiszką | 1 błąd stał się fiszką do powtórki | {n} błędów stało się fiszkami do powtórki',
+  },
   legal: {
     termos: 'Warunki korzystania',
     privacidade: 'Polityka prywatności',
