@@ -4,46 +4,59 @@ O que falta para o BeReady fechar como TCC de uma plataforma de ensino de idioma
 prioridade. Cada item diz o objetivo, o que fazer, os arquivos envolvidos, quem faz e quando está
 pronto.
 
-Situação em 28/11/2026: itens 2, 3, 4, 5 e 8 implementados e na `main`, com testes e CI verde. Do
-item 1, o Blueprint do Render está pronto; do 6, o material e a exportação; do 7, os diagramas e
-os rascunhos. O que falta nos três depende de você.
+Situação em 30/11/2026: os itens 2, 3, 4, 5 e 8 estão implementados e na `main`, com testes e CI
+verde, e vários foram além do plano original (ver "Além do plano"). Do item 1, o Blueprint do
+Render está pronto; do 6, o material e a exportação; do 7, os diagramas e os rascunhos. O que falta
+nesses três depende de você.
 
 | # | Item | Situação | Falta |
 |---|---|---|---|
-| 1 | Colocar no ar | Preparado | Criar o Blueprint no Render com as suas contas ([passo a passo](deploy-render.md)) |
+| 1 | Colocar no ar | Preparado | Criar as contas (Render + Neon) e colar as variáveis ([passo a passo](deploy-render.md)) |
 | 2 | Áudio e pronúncia | Pronto | Nada |
-| 3 | Gamificação simples | Pronto | Cron do scheduler no deploy (item 1) |
-| 4 | Teste de nivelamento | Pronto | Revisar as 30 questões |
-| 5 | Gráficos de progresso | Pronto | Nada (tempo de estudo por semana ficou de fora, ver abaixo) |
+| 3 | Gamificação simples | Pronto | Cron do lembrete no deploy (item 1) |
+| 4 | Teste de nivelamento | Pronto | Revisar as questões e os textos marcados (abaixo) |
+| 5 | Gráficos de progresso | Pronto | Nada |
 | 6 | Validação com usuários | Material pronto | Conduzir o estudo ([docs/validacao](validacao/README.md)) |
 | 7 | Documentação do TCC | Diagramas prontos | Escrever o texto e preencher os `[preencher]` ([docs/tcc](tcc/README.md)) |
-| 8 | LGPD | Pronto | Revisar os textos e definir o e-mail de contato |
+| 8 | LGPD | Pronto | Revisar os textos dos termos e da política |
 
 ### O que precisa da sua revisão
 
-- **Questões do nivelamento:**
-  - estão em `backend/database/migrations/2026_11_20_000000_cria_nivelamento.php`, 6 por nível;
-  - para corrigir alguma depois de aplicada, crie uma migration nova que atualize a tabela
-    `nivelamento_questoes`, em vez de editar essa.
+- **Questões do nivelamento (gramática e vocabulário):**
+  - 120 questões, 20 por nível de A1 a C2, nas migrations
+    `2026_11_20_000000_cria_nivelamento.php` e `2026_11_28_000001_amplia_questoes_nivelamento.php`;
+  - 8 marcadas como discutíveis: B1 "We have ___ finished", B2 "They ___ gone out" e "I wish you
+    ___ making that noise", C1 "she ___ the argument yesterday", C2 "recommended that the proposal
+    ___ rejected", "Try as he ___", "does not hold ___", "Be that as it ___ / Far be it from me ___";
+  - a aba "Nivelamento" do admin (e `php artisan beready:questoes-trocadas`) mostra as questões que
+    os alunos mais trocaram, com o motivo.
+- **Banco de leitura, escrita e fala:**
+  - fica em `2026_11_29_000001_banco_habilidades_nivelamento.php`: 24 textos, 18 tarefas de escrita
+    e 54 itens de fala;
+  - pontos marcados: C2 "The Myth of Multitasking" (pergunta 3, sobre o tom), C2 "The Leisure That
+    Never Came" (pergunta 3, uma alternativa errada perto da ideia do texto) e B1 "Working from Home"
+    (pergunta 3, expressão "the best of both worlds").
+- **Como corrigir conteúdo depois de aplicado:** crie uma migration nova que atualize a tabela, em
+  vez de editar a antiga.
 - **Termos e política de privacidade:**
   - o texto está em `frontend/src/modules/legal/conteudo.ts`, em português e inglês;
   - revise com o orientador;
   - ao mudar o texto, atualize `VERSAO` nesse arquivo e `termos_versao` em
     `backend/config/beready.php`.
-- **E-mail de contato de privacidade:**
-  - defina `VITE_CONTATO_EMAIL` no `frontend/.env` e no build de produção;
-  - sem ele, as páginas indicam o repositório do projeto.
-- **Tempo de estudo por semana:** não entrou nos gráficos. Hoje o backend só guarda o total
-  acumulado (`tempo_total_estudo`). Para ter o gráfico, seria preciso registrar cada sessão com a
-  data; os gráficos usam a nota média de pronúncia por semana no lugar.
+- **E-mail de contato:** `VITE_CONTATO_EMAIL` já está no `frontend/.env`; falta defini-lo também no
+  build de produção (Render).
 
 ### Como ficaram os itens 1, 6 e 7
 
 - **1. Colocar no ar:**
-  - `render.yaml` cria a API (Docker), o cron do lembrete (21h UTC) e o frontend estático;
-  - `docs/deploy-render.md` tem as variáveis, os passos nos consoles (Supabase, reCAPTCHA, OAuth,
-    Stripe) e o teste de fumaça;
-  - ainda não foi testado num deploy real.
+  - `render.yaml` cria a API (Docker), o cron do lembrete e o frontend estático, com os cabeçalhos
+    de segurança e de cache;
+  - decisão: banco no **Neon** (plano grátis não expira, diferente do Postgres grátis do Render,
+    que expira em 30 dias) e API e frontend no Render;
+  - pendente: ajustar o `render.yaml`/`docs/deploy-render.md` para o Neon e trocar o Cron Job do
+    Render (pago) por uma GitHub Action agendada;
+  - a API grátis do Render dorme depois de 15 minutos sem acesso (cerca de 1 minuto para acordar):
+    abra o site antes da banca.
 - **6. Validação com usuários:**
   - `docs/validacao/`: TCLE, formulários (perfil e SUS), roteiro da tarefa guiada com folha de
     observação e modelo do capítulo de resultados;
@@ -52,32 +65,72 @@ os rascunhos. O que falta nos três depende de você.
 - **7. Documentação:**
   - `docs/tcc/`: 12 diagramas Mermaid (componentes, implantação, casos de uso, DER, 4 sequências)
     e o rascunho de decisões técnicas, qualidade e trabalhos futuros;
-  - os números que não dá para medir no repositório (Lighthouse, desempenho) estão marcados com
-    `[preencher]`.
+  - os números que não dá para medir no repositório (desempenho em produção) estão marcados com
+    `[preencher]`. Os do Lighthouse local estão em "Qualidade", abaixo.
 
 ### Como ficou cada item implementado
 
 - **2. Áudio e pronúncia:**
-  - botão ouvir (normal e devagar) em flashcards, traduções e frases;
+  - botão ouvir em flashcards, traduções, frases, quizzes e na pronúncia;
+  - velocidade ajustável (0,5× a 1,25×), lembrada entre as telas;
+  - sotaque preferido (en-US ou en-GB) nas preferências, salvo na conta, e escolha da voz (por
+    navegador, porque cada aparelho tem vozes diferentes);
   - exercício em `/pronuncia`, com a nota calculada no servidor pela maior sequência comum de
-    palavras.
+    palavras e as frases no nível do aluno.
 - **3. Gamificação:**
   - meta de cards por dia nas preferências, mostrada no dashboard;
   - 8 conquistas em `/conquistas`, conferidas no servidor;
   - lembrete por e-mail com `php artisan beready:lembretes`, todo dia às 18h.
-- **4. Nivelamento:**
-  - em `/nivelamento`, adaptativo (começa no B1, 12 questões), corrigido no servidor;
-  - o resultado vira o `nivel_ingles` do aluno, e só dá para refazer depois de 30 dias.
+- **4. Nivelamento (bem além do plano original):**
+  - modos rápido, moderado e completo; adaptativo de A1 a C2, começando no nível declarado;
+  - "Questão anterior" (refaz o caminho adaptativo), "Não sei" (conta como erro, fica registrado)
+    e "Trocar pergunta" (1, 2 ou 3 por teste, com o motivo registrado);
+  - habilidades opcionais: leitura (texto + 3 perguntas, adaptativo), escrita (40 a 120 palavras,
+    avaliada pelo Claude pelos critérios do CEFR, com estimativa sem IA se ela cair) e fala (leitura
+    em voz alta e resposta livre avaliada pela IA);
+  - nível final: gramática 40%, as outras 20% cada; nível por habilidade no resultado, no perfil, no
+    dashboard e no histórico;
+  - o nível do aluno (A1 a C2, autodeclarado no cadastro e substituído pelo teste) ajusta a IA, a
+    dificuldade padrão de flashcards e quizzes e as frases de pronúncia.
 - **5. Gráficos:**
-  - em `/progresso`: revisões por dia, acerto e pronúncia por semana e distribuição dos cards;
+  - em `/progresso`: revisões por dia, acerto e pronúncia por semana, tempo de estudo por semana e
+    distribuição dos cards;
+  - o tempo de estudo é registrado em sessões com data (`sessoes_estudo`), enviado aos poucos e ao
+    sair da tela, sem contar tempo ocioso;
   - SVG próprio, cada gráfico com uma tabela equivalente.
 - **8. LGPD:**
   - páginas `/termos` e `/privacidade`;
-  - aceite obrigatório no cadastro, com versão e data gravadas;
-  - "Exportar meus dados" no perfil;
+  - aceite obrigatório no cadastro e, no login social, uma caixa de aceite obrigatória (conta nova
+    pelo Google, Facebook ou LinkedIn só é criada com ela);
+  - "Exportar meus dados" no perfil (inclui sessões de estudo e trocas do nivelamento);
   - exclusão da conta confirmada por senha.
 
+### Além do plano
+
+- **Quizzes:** modo de estudo escolhido ao criar (alternativas, escrita ou áudio).
+- **Preferências:** tema e modo daltônico aplicam e salvam na hora, como o idioma.
+- **Desempenho (Lighthouse, build de produção, simulação de celular):** páginas públicas 98 a 100;
+  dashboard 89 a 94; progresso 96. Idiomas carregados sob demanda (pacote inicial de 638 KB para
+  74 KB), reCAPTCHA só ao interagir, dashboard sem deslocamento de layout e com uma chamada só
+  (`GET /dashboard/resumo`), código da página inicial baixado junto com a sessão.
+- **Segurança:** cabeçalhos de segurança na API, no Nginx e no site estático; auditoria de
+  dependências no CI (`composer audit` e `npm audit`); índice por aluno e data nas respostas.
+- **Dependências:** atualizações do Dependabot aplicadas (Laravel 13.44, PHPUnit 13, Stripe 23,
+  vue-i18n 11 e axios 1.21, que corrigiram vulnerabilidades).
+
+### Próximos passos sugeridos (aprendizado de idiomas)
+
+1. Trilha de lições por nível (A1 a C2), a partir do resultado do nivelamento.
+2. Baralhos prontos por nível e tema, e transformar frases da IA em flashcards com um clique.
+3. Mais tipos de exercício: completar lacunas, ordenar palavras e ditado.
+4. Escrita corrigida pela IA fora do nivelamento (a avaliação já existe).
+5. Conversa com a IA por situação, no nível do aluno.
+6. Revisão dos erros dos quizzes e do nivelamento com a repetição espaçada.
+
 ---
+
+> As seções abaixo são o plano original de cada item, mantido como referência. O que foi feito de
+> fato está no resumo acima.
 
 ## 1. Colocar no ar
 
