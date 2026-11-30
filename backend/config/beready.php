@@ -47,6 +47,18 @@ return [
         'limite_diario' => (int) (env('IA_LIMITE_DIARIO') ?: 50),
     ],
 
+    // Escrita corrigida pela IA: textos por aluno por dia (cada correção é uma chamada ao Claude)
+    'escrita' => [
+        'limite_diario' => (int) (env('ESCRITA_LIMITE_DIARIO') ?: 10),
+    ],
+
+    // Web Push (notificações no navegador). Gere as chaves com: php artisan beready:vapid
+    'push' => [
+        'publica' => (string) env('VAPID_PUBLIC_KEY', ''),
+        'privada' => (string) env('VAPID_PRIVATE_KEY', ''),
+        'assunto' => (string) (env('VAPID_SUBJECT') ?: 'mailto:contato@beready.app'),
+    ],
+
     'nivelamento' => [
         // "0" é válido (refazer quando quiser), por isso não usa ?: como os outros
         'dias_para_refazer' => is_numeric(env('NIVELAMENTO_DIAS_PARA_REFAZER')) ? (int) env('NIVELAMENTO_DIAS_PARA_REFAZER') : 30,

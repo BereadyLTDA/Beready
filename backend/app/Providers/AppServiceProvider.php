@@ -3,11 +3,13 @@
 namespace App\Providers;
 
 use App\Contracts\CloudinaryServiceInterface;
+use App\Contracts\EnviadorPushInterface;
 use App\Contracts\GeradorTextoInterface;
 use App\Contracts\StripeGatewayInterface;
 use App\Services\ClaudeGeradorTexto;
 use App\Services\CloudinaryService;
 use App\Services\StripeGateway;
+use App\Services\WebPushEnviador;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
         StripeGatewayInterface::class => StripeGateway::class,
         CloudinaryServiceInterface::class => CloudinaryService::class,
         GeradorTextoInterface::class => ClaudeGeradorTexto::class,
+        EnviadorPushInterface::class => WebPushEnviador::class,
     ];
 
     public function register(): void

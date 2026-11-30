@@ -30,6 +30,7 @@ class PreferenciaUsuario extends Model
         'meta_diaria_minutos',
         'meta_diaria_cards',
         'sotaque',
+        'erros_viram_flashcards',
     ];
 
     /**
@@ -44,6 +45,7 @@ class PreferenciaUsuario extends Model
             'traducao_automatica' => 'boolean',
             'meta_diaria_cards' => 'integer',
             'tutoriais_vistos' => 'array',
+            'erros_viram_flashcards' => 'boolean',
             'criado_em' => 'datetime',
             'atualizado_em' => 'datetime',
         ];

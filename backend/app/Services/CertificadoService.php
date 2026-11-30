@@ -46,6 +46,26 @@ class CertificadoService
     }
 
     /**
+     * Emite o certificado de conclusão de um nível da trilha (um por nível).
+     */
+    public function emitirTrilha(int $usuarioId, string $nivel): Certificado
+    {
+        $existente = Certificado::where(['usuario_id' => $usuarioId, 'tipo' => 'trilha', 'nivel' => $nivel])->first();
+        if ($existente) {
+            return $existente;
+        }
+
+        return Certificado::create([
+            'codigo' => self::novoCodigo(),
+            'usuario_id' => $usuarioId,
+            'tipo' => 'trilha',
+            'nivelamento_id' => null,
+            'nivel' => $nivel,
+            'dados' => ['nome' => (string) User::whereKey($usuarioId)->value('nome'), 'niveis' => [], 'modo' => null],
+        ]);
+    }
+
+    /**
      * Certificados do aluno, do mais recente para o mais antigo.
      *
      * @return list<array<string, mixed>>

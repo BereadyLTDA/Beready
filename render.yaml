@@ -2,11 +2,14 @@
 # este repositório e preencha as variáveis marcadas como "sync: false" (o Render pede cada uma na
 # criação). O passo a passo completo está em docs/deploy-render.md.
 #
-# Três serviços:
+# Serviços:
 #   - beready-api: API Laravel (Octane + FrankenPHP) a partir do Dockerfile.backend. O estágio
 #     "prod" é o último do arquivo, então é o que o Render constrói.
 #   - beready-lembretes: cron job que manda o lembrete de estudo por e-mail todo dia às 18h de
 #     Brasília (21h UTC). Usa a mesma imagem e as mesmas variáveis da API.
+#   - beready-lembrete-meta: notificação no navegador às 19h de Brasília para quem ainda não bateu
+#     a meta do dia (só com as chaves VAPID preenchidas).
+#   - beready-relatorio-mensal: e-mail com o resumo do mês anterior, todo dia 1º às 9h de Brasília.
 #   - beready-web: frontend Vue publicado como site estático.
 
 envVarGroups:
@@ -68,6 +71,10 @@ envVarGroups:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
@@ -108,6 +115,30 @@ services:
     dockerContext: .
     schedule: "0 21 * * *"
     dockerCommand: php artisan beready:lembretes
+    envVars:
+      - fromGroup: beready-api
+
+  - type: cron
+    name: beready-lembrete-meta
+    runtime: docker
+    plan: starter
+    region: virginia
+    dockerfilePath: ./Dockerfile.backend
+    dockerContext: .
+    schedule: "0 22 * * *"
+    dockerCommand: php artisan beready:lembrete-meta
+    envVars:
+      - fromGroup: beready-api
+
+  - type: cron
+    name: beready-relatorio-mensal
+    runtime: docker
+    plan: starter
+    region: virginia
+    dockerfilePath: ./Dockerfile.backend
+    dockerContext: .
+    schedule: "0 12 1 * *"
+    dockerCommand: php artisan beready:relatorio-mensal
     envVars:
       - fromGroup: beready-api
 

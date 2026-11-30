@@ -2,11 +2,14 @@
 
 use App\Services\LembreteService;
 use App\Services\NivelamentoService;
+use App\Services\PushService;
 use App\Services\RelatorioEstudoService;
+use App\Services\RelatorioMensalService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
+use Minishlink\WebPush\VAPID;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -15,6 +18,21 @@ Artisan::command('inspire', function () {
 Artisan::command('beready:lembretes', function (LembreteService $service) {
     $this->info($service->enviar().' lembrete(s) enviado(s)');
 })->purpose('Envia o lembrete de estudo para quem tem cards vencidos e parou de estudar');
+
+Artisan::command('beready:vapid', function () {
+    $chaves = VAPID::createVapidKeys();
+    $this->info('Coloque no .env da API (e não versione a privada):');
+    $this->line('VAPID_PUBLIC_KEY='.$chaves['publicKey']);
+    $this->line('VAPID_PRIVATE_KEY='.$chaves['privateKey']);
+})->purpose('Gera as chaves VAPID das notificações no navegador (Web Push)');
+
+Artisan::command('beready:lembrete-meta', function (PushService $service) {
+    $this->info($service->lembrarMetaDoDia().' aluno(s) avisado(s) no navegador');
+})->purpose('Avisa no navegador quem ainda não bateu a meta de cards do dia');
+
+Artisan::command('beready:relatorio-mensal', function (RelatorioMensalService $service) {
+    $this->info($service->enviar().' relatório(s) mensal(is) enviado(s)');
+})->purpose('Envia por e-mail o relatório do mês passado para quem estudou nele');
 
 Artisan::command('beready:questoes-trocadas {--limite=20 : Quantas questões listar}', function (NivelamentoService $service) {
     $linhas = $service->questoesMaisTrocadas(max(1, (int) $this->option('limite')));
@@ -98,3 +116,5 @@ Artisan::command(
 
 // Em produção, um cron precisa chamar "php artisan schedule:run" a cada minuto
 Schedule::command('beready:lembretes')->dailyAt('18:00')->withoutOverlapping();
+Schedule::command('beready:lembrete-meta')->dailyAt('19:00')->withoutOverlapping();
+Schedule::command('beready:relatorio-mensal')->monthlyOn(1, '09:00')->withoutOverlapping();

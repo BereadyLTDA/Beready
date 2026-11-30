@@ -13,7 +13,7 @@ class SessaoEstudo extends Model
 {
     use SerializaDatasComoCake;
 
-    public const ATIVIDADES = ['flashcards', 'quiz', 'pronuncia'];
+    public const ATIVIDADES = ['flashcards', 'quiz', 'pronuncia', 'trilha', 'escrita'];
 
     protected $table = 'sessoes_estudo';
 

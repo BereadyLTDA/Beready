@@ -8,6 +8,8 @@ use App\Http\Controllers\AssinaturasController;
 use App\Http\Controllers\CertificadosController;
 use App\Http\Controllers\ConquistasController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepoimentosController;
+use App\Http\Controllers\EscritaController;
 use App\Http\Controllers\FlashcardsController;
 use App\Http\Controllers\FlashcardTagsController;
 use App\Http\Controllers\FrasesSemelhantesController;
@@ -19,10 +21,12 @@ use App\Http\Controllers\PreferenciasController;
 use App\Http\Controllers\ProgressoController;
 use App\Http\Controllers\PromptsController;
 use App\Http\Controllers\PronunciaController;
+use App\Http\Controllers\PushController;
 use App\Http\Controllers\QuizesController;
 use App\Http\Controllers\SocialAuthController;
 use App\Http\Controllers\TagsController;
 use App\Http\Controllers\TraducoesController;
+use App\Http\Controllers\TrilhaController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
@@ -78,6 +82,9 @@ Route::post('/payments/webhook', [PaymentsController::class, 'webhook']);
 
 Route::get('/planos', [PlanosController::class, 'index']);
 
+// Depoimentos aprovados (página "Sobre")
+Route::get('/depoimentos', [DepoimentosController::class, 'publicos']);
+
 // Verificação de certificado por qualquer pessoa (o código vai impresso no certificado)
 Route::get('/certificados/verificar/{codigo}', [CertificadosController::class, 'verificar'])->where('codigo', '[A-Za-z0-9-]{6,20}');
 
@@ -99,6 +106,8 @@ Route::middleware('jwt')->group(function () use ($id, $uuid, $crud) {
         Route::get('/permissions', [AdminPermissionsController::class, 'index']);
 
         Route::get('/nivelamento/questoes-trocadas', [NivelamentoController::class, 'questoesTrocadas']);
+        Route::get('/depoimentos', [DepoimentosController::class, 'listar']);
+        Route::post('/depoimentos/{id}/moderar', [DepoimentosController::class, 'moderar'])->where('id', $id);
 
         Route::get('/planos', [AdminPlanosController::class, 'index']);
         Route::post('/planos', [AdminPlanosController::class, 'add']);
@@ -180,6 +189,26 @@ Route::middleware('jwt')->group(function () use ($id, $uuid, $crud) {
     Route::delete('/preferencias/tutoriais', [PreferenciasController::class, 'reverTutoriais']);
 
     Route::get('/certificados', [CertificadosController::class, 'index']);
+
+    // Trilha de lições por nível
+    Route::get('/trilha', [TrilhaController::class, 'index']);
+    Route::get('/trilha/licoes/{id}', [TrilhaController::class, 'licao'])->where('id', $id);
+    Route::post('/trilha/licoes/{id}/responder', [TrilhaController::class, 'responder'])->where('id', $id);
+
+    // Escrita corrigida pela IA
+    Route::get('/escrita', [EscritaController::class, 'index']);
+    Route::get('/escrita/tarefa', [EscritaController::class, 'tarefa']);
+    Route::post('/escrita', [EscritaController::class, 'enviar']);
+
+    // Depoimento do aluno (moderado antes de aparecer em "Sobre")
+    Route::get('/depoimentos/meu', [DepoimentosController::class, 'meu']);
+    Route::post('/depoimentos/meu', [DepoimentosController::class, 'salvar']);
+    Route::delete('/depoimentos/meu', [DepoimentosController::class, 'excluir']);
+
+    // Notificações no navegador (Web Push)
+    Route::get('/push/chave', [PushController::class, 'chave']);
+    Route::post('/push/inscricao', [PushController::class, 'inscrever']);
+    Route::delete('/push/inscricao', [PushController::class, 'cancelar']);
 
     Route::get('/progresso/historico', [ProgressoController::class, 'historico']);
     Route::get('/progresso/usuario/{usuarioId}', [ProgressoController::class, 'getByUsuario'])->where('usuarioId', $id);

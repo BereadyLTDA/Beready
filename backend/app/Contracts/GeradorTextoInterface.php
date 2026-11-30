@@ -44,8 +44,8 @@ interface GeradorTextoInterface
      * @param  string  $enunciado  a tarefa ou pergunta que o aluno respondeu
      * @param  string  $nivelAlvo  nível (A1 a C2) da tarefa
      * @param  string  $idiomaFeedback  idioma do feedback (ex.: pt-BR), o do aluno
-     * @return array{nivel: string, criterios: array{gramatica: int, vocabulario: int, coerencia: int, adequacao: int}, feedback: string}
-     *                                                                                                                                    nivel de A1 a C2, critérios de 0 a 5, feedback curto (até 2 frases)
+     * @return array{nivel: string, criterios: array{gramatica: int, vocabulario: int, coerencia: int, adequacao: int}, feedback: string, correcoes: list<array{trecho: string, sugestao: string, explicacao: string}>}
+     *                                                                                                                                                                                                                  nivel de A1 a C2, critérios de 0 a 5, feedback curto (até 2 frases) e até 5 correções (trecho do aluno, como fica certo e por quê)
      */
     public function avaliarProducao(string $habilidade, string $enunciado, string $resposta, string $nivelAlvo, string $idiomaFeedback): array;
 }

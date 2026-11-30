@@ -12,6 +12,7 @@
         "laravel/octane": "^2.26",
         "laravel/socialite": "^5.33",
         "laravel/tinker": "^3.2",
+        "minishlink/web-push": "^11.0",
         "predis/predis": "^3.7",
         "sentry/sentry-laravel": "^4.31",
         "stripe/stripe-php": "^23.0"

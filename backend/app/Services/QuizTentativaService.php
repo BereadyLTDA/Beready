@@ -22,6 +22,7 @@ class QuizTentativaService
         private QuizQuestaoService $questoes,
         private ProgressoService $progresso,
         private ConquistaService $conquistas,
+        private RevisaoErrosService $revisaoErros,
     ) {}
 
     /**
@@ -99,6 +100,23 @@ class QuizTentativaService
             return ! $jaConcluiu;
         });
 
+        // Revisão dos erros: cada questão errada vira um flashcard (pergunta e resposta certa)
+        $porId = $questoes->keyBy('id');
+        $erros = [];
+        foreach ($correcao as $item) {
+            $questao = $porId->get($item['questao_id']);
+            if ($item['correta'] || ! $questao) {
+                continue;
+            }
+            $certa = $item['resposta_esperada']
+                ?? $questao->alternativas->firstWhere('id', $item['alternativa_correta_id'])?->getAttribute('texto');
+            if ($certa) {
+                $explicacao = (string) $questao->getAttribute('explicacao');
+                $erros[] = ['frente' => (string) $questao->getAttribute('enunciado'), 'verso' => $certa.($explicacao !== '' ? "\n\n".$explicacao : '')];
+            }
+        }
+        $flashcardsCriados = $this->revisaoErros->registrar($usuarioId, $erros);
+
         return [
             'quiz_id' => $quizId,
             'primeira_conclusao' => $primeiraConclusao,
@@ -107,6 +125,7 @@ class QuizTentativaService
             'erros' => $total - $acertos,
             'percentual' => (int) round($acertos / $total * 100),
             'correcao' => $correcao,
+            'flashcards_criados' => $flashcardsCriados,
         ];
     }
 

@@ -31,12 +31,15 @@ class FakeGeradorTexto implements GeradorTextoInterface
     /**
      * Resposta de avaliarProducao (escrita e fala do nivelamento)
      *
-     * @var array{nivel: string, criterios: array{gramatica: int, vocabulario: int, coerencia: int, adequacao: int}, feedback: string}
+     * @var array{nivel: string, criterios: array{gramatica: int, vocabulario: int, coerencia: int, adequacao: int}, feedback: string, correcoes: list<array{trecho: string, sugestao: string, explicacao: string}>}
      */
     public array $avaliacao = [
         'nivel' => 'B2',
         'criterios' => ['gramatica' => 4, 'vocabulario' => 4, 'coerencia' => 3, 'adequacao' => 4],
         'feedback' => 'Bom texto, com conectivos variados.',
+        'correcoes' => [
+            ['trecho' => 'I goed to school', 'sugestao' => 'I went to school', 'explicacao' => 'Go é irregular: o passado é went.'],
+        ],
     ];
 
     public function avaliarProducao(string $habilidade, string $enunciado, string $resposta, string $nivelAlvo, string $idiomaFeedback): array

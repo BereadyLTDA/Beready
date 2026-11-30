@@ -20,7 +20,7 @@ class EstimativaTexto
     private const CONECTIVOS_BASICOS = ['because', 'but', 'so', 'then', 'also', 'when', 'if', 'or', 'after', 'before'];
 
     /**
-     * @return array{nivel: string, criterios: null, feedback: null, estimado: true}
+     * @return array{nivel: string, criterios: null, feedback: null, correcoes: list<never>, estimado: true}
      */
     public static function estimar(string $texto, string $nivelAlvo): array
     {
@@ -78,6 +78,7 @@ class EstimativaTexto
             'nivel' => NivelCefr::NIVEIS[min($indice, $teto, 5)],
             'criterios' => null,
             'feedback' => null,
+            'correcoes' => [],
             'estimado' => true,
         ];
     }

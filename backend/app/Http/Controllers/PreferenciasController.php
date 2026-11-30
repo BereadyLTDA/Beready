@@ -22,6 +22,7 @@ class PreferenciasController extends Controller
         'meta_diaria_minutos' => 30,
         'sotaque' => 'en-US',
         'tutoriais_vistos' => [],
+        'erros_viram_flashcards' => true,
     ];
 
     /** Sotaques oferecidos para ouvir as frases em inglês */
@@ -29,7 +30,7 @@ class PreferenciasController extends Controller
 
     private const CAMPOS = [
         'tema', 'modo_daltonico', 'notificacoes_ativas', 'som_ativo',
-        'traducao_automatica', 'preferencia_dificuldade', 'meta_diaria_minutos', 'meta_diaria_cards', 'sotaque',
+        'traducao_automatica', 'preferencia_dificuldade', 'meta_diaria_minutos', 'meta_diaria_cards', 'sotaque', 'erros_viram_flashcards',
     ];
 
     // GET /preferencias/usuario/{usuarioId}

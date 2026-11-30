@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\Assinatura;
 use App\Models\Certificado;
 use App\Models\ConquistaUsuario;
+use App\Models\Depoimento;
+use App\Models\EscritaTentativa;
 use App\Models\Flashcard;
 use App\Models\FraseSemelhante;
 use App\Models\ImagemGerada;
@@ -14,12 +16,14 @@ use App\Models\PreferenciaUsuario;
 use App\Models\ProgressoUsuario;
 use App\Models\Prompt;
 use App\Models\PronunciaTentativa;
+use App\Models\PushInscricao;
 use App\Models\Quiz;
 use App\Models\QuizQuestao;
 use App\Models\RespostaUsuario;
 use App\Models\SessaoEstudo;
 use App\Models\Tag;
 use App\Models\Traducao;
+use App\Models\TrilhaProgresso;
 use App\Models\User;
 
 /**
@@ -61,6 +65,11 @@ class DadosPessoaisService
             'nivelamentos' => Nivelamento::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'nivelamento_trocas' => NivelamentoTroca::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'certificados' => Certificado::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
+            'trilha_progresso' => TrilhaProgresso::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
+            'escrita_tentativas' => EscritaTentativa::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
+            'depoimento' => Depoimento::where('usuario_id', $usuarioId)->first()?->toArray(),
+            // Só quantos aparelhos têm notificação ativa (as chaves de criptografia ficam de fora)
+            'notificacoes_navegador' => PushInscricao::where('usuario_id', $usuarioId)->count(),
             // Sem payment_id e stripe_subscription_id: são identificadores internos do Stripe
             'assinaturas' => Assinatura::where('usuario_id', $usuarioId)->orderBy('id')->get()
                 ->map(fn (Assinatura $a) => collect($a->toArray())->except(['payment_id', 'stripe_subscription_id'])->all())
