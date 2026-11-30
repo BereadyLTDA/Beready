@@ -962,7 +962,8 @@ export default {
     soPtEn: 'この文書はポルトガル語と英語のみです。英語版を表示しています。',
     aceite: '{termos}と{privacidade}を読み、同意します。',
     aceiteObrigatorio: 'アカウントを作成するには、利用規約とプライバシーポリシーに同意してください。',
-    avisoSocial: 'SNS アカウントで続行すると、{termos}と{privacidade}に同意したものとみなされます。',
+    aceiteSocialAjuda: 'Google、Facebook、LinkedIn でログインする場合に必要です。アカウントがない場合はこのとき作成されます。',
+    aceiteSocialObrigatorio: 'SNS でログインするには、利用規約とプライバシーポリシーに同意してください。',
     rodape: '法的文書',
   },
   planos: {

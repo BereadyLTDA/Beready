@@ -32,7 +32,7 @@ class LgpdTest extends ApiTestCase
 
     public function test_conta_criada_pelo_login_social_registra_os_termos(): void
     {
-        $id = app(SocialAuthService::class)->findOrCreateUser(['email' => 'social-termos@teste.local', 'name' => 'Social']);
+        $id = app(SocialAuthService::class)->findOrCreateUser(['email' => 'social-termos@teste.local', 'name' => 'Social'], true);
 
         $this->assertSame(config('beready.termos_versao'), User::findOrFail($id)->getAttribute('termos_versao'));
     }
@@ -79,7 +79,7 @@ class LgpdTest extends ApiTestCase
 
     public function test_conta_so_com_login_social_exclui_sem_senha(): void
     {
-        $id = app(SocialAuthService::class)->findOrCreateUser(['email' => 'so-social@teste.local', 'name' => 'Social']);
+        $id = app(SocialAuthService::class)->findOrCreateUser(['email' => 'so-social@teste.local', 'name' => 'Social'], true);
         $this->actingAs(User::findOrFail($id));
 
         $this->deleteJson('/users/delete/'.$id);

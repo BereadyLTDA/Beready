@@ -11,8 +11,8 @@ test.describe('LGPD', () => {
     await page.getByRole('main').getByRole('link', { name: t('legal.privacidade') }).last().click()
     await expect(page).toHaveURL(/\/privacidade$/)
     await expect(page.getByRole('heading', { name: '4. Com quem compartilhamos' })).toBeVisible()
-    // Sem VITE_CONTATO_EMAIL, o contato aponta para o repositório
-    await expect(page.getByRole('link', { name: 'github.com/BereadyLTDA/Beready' }).first()).toBeVisible()
+    // Contato: o e-mail de VITE_CONTATO_EMAIL ou, sem ele, o repositório do projeto
+    await expect(page.locator('main a[href^="mailto:"], main a[href*="github.com/BereadyLTDA/Beready"]').first()).toBeVisible()
   })
 
   test('cadastro sem o aceite não chama a API', async ({ page, api }) => {
@@ -27,9 +27,23 @@ test.describe('LGPD', () => {
     expect(api.calls('POST', '/auth/register')).toHaveLength(0)
   })
 
-  test('login avisa que entrar com rede social é aceitar os termos', async ({ page }) => {
+  test('login social só segue com o aceite dos termos marcado', async ({ page }) => {
     await open(page, '/login')
-    await expect(page.locator('.user-login__aviso-social')).toContainText(t('legal.termos'))
+    const aceite = page.getByRole('checkbox', { name: new RegExp(t('legal.termos')) })
+    await expect(aceite).not.toBeChecked()
+    // Os termos aparecem uma vez só na caixa de aceite (mais os links do rodapé)
+    await expect(page.getByText(t('legal.aceiteSocialAjuda'))).toBeVisible()
+
+    // Sem marcar: não sai da página, avisa e leva o foco para a caixa
+    await page.getByRole('button', { name: t('login.loginWithGoogle') }).click()
+    await expect(page.getByRole('alert').filter({ hasText: t('legal.aceiteSocialObrigatorio') })).toBeVisible()
+    await expect(aceite).toBeFocused()
+    await expect(page).toHaveURL(/\/login$/)
+  })
+
+  test('conta nova pelo login social sem aceite volta pedindo o aceite', async ({ page }) => {
+    await open(page, '/login?error=termos_obrigatorios')
+    await expect(page.getByRole('alert').filter({ hasText: t('legal.aceiteSocialObrigatorio') })).toBeVisible()
   })
 
   test('perfil exporta os dados num arquivo JSON', async ({ page, api }) => {

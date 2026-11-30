@@ -962,7 +962,8 @@ export default {
     soPtEn: '',
     aceite: 'I have read and accept the {termos} and the {privacidade}.',
     aceiteObrigatorio: 'Accept the terms of use and the privacy policy to create your account.',
-    avisoSocial: 'By continuing with a social network, you accept the {termos} and the {privacidade}.',
+    aceiteSocialAjuda: 'Required to sign in with Google, Facebook or LinkedIn: if you do not have an account yet, it is created at that moment.',
+    aceiteSocialObrigatorio: 'Accept the terms of use and the privacy policy to sign in with a social network.',
     rodape: 'Legal documents',
   },
   planos: {

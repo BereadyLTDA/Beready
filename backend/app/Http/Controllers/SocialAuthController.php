@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\TermosNaoAceitosException;
 use App\Services\SocialAuthService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,6 +27,9 @@ class SocialAuthController extends Controller
     private const STATE_COOKIE = 'oauth_state';
 
     private const STATE_TTL = 600;
+
+    /** Aceite dos termos marcado na tela de login (vale só para criar a conta no callback) */
+    private const ACEITE_COOKIE = 'oauth_aceite';
 
     /**
      * Nome do provedor na URL => driver do Socialite.
@@ -53,7 +57,13 @@ class SocialAuthController extends Controller
             ->redirect()
             ->getTargetUrl();
 
-        return redirect()->away($url)->withCookie($this->stateCookie($state, self::STATE_TTL));
+        // LGPD: a tela de login só manda ?aceite=1 depois que a pessoa marca o aceite dos termos.
+        // Ele vale para criar a conta no callback (quem já tem conta aceitou no cadastro).
+        $aceite = filter_var($request->query('aceite'), FILTER_VALIDATE_BOOLEAN);
+
+        return redirect()->away($url)
+            ->withCookie($this->stateCookie($state, self::STATE_TTL))
+            ->withCookie($this->cookie(self::ACEITE_COOKIE, $aceite ? '1' : '', $aceite ? self::STATE_TTL : -1));
     }
 
     public function callback(Request $request, string $provider): RedirectResponse
@@ -81,14 +91,19 @@ class SocialAuthController extends Controller
                 return $this->failureRedirect('e-mail não verificado no provedor ('.$provider.')');
             }
 
-            $userId = $this->socialAuthService->findOrCreateUser($userInfo);
+            $aceite = $request->cookie(self::ACEITE_COOKIE) === '1';
+            $userId = $this->socialAuthService->findOrCreateUser($userInfo, $aceite);
             $loginCode = $this->socialAuthService->createLoginCode($userId);
+        } catch (TermosNaoAceitosException) {
+            // Conta nova sem o aceite marcado na tela: volta para o login pedindo o aceite
+            return $this->failureRedirect('conta nova sem aceite dos termos ('.$provider.')', 'termos_obrigatorios');
         } catch (\Throwable $e) {
             return $this->failureRedirect($e->getMessage());
         }
 
         return redirect()->away(config('beready.frontend_url').'oauth-callback?code='.$loginCode)
-            ->withCookie($this->stateCookie('', -1));
+            ->withCookie($this->stateCookie('', -1))
+            ->withCookie($this->cookie(self::ACEITE_COOKIE, '', -1));
     }
 
     /**
@@ -125,22 +140,28 @@ class SocialAuthController extends Controller
         return $raw + array_filter(['email' => $email, 'name' => $nome, 'picture' => $avatar]);
     }
 
-    private function failureRedirect(string $reason): RedirectResponse
+    private function failureRedirect(string $reason, string $erro = 'social_auth_failed'): RedirectResponse
     {
         Log::warning('Falha no login social: '.$reason);
 
-        return redirect()->away(config('beready.frontend_url').'login?error=social_auth_failed')
-            ->withCookie($this->stateCookie('', -1));
+        return redirect()->away(config('beready.frontend_url').'login?error='.$erro)
+            ->withCookie($this->stateCookie('', -1))
+            ->withCookie($this->cookie(self::ACEITE_COOKIE, '', -1));
+    }
+
+    private function stateCookie(string $value, int $segundos): Cookie
+    {
+        return $this->cookie(self::STATE_COOKIE, $value, $segundos);
     }
 
     /**
-     * Cookie do "state" (Path=/social-auth). Lax é necessário para o cookie voltar no redirecionamento
-     * (GET top-level) do provedor. $segundos negativo expira o cookie.
+     * Cookies do fluxo social (Path=/social-auth). Lax é necessário para o cookie voltar no
+     * redirecionamento (GET top-level) do provedor. $segundos negativo expira o cookie.
      */
-    private function stateCookie(string $value, int $segundos): Cookie
+    private function cookie(string $nome, string $value, int $segundos): Cookie
     {
         return Cookie::create(
-            self::STATE_COOKIE,
+            $nome,
             $value,
             time() + $segundos,
             '/social-auth',

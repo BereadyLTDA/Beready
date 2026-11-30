@@ -962,7 +962,8 @@ export default {
     soPtEn: '이 문서는 포르투갈어와 영어로만 제공됩니다. 영어 버전을 표시합니다.',
     aceite: '{termos} 및 {privacidade}을 읽었으며 동의합니다.',
     aceiteObrigatorio: '계정을 만들려면 이용약관과 개인정보 처리방침에 동의하세요.',
-    avisoSocial: '소셜 계정으로 계속하면 {termos} 및 {privacidade}에 동의하는 것으로 간주됩니다.',
+    aceiteSocialAjuda: 'Google, Facebook, LinkedIn으로 로그인하려면 필요합니다. 아직 계정이 없으면 이때 만들어집니다.',
+    aceiteSocialObrigatorio: '소셜 계정으로 로그인하려면 이용약관과 개인정보 처리방침에 동의하세요.',
     rodape: '법적 문서',
   },
   planos: {

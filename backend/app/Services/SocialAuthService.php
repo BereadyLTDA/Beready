@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\CloudinaryServiceInterface;
+use App\Exceptions\TermosNaoAceitosException;
 use App\Mail\BoasVindas;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
@@ -28,8 +29,11 @@ class SocialAuthService
      * Busca o usuário pelo e-mail do perfil social ou cria um novo. Retorna o id.
      *
      * @param  array<string, mixed>  $userInfo  perfil devolvido pelo provedor
+     * @param  bool  $aceiteTermos  a pessoa marcou o aceite na tela de login (exigido para criar a conta)
+     *
+     * @throws TermosNaoAceitosException conta nova sem o aceite
      */
-    public function findOrCreateUser(array $userInfo): int
+    public function findOrCreateUser(array $userInfo, bool $aceiteTermos = false): int
     {
         $userInfo['email'] = mb_strtolower(trim((string) $userInfo['email']));
         $user = User::whereRaw('lower(email) = ?', [$userInfo['email']])->first();
@@ -65,6 +69,11 @@ class SocialAuthService
             return (int) $user->id;
         }
 
+        // LGPD: a conta só é criada com o aceite explícito (caixa marcada na tela de login)
+        if (! $aceiteTermos) {
+            throw new TermosNaoAceitosException;
+        }
+
         $user = new User([
             'email' => $userInfo['email'],
             'nome' => $name,
@@ -72,7 +81,6 @@ class SocialAuthService
             'idioma_preferido' => 'pt-BR',
             'foto_perfil' => $picture ? $this->fotoPermanente($picture) : null,
         ]);
-        // No login social, o aviso na tela de entrada diz que continuar é aceitar os termos
         $user->forceFill([
             'status' => 'ativo',
             'role' => 'user',

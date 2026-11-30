@@ -962,7 +962,8 @@ export default {
     soPtEn: 'Deze tekst is alleen in het Portugees en Engels beschikbaar. De Engelse versie wordt getoond.',
     aceite: 'Ik heb de {termos} en het {privacidade} gelezen en ga ermee akkoord.',
     aceiteObrigatorio: 'Ga akkoord met de gebruiksvoorwaarden en het privacybeleid om het account aan te maken.',
-    avisoSocial: 'Door verder te gaan met een sociaal netwerk ga je akkoord met de {termos} en het {privacidade}.',
+    aceiteSocialAjuda: 'Verplicht om in te loggen met Google, Facebook of LinkedIn: heb je nog geen account, dan wordt die dan aangemaakt.',
+    aceiteSocialObrigatorio: 'Accepteer de gebruiksvoorwaarden en het privacybeleid om in te loggen met een sociaal netwerk.',
     rodape: 'Juridische documenten',
   },
   planos: {

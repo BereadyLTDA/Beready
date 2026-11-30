@@ -54,7 +54,7 @@ class SocialAuthFotoTest extends ApiTestCase
             'email' => 'novo-social@beready.test',
             'name' => 'Novo Social',
             'picture' => 'https://media.licdn.com/dms/image/foto?e=1&t=x',
-        ]);
+        ], true);
 
         $this->assertSame('https://res.cloudinary.test/copia.jpg', User::findOrFail($id)->foto_perfil);
         $this->assertSame(['https://media.licdn.com/dms/image/foto?e=1&t=x'], $this->copiadas->getArrayCopy());
@@ -90,7 +90,7 @@ class SocialAuthFotoTest extends ApiTestCase
         $id = $this->servico()->findOrCreateUser([
             'email' => 'falha-social@beready.test',
             'picture' => 'https://lh3.googleusercontent.test/falha.jpg',
-        ]);
+        ], true);
 
         $this->assertSame('https://lh3.googleusercontent.test/falha.jpg', User::findOrFail($id)->foto_perfil);
     }

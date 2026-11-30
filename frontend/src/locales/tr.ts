@@ -962,7 +962,8 @@ export default {
     soPtEn: 'Bu metin yalnızca Portekizce ve İngilizce olarak mevcuttur. İngilizce sürüm gösteriliyor.',
     aceite: '{termos} ve {privacidade} metinlerini okudum ve kabul ediyorum.',
     aceiteObrigatorio: 'Hesap oluşturmak için kullanım koşullarını ve gizlilik politikasını kabul edin.',
-    avisoSocial: 'Bir sosyal ağ ile devam ederek {termos} ve {privacidade} metinlerini kabul etmiş olursunuz.',
+    aceiteSocialAjuda: 'Google, Facebook veya LinkedIn ile giriş için gerekli: henüz hesabın yoksa o anda oluşturulur.',
+    aceiteSocialObrigatorio: 'Sosyal ağ ile giriş yapmak için kullanım koşullarını ve gizlilik politikasını kabul et.',
     rodape: 'Yasal belgeler',
   },
   planos: {

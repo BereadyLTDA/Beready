@@ -35,6 +35,27 @@
       <span>{{ $t('login.or') }}</span>
     </p>
 
+    <!-- LGPD: entrar com rede social pode criar a conta, então o aceite é pedido aqui (marcado) -->
+    <div class="user-login__aceite mb-3 flex flex-col gap-1">
+      <BaseCheckbox
+        id="login-aceite-social"
+        v-model="aceiteSocial"
+        :aria-invalid="!!erroAceite"
+        aria-describedby="login-aceite-ajuda login-aceite-erro"
+      >
+        <I18nT keypath="legal.aceite" tag="span" scope="global">
+          <template #termos>
+            <router-link to="/termos" target="_blank" rel="noopener">{{ $t('legal.termos') }}</router-link>
+          </template>
+          <template #privacidade>
+            <router-link to="/privacidade" target="_blank" rel="noopener">{{ $t('legal.privacidade') }}</router-link>
+          </template>
+        </I18nT>
+      </BaseCheckbox>
+      <p id="login-aceite-ajuda" class="text-xs text-text-muted">{{ $t('legal.aceiteSocialAjuda') }}</p>
+      <p v-if="erroAceite" id="login-aceite-erro" class="text-sm text-danger" role="alert">{{ erroAceite }}</p>
+    </div>
+
     <div class="user-login__social flex flex-col gap-3">
       <!-- Cores de marca de terceiros nos ícones: exceção aceita pelo design system -->
       <BaseButton variant="secondary" block :disabled="loading" @click="loginWithProvider('google')">
@@ -67,18 +88,6 @@
       </BaseButton>
     </div>
 
-    <!-- LGPD: quem entra pela primeira vez com uma rede social aceita os termos por aqui -->
-    <p class="user-login__aviso-social mt-3 text-center text-xs text-text-muted">
-      <I18nT keypath="legal.avisoSocial" tag="span" scope="global">
-        <template #termos>
-          <router-link to="/termos">{{ $t('legal.termos') }}</router-link>
-        </template>
-        <template #privacidade>
-          <router-link to="/privacidade">{{ $t('legal.privacidade') }}</router-link>
-        </template>
-      </I18nT>
-    </p>
-
     <template #footer>
       {{ $t('login.noAccount') }}
       <router-link to="/register" class="font-semibold">{{ $t('register.title') }}</router-link>
@@ -89,8 +98,19 @@
 <script setup lang="ts">
 import { I18nT } from 'vue-i18n'
 import { useLogin } from './Login'
-import { BaseButton, BaseInput } from '@/shared/components/ui'
+import { BaseButton, BaseCheckbox, BaseInput } from '@/shared/components/ui'
 import AuthCard from '../components/AuthCard.vue'
 
-const { form, errors, loading, handleSubmit, loginWithProvider, precisaConfirmarEmail, reenviando, reenviarLink } = useLogin()
+const {
+  form,
+  errors,
+  loading,
+  handleSubmit,
+  loginWithProvider,
+  aceiteSocial,
+  erroAceite,
+  precisaConfirmarEmail,
+  reenviando,
+  reenviarLink,
+} = useLogin()
 </script>

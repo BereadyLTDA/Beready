@@ -962,7 +962,8 @@ export default {
     soPtEn: 'Questo testo è disponibile solo in portoghese e inglese. Viene mostrata la versione inglese.',
     aceite: 'Ho letto e accetto i {termos} e l’{privacidade}.',
     aceiteObrigatorio: 'Accetta i termini di utilizzo e l’informativa sulla privacy per creare l’account.',
-    avisoSocial: 'Continuando con un social network, accetti i {termos} e l’{privacidade}.',
+    aceiteSocialAjuda: 'Obbligatorio per accedere con Google, Facebook o LinkedIn: se non hai ancora un account, viene creato in quel momento.',
+    aceiteSocialObrigatorio: 'Accetta i termini d’uso e l’informativa sulla privacy per accedere con un social network.',
     rodape: 'Documenti legali',
   },
   planos: {

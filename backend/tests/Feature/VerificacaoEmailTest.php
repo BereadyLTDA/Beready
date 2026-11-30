@@ -160,7 +160,7 @@ class VerificacaoEmailTest extends ApiTestCase
 
     public function test_conta_criada_pelo_login_social_ja_vem_confirmada(): void
     {
-        $id = app(SocialAuthService::class)->findOrCreateUser(['email' => 'social@teste.local', 'name' => 'Social']);
+        $id = app(SocialAuthService::class)->findOrCreateUser(['email' => 'social@teste.local', 'name' => 'Social'], true);
 
         $this->assertNotNull(User::findOrFail($id)->getAttribute('email_verificado_em'));
     }

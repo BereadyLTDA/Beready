@@ -962,7 +962,8 @@ export default {
     soPtEn: 'هذا النص متاح بالبرتغالية والإنجليزية فقط. تُعرض النسخة الإنجليزية.',
     aceite: 'قرأت {termos} و{privacidade} وأوافق عليهما.',
     aceiteObrigatorio: 'وافق على شروط الاستخدام وسياسة الخصوصية لإنشاء الحساب.',
-    avisoSocial: 'بالمتابعة عبر شبكة اجتماعية، فإنك توافق على {termos} و{privacidade}.',
+    aceiteSocialAjuda: 'مطلوب للدخول عبر Google أو Facebook أو LinkedIn: إذا لم يكن لديك حساب بعد، فسيُنشأ في تلك اللحظة.',
+    aceiteSocialObrigatorio: 'اقبل شروط الاستخدام وسياسة الخصوصية للدخول عبر شبكة اجتماعية.',
     rodape: 'المستندات القانونية',
   },
   planos: {

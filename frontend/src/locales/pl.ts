@@ -962,7 +962,8 @@ export default {
     soPtEn: 'Ten tekst jest dostępny tylko po portugalsku i angielsku. Wyświetlana jest wersja angielska.',
     aceite: 'Przeczytałem i akceptuję {termos} oraz {privacidade}.',
     aceiteObrigatorio: 'Zaakceptuj warunki korzystania i politykę prywatności, aby utworzyć konto.',
-    avisoSocial: 'Kontynuując przez sieć społecznościową, akceptujesz {termos} oraz {privacidade}.',
+    aceiteSocialAjuda: 'Wymagane do logowania przez Google, Facebook lub LinkedIn: jeśli nie masz jeszcze konta, zostanie wtedy utworzone.',
+    aceiteSocialObrigatorio: 'Zaakceptuj regulamin i politykę prywatności, aby zalogować się przez portal społecznościowy.',
     rodape: 'Dokumenty prawne',
   },
   planos: {

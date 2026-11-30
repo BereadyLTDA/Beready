@@ -117,6 +117,7 @@ class SocialAuthTest extends ApiTestCase
         ]);
 
         $this->cookie('oauth_state', 'state-valido');
+        $this->cookie('oauth_aceite', '1');
         $this->get('/social-auth/callback/google?state=state-valido&code=codigo-do-provedor');
 
         $this->assertResponseCode(302);
@@ -165,6 +166,7 @@ class SocialAuthTest extends ApiTestCase
         ]);
 
         $this->cookie('oauth_state', 'abc');
+        $this->cookie('oauth_aceite', '1');
         $this->get('/social-auth/callback/facebook?state=abc&code=xyz');
 
         parse_str((string) parse_url((string) $this->enviadas[1]['request']->getUri(), PHP_URL_QUERY), $query);
@@ -204,5 +206,46 @@ class SocialAuthTest extends ApiTestCase
         $this->assertRedirect('http://localhost:5173/login?error=social_auth_failed');
 
         $this->assertSame(0, User::count());
+    }
+
+    public function test_login_com_aceite_guarda_o_aceite_em_cookie(): void
+    {
+        $this->get('/auth/login/google?aceite=1');
+        $cookie = $this->ultimaResposta->getCookie('oauth_aceite', false);
+        $this->assertSame('1', $cookie->getValue());
+        $this->assertSame('/social-auth', $cookie->getPath());
+        $this->assertTrue($cookie->isHttpOnly());
+
+        // Sem o aceite, o cookie é apagado (não fica um aceite antigo valendo)
+        $this->get('/auth/login/google');
+        $this->assertSame('', (string) $this->ultimaResposta->getCookie('oauth_aceite', false)->getValue());
+    }
+
+    public function test_conta_nova_sem_aceite_dos_termos_nao_e_criada(): void
+    {
+        $this->provedorResponde('google', [
+            [200, ['access_token' => 'token-google', 'token_type' => 'Bearer', 'expires_in' => 3600]],
+            [200, ['sub' => '1', 'email' => 'sem-aceite@teste.local', 'name' => 'Sem Aceite']],
+        ]);
+
+        $this->cookie('oauth_state', 'abc');
+        $this->get('/social-auth/callback/google?state=abc&code=xyz');
+
+        $this->assertRedirect('http://localhost:5173/login?error=termos_obrigatorios');
+        $this->assertSame(0, User::where('email', 'sem-aceite@teste.local')->count());
+    }
+
+    public function test_quem_ja_tem_conta_entra_sem_marcar_o_aceite_de_novo(): void
+    {
+        $this->createUser('user', ['email' => 'ja-tem@teste.local']);
+        $this->provedorResponde('google', [
+            [200, ['access_token' => 'token-google', 'token_type' => 'Bearer', 'expires_in' => 3600]],
+            [200, ['sub' => '1', 'email' => 'ja-tem@teste.local', 'name' => 'Já Tem']],
+        ]);
+
+        $this->cookie('oauth_state', 'abc');
+        $this->get('/social-auth/callback/google?state=abc&code=xyz');
+
+        $this->assertStringStartsWith('http://localhost:5173/oauth-callback?code=', $this->ultimaResposta->headers->get('Location'));
     }
 }

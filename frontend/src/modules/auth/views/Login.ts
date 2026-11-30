@@ -86,17 +86,29 @@ export function useLogin() {
 
   // Login social: redireciona a página inteira para o backend, que volta para
   // /oauth-callback?code=... (código de uso único trocado em OAuthCallback.ts)
+  // Entrar com rede social pode criar a conta: o aceite dos termos precisa estar marcado
+  const aceiteSocial = ref(false)
+  const erroAceite = ref('')
   const loginWithProvider = (provider: string) => {
+    if (!aceiteSocial.value) {
+      erroAceite.value = t('legal.aceiteSocialObrigatorio')
+      document.getElementById('login-aceite-social')?.focus()
+      return
+    }
+    erroAceite.value = ''
     loading.value = true
-    window.location.assign(`${API_BASE_URL}/auth/login/${provider}`)
+    window.location.assign(`${API_BASE_URL}/auth/login/${provider}?aceite=1`)
   }
 
   onMounted(() => {
     carregarQuandoInteragir()
 
-    // Erro devolvido pelo backend no fluxo social (/login?error=social_auth_failed)
+    // Erro devolvido pelo backend no fluxo social (/login?error=social_auth_failed ou termos_obrigatorios)
     if (route.query.error === 'social_auth_failed') {
       error(t('login.socialAuthFailed'))
+      router.replace({ query: {} })
+    } else if (route.query.error === 'termos_obrigatorios') {
+      erroAceite.value = t('legal.aceiteSocialObrigatorio')
       router.replace({ query: {} })
     }
   })
@@ -110,5 +122,7 @@ export function useLogin() {
     reenviarLink,
     handleSubmit,
     loginWithProvider,
+    aceiteSocial,
+    erroAceite,
   }
 }

@@ -97,7 +97,9 @@ test.describe('Login', () => {
     await expect(page.getByRole('button', { name: t('login.loginWithLinkedIn') })).toBeVisible()
 
     // Navegação de página inteira para o backend (que redireciona ao provedor)
-    const navegacao = page.waitForRequest((r) => r.isNavigationRequest() && r.url() === `${API_URL}/auth/login/google`)
+    // Com o aceite dos termos marcado (entrar pode criar a conta), o aceite segue na URL
+    await page.getByRole('checkbox', { name: new RegExp(t('legal.termos')) }).check({ force: true })
+    const navegacao = page.waitForRequest((r) => r.isNavigationRequest() && r.url() === `${API_URL}/auth/login/google?aceite=1`)
     await page.getByRole('button', { name: t('login.loginWithGoogle') }).click()
     expect((await navegacao).method()).toBe('GET')
   })

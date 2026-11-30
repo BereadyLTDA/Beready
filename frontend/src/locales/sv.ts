@@ -962,7 +962,8 @@ export default {
     soPtEn: 'Texten finns bara på portugisiska och engelska. Den engelska versionen visas.',
     aceite: 'Jag har läst och godkänner {termos} och {privacidade}.',
     aceiteObrigatorio: 'Godkänn användarvillkoren och integritetspolicyn för att skapa kontot.',
-    avisoSocial: 'Genom att fortsätta med ett socialt nätverk godkänner du {termos} och {privacidade}.',
+    aceiteSocialAjuda: 'Krävs för att logga in med Google, Facebook eller LinkedIn: om du inte har ett konto skapas det då.',
+    aceiteSocialObrigatorio: 'Godkänn användarvillkoren och integritetspolicyn för att logga in med ett socialt nätverk.',
     rodape: 'Juridiska dokument',
   },
   planos: {

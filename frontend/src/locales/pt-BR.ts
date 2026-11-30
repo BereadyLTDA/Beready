@@ -962,7 +962,8 @@ export default {
     soPtEn: '',
     aceite: 'Li e aceito os {termos} e a {privacidade}.',
     aceiteObrigatorio: 'Aceite os termos de uso e a política de privacidade para criar a conta.',
-    avisoSocial: 'Ao continuar com uma rede social, você aceita os {termos} e a {privacidade}.',
+    aceiteSocialAjuda: 'Obrigatório para entrar com Google, Facebook ou LinkedIn: se você ainda não tem conta, ela é criada nesse momento.',
+    aceiteSocialObrigatorio: 'Marque o aceite dos termos de uso e da política de privacidade para entrar com uma rede social.',
     rodape: 'Documentos legais',
   },
   planos: {
