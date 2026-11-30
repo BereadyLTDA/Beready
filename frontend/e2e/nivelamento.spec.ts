@@ -57,6 +57,26 @@ test.describe('Nivelamento', () => {
     await expect(page).toHaveURL(/\/nivelamento$/)
   })
 
+  test('fez o teste e depois declarou outro nível: o perfil mostra o teste e volta para o nível dele', async ({ page, api }) => {
+    api.asUser(makeUser()).withPreferencias().withNivelamentoFeito()
+    // Depois do teste (B1), o aluno trocou o nível no perfil para B2
+    api.state.user = { ...api.state.user!, nivel_cefr: 'B2', nivel_origem: 'autodeclarado', nivel_ingles: 'intermediario' }
+    await open(page, '/profile')
+
+    const nivel = page.locator('.nivel-do-aluno')
+    await expect(nivel.getByText(t('nivelamento.origemAutodeclarado'))).toBeVisible()
+    await expect(nivel.getByText(t('nivelamento.ultimoTeste', { nivel: 'B1', data: '20/11/2026' }))).toBeVisible()
+    // Já fez o teste: não convida a "fazer o teste para confirmar"
+    await expect(nivel.getByText(t('nivelamento.convitePerfil'))).toHaveCount(0)
+
+    const usar = api.waitFor('POST', '/nivelamento/usar-resultado')
+    await nivel.getByRole('button', { name: t('nivelamento.usarResultado') }).click()
+    await usar
+    await expect(nivel.getByText(t('nivelamento.origemTeste', { data: '20/11/2026' }))).toBeVisible()
+    await expect(nivel.getByText(`B1 · ${t('nivelamento.niveis.B1.nome')}`)).toBeVisible()
+    await expect(nivel.getByRole('button', { name: t('nivelamento.usarResultado') })).toHaveCount(0)
+  })
+
   test('quem já fez vê o nível, o nível por habilidade e a evolução', async ({ page, api }) => {
     api.asUser(makeUser()).withNivelamentoFeito()
     await open(page, '/dashboard')

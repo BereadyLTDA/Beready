@@ -1431,6 +1431,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/nivelamento/usar-resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** O nível do aluno volta a ser o do último teste concluído (depois de ter declarado outro no perfil) */
+        post: operations["nivelamentoUsarResultado"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/nivelamento/resultado": {
         parameters: {
             query?: never;
@@ -6814,6 +6831,40 @@ export interface operations {
                 };
             };
             /** @description Erro (403 sem permissão de admin) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    nivelamentoUsarResultado: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Usuário com o nível do teste */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: components["schemas"]["User"];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx; 404 se nunca concluiu um teste) */
             default: {
                 headers: {
                     [name: string]: unknown;

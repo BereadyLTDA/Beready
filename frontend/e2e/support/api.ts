@@ -643,6 +643,11 @@ export class ApiMock {
       }
     }
     this.def('GET', '/nivelamento/resultado', requireUser(() => ok(s.nivelamentoFeito ? resultadoNiv() : null)))
+    this.def('POST', '/nivelamento/usar-resultado', requireUser(() => {
+      if (!s.nivelamentoFeito || !s.user) return fail(404, 'Você ainda não concluiu um teste de nivelamento')
+      s.user = { ...s.user, nivel_cefr: 'B1', nivel_origem: 'teste', nivel_ingles: 'intermediario', nivel_atualizado_em: '2026-11-20T10:00:00-03:00' }
+      return ok(s.user, 'Seu nível voltou a ser o do teste')
+    }))
     this.def('POST', '/nivelamento/iniciar', requireUser(({ body }) => {
       if (niv.respostas.length === 0) {
         if (body.modo) niv.modo = String(body.modo)

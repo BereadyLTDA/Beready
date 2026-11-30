@@ -1,5 +1,6 @@
 import api from '@/core/services/api'
 import type { components } from '@/core/types/api.gen'
+import type { User } from '@/core/types'
 
 export type NivelamentoEstado = components['schemas']['NivelamentoEstado']
 export type NivelamentoResultado = components['schemas']['NivelamentoResultado']
@@ -85,6 +86,10 @@ export const nivelamentoService = {
   },
   resultado() {
     return api.get<Resposta<NivelamentoResultado | null>>('/nivelamento/resultado')
+  },
+  // O nível volta a ser o do último teste (depois de o aluno declarar outro no perfil)
+  usarResultado() {
+    return api.post<Resposta<User>>('/nivelamento/usar-resultado')
   },
   // Admin: questões mais trocadas, por motivo
   questoesTrocadas() {

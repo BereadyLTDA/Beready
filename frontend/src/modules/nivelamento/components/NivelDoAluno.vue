@@ -25,17 +25,37 @@
       </template>
     </p>
 
-    <p v-if="!porTeste" class="text-sm text-text-muted">{{ $t('nivelamento.convitePerfil') }}</p>
-    <div>
+    <!-- Fez o teste e depois declarou outro nível no perfil: mostra o teste e deixa voltar a ele -->
+    <template v-if="!porTeste && ultimoTeste">
+      <p class="nivel-do-aluno__ultimo-teste text-sm text-text-muted">
+        {{ $t('nivelamento.ultimoTeste', { nivel: ultimoTeste.nivel, data: formatDate(ultimoTeste.concluido_em) }) }}
+      </p>
+    </template>
+    <p v-else-if="!porTeste" class="text-sm text-text-muted">{{ $t('nivelamento.convitePerfil') }}</p>
+    <div class="flex flex-wrap gap-2">
+      <BaseButton
+        v-if="!porTeste && ultimoTeste"
+        size="sm"
+        icon="check"
+        :loading="usando"
+        class="nivel-do-aluno__usar-teste"
+        @click="usarTeste"
+      >
+        {{ $t('nivelamento.usarResultado') }}
+      </BaseButton>
       <BaseButton to="/nivelamento" variant="secondary" size="sm" icon="academic-cap">
-        {{ porTeste ? $t('nivelamento.verTeste') : $t('nivelamento.fazerTeste') }}
+        {{ porTeste || ultimoTeste ? $t('nivelamento.verTeste') : $t('nivelamento.fazerTeste') }}
       </BaseButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { getApiErrorMessage } from '@/core/services/api'
+import { useAlert } from '@/shared/composables/useAlert'
+import { useAuthStore } from '@/stores/auth'
+import { nivelamentoService } from '../services/nivelamentoService'
 import { useI18n } from 'vue-i18n'
 import type { User } from '@/core/types'
 import { BaseBadge, BaseButton, BaseIcon } from '@/shared/components/ui'
@@ -63,6 +83,25 @@ const porHabilidade = computed(() =>
   Object.entries(props.historico?.at(-1)?.niveis ?? {}).map(([habilidade, nivel]) => ({ habilidade, nivel: nivel as string | null })),
 )
 const porTeste = computed(() => nivel.value !== null && props.user?.nivel_origem === 'teste')
+// Último teste concluído (mesmo que o nível atual tenha sido declarado depois)
+const ultimoTeste = computed(() => props.historico?.at(-1) ?? null)
+
+const authStore = useAuthStore()
+const { success, error } = useAlert()
+const usando = ref(false)
+const usarTeste = async () => {
+  usando.value = true
+  try {
+    const { data } = await nivelamentoService.usarResultado()
+    authStore.setUser(data.data)
+    success(t('nivelamento.resultadoUsado'))
+  } catch (err: unknown) {
+    error(getApiErrorMessage(err) || t('errors.networkError'))
+  } finally {
+    usando.value = false
+  }
+}
+
 const dataTeste = computed(() => {
   const data = props.user?.nivel_atualizado_em
   return data ? formatDate(data) : ''
