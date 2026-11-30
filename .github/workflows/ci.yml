@@ -95,6 +95,10 @@ jobs:
       - name: Run Pint
         run: vendor/bin/pint --test
 
+      # Bloqueante: dependências de produção com vulnerabilidade conhecida
+      - name: Audit Composer dependencies
+        run: composer audit --no-dev
+
   frontend:
     runs-on: ubuntu-latest
 
@@ -110,6 +114,11 @@ jobs:
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci
+
+      # Bloqueante: dependências de produção com vulnerabilidade alta ou crítica
+      - name: Audit npm dependencies
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
 
       # Os tipos do frontend são gerados do contrato da API: se alguém mudou o openapi.yaml e
       # não rodou "npm run gen:api", o arquivo versionado fica diferente do gerado aqui
