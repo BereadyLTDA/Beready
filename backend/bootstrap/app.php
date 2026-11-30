@@ -3,6 +3,7 @@
 use App\Exceptions\ValidationException;
 use App\Http\Middleware\ApenasAdmin;
 use App\Http\Middleware\AutenticaJwt;
+use App\Http\Middleware\CabecalhosDeSeguranca;
 use App\Http\Middleware\LimitaRequisicoes;
 use App\Http\Middleware\LimiteDoPlano;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -31,6 +32,8 @@ return Application::configure(basePath: dirname(__DIR__))
         }
 
         $middleware->api(append: [LimitaRequisicoes::class]);
+        // Em todas as respostas, inclusive erros e rotas fora do grupo api
+        $middleware->append(CabecalhosDeSeguranca::class);
 
         $middleware->alias([
             'jwt' => AutenticaJwt::class,
