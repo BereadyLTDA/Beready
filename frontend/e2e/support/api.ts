@@ -515,6 +515,21 @@ export class ApiMock {
         pronuncia_por_semana: Array.from({ length: 12 }, (_, i) => ({ semana: semana(i), tentativas: i === 11 ? 2 : 0, media: i === 11 ? 85 : 0 })),
         tempo_por_semana: Array.from({ length: 12 }, (_, i) => ({ semana: semana(i), minutos: i >= 10 ? 20 + (i - 10) * 15 : 0 })),
         distribuicao_cards: { novos: 2, aprendendo: 1, dominados: 1 },
+        tempo_por_atividade: [
+          { atividade: 'flashcards', minutos: 40 },
+          { atividade: 'quiz', minutos: 15 },
+          { atividade: 'pronuncia', minutos: 0 },
+          { atividade: 'trilha', minutos: 25 },
+          { atividade: 'escrita', minutos: 10 },
+          { atividade: 'outros', minutos: 0 },
+        ],
+        trilha: {
+          concluidas: 4,
+          total: 36,
+          por_nivel: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((nivel, i) => ({ nivel, concluidas: i === 0 ? 4 : 0, total: 6 })),
+        },
+        escrita: { textos: 3, ultimo_nivel: 'B1', por_semana: Array.from({ length: 12 }, (_, i) => ({ semana: semana(i), textos: i >= 10 ? i - 9 : 0 })) },
+        certificados: 1,
       })
     }))
     this.def('POST', '/progresso/incrementar-tempo', requireUser(() => ok(s.progresso)))
@@ -884,6 +899,7 @@ export class ApiMock {
           frente: String(body.frente ?? ''),
           verso: String(body.verso ?? ''),
           nivel_dificuldade: (body.nivel_dificuldade as Flashcard['nivel_dificuldade']) ?? 'iniciante',
+          modo_estudo: (body.modo_estudo as Flashcard['modo_estudo']) ?? 'virar',
           proxima_revisao: new Date().toISOString(),
           criado_em: new Date().toISOString(),
         }

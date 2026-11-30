@@ -53,6 +53,44 @@
           :resumo="$t('progresso.graficos.resumoTempo', { minutos: minutosNaSemana })"
         />
       </BaseCard>
+      <!-- Tempo de cada atividade nas 12 semanas (trilha, escrita, flashcards...) -->
+      <BaseCard as="article" class="progress-dash__atividades">
+        <GraficoBarras
+          :titulo="$t('progresso.graficos.tempoPorAtividade')"
+          :itens="tempoPorAtividade"
+          :coluna-rotulo="$t('progresso.graficos.atividade')"
+          :coluna-valor="$t('progresso.graficos.minutos')"
+          :resumo="$t('progresso.graficos.resumoAtividade', { minutos: minutosPorAtividade })"
+        />
+      </BaseCard>
+      <BaseCard as="article" class="progress-dash__escrita">
+        <GraficoBarras
+          :titulo="$t('progresso.graficos.escritaPorSemana')"
+          :itens="escritaPorSemana"
+          :coluna-rotulo="$t('progresso.graficos.semana')"
+          :coluna-valor="$t('progresso.graficos.textos')"
+          :resumo="$t('progresso.graficos.resumoEscrita', { n: textosNoPeriodo })"
+        />
+        <p v-if="historico.escrita.ultimo_nivel" class="mt-3 text-sm text-text-muted">
+          {{ $t('progresso.nivelUltimoTexto', { nivel: historico.escrita.ultimo_nivel }) }}
+        </p>
+      </BaseCard>
+      <!-- Trilha: lições concluídas em cada nível -->
+      <BaseCard as="article" class="progress-dash__trilha">
+        <h2 class="mb-3 text-sm font-semibold text-text">{{ $t('progresso.graficos.trilhaPorNivel') }}</h2>
+        <ul class="flex list-none flex-col gap-3 p-0" role="list">
+          <li v-for="n in historico.trilha.por_nivel" :key="n.nivel">
+            <BaseProgress
+              :value="n.concluidas"
+              :max="n.total || 1"
+              :label="`${n.nivel} · ${$t(`nivelamento.niveis.${n.nivel}.nome`)}`"
+              :value-text="$t('progresso.graficos.licoes', { feitas: n.concluidas, total: n.total })"
+              :variant="n.total > 0 && n.concluidas === n.total ? 'success' : 'primary'"
+              show-label
+            />
+          </li>
+        </ul>
+      </BaseCard>
       <BaseCard as="article">
         <h2 class="mb-3 text-sm font-semibold text-text">{{ $t('progresso.graficos.distribuicao') }}</h2>
         <!-- Barra empilhada: novos, aprendendo e dominados -->
@@ -76,6 +114,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   BaseCard,
+  BaseProgress,
   BaseSpinner,
   PageContainer,
   PageHeader,
@@ -116,7 +155,7 @@ const pronunciaPorSemana = computed(() =>
     temDados: s.tentativas > 0,
   })),
 )
-// Minutos de estudo por semana (flashcards, quizzes e pronúncia)
+// Minutos de estudo por semana (todas as atividades)
 const tempoPorSemana = computed(() =>
   (historico.value?.tempo_por_semana ?? []).map((s) => ({
     rotulo: curta(s.semana),
@@ -125,6 +164,24 @@ const tempoPorSemana = computed(() =>
   })),
 )
 const minutosNaSemana = computed(() => tempoPorSemana.value.at(-1)?.valor ?? 0)
+// Atividades sem tempo ficam de fora (exceto se nenhuma tiver: aí o gráfico mostra todas zeradas)
+const tempoPorAtividade = computed(() => {
+  const todas = (historico.value?.tempo_por_atividade ?? []).map((a) => ({
+    rotulo: t(`progresso.graficos.atividades.${a.atividade}`),
+    valor: a.minutos,
+  }))
+  const comTempo = todas.filter((a) => a.valor > 0)
+  return comTempo.length ? comTempo : todas
+})
+const minutosPorAtividade = computed(() => tempoPorAtividade.value.reduce((s, a) => s + a.valor, 0))
+const escritaPorSemana = computed(() =>
+  (historico.value?.escrita.por_semana ?? []).map((s) => ({
+    rotulo: curta(s.semana),
+    rotuloCompleto: t('progresso.graficos.semanaDe', { data: longa(s.semana) }),
+    valor: s.textos,
+  })),
+)
+const textosNoPeriodo = computed(() => escritaPorSemana.value.reduce((s, d) => s + d.valor, 0))
 const distribuicao = computed(() => {
   const d = historico.value?.distribuicao_cards ?? { novos: 0, aprendendo: 0, dominados: 0 }
   const total = Math.max(1, d.novos + d.aprendendo + d.dominados)
@@ -168,6 +225,29 @@ const stats = computed<ProgressStat[]>(() => [
     icon: 'clock',
     variant: 'neutral',
   },
+  // Trilha, escrita e certificados vêm do histórico (somem se ele não carregar)
+  ...(historico.value
+    ? [
+        {
+          label: t('progresso.trilhaLicoes'),
+          value: `${historico.value.trilha.concluidas}/${historico.value.trilha.total}`,
+          icon: 'academic-cap' as IconName,
+          variant: 'primary' as const,
+        },
+        {
+          label: t('progresso.textosCorrigidos'),
+          value: historico.value.escrita.textos,
+          icon: 'pencil' as IconName,
+          variant: 'info' as const,
+        },
+        {
+          label: t('progresso.certificados'),
+          value: historico.value.certificados,
+          icon: 'trophy' as IconName,
+          variant: 'success' as const,
+        },
+      ]
+    : []),
   {
     label: t('progresso.sequenciaAtual'),
     value: progresso.value.sequencia_atual || 0,
