@@ -2161,7 +2161,7 @@ export interface components {
                 tentativas: number;
                 media: number;
             }[];
-            /** @description Minutos de estudo (flashcards, quizzes e pronúncia) nas últimas 12 semanas */
+            /** @description Minutos de estudo (todas as atividades) nas últimas 12 semanas */
             tempo_por_semana: {
                 /** Format: date */
                 semana: string;
@@ -2172,6 +2172,30 @@ export interface components {
                 aprendendo: number;
                 dominados: number;
             };
+            /** @description Minutos por atividade nas mesmas 12 semanas ("outros" = sem atividade informada) */
+            tempo_por_atividade: {
+                atividade: string;
+                minutos: number;
+            }[];
+            trilha: {
+                concluidas: number;
+                total: number;
+                por_nivel: {
+                    nivel: components["schemas"]["NivelCefr"];
+                    concluidas: number;
+                    total: number;
+                }[];
+            };
+            escrita: {
+                textos: number;
+                ultimo_nivel: string | null;
+                por_semana: {
+                    /** Format: date */
+                    semana: string;
+                    textos: number;
+                }[];
+            };
+            certificados: number;
         };
         AdminUser: {
             criado_em: string;
@@ -2335,6 +2359,11 @@ export interface components {
             frente: string;
             id: number;
             intervalo_dias: number;
+            /**
+             * @description Como o card é estudado: virar, escrever a resposta ou falar a resposta
+             * @enum {string}
+             */
+            modo_estudo: "virar" | "escrever" | "falar";
             nivel_dificuldade: string;
             proxima_revisao: string;
             repeticoes: number;
@@ -2345,6 +2374,11 @@ export interface components {
         };
         FlashcardInput: {
             frente?: string;
+            /**
+             * @description Como o card é estudado: virar, escrever a resposta ou falar a resposta
+             * @enum {string}
+             */
+            modo_estudo?: "virar" | "escrever" | "falar";
             intervalo_dias?: number;
             proxima_revisao?: string;
             repeticoes?: number;
@@ -2358,6 +2392,11 @@ export interface components {
             frente: string;
             id: number;
             intervalo_dias: number;
+            /**
+             * @description Como o card é estudado: virar, escrever a resposta ou falar a resposta
+             * @enum {string}
+             */
+            modo_estudo: "virar" | "escrever" | "falar";
             nivel_dificuldade: string;
             proxima_revisao: string;
             repeticoes: number;

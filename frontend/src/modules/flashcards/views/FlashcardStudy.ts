@@ -7,7 +7,7 @@ import { useTempoEstudo } from '@/shared/composables/useTempoEstudo'
 import { flashcardService } from '../services/flashcardService'
 import { useI18n } from 'vue-i18n'
 import { getNivelLabelKey } from '@/shared/utils/nivelDificuldade'
-import type { Flashcard, NotaRevisao } from '@/core/types'
+import type { Flashcard, ModoEstudoFlashcard, NotaRevisao } from '@/core/types'
 import { ehErroDeRede, enfileirar, filaGuardada, guardarFila, semConexao } from '@/shared/offline/revisaoOffline'
 
 interface StudyCard {
@@ -16,6 +16,8 @@ interface StudyCard {
   resposta: string
   nivel_dificuldade: string
   proxima_revisao?: string
+  /** virar, escrever ou falar a resposta antes de ver o verso */
+  modo: ModoEstudoFlashcard
 }
 
 export type StudyRating = 'hard' | 'good' | 'easy'
@@ -32,6 +34,7 @@ const toStudyCard = (item: Flashcard): StudyCard => ({
   resposta: item.verso || '',
   nivel_dificuldade: item.nivel_dificuldade || 'iniciante',
   proxima_revisao: item.proxima_revisao,
+  modo: item.modo_estudo ?? 'virar',
 })
 
 /**

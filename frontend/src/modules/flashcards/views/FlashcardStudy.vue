@@ -74,6 +74,16 @@
         </span>
       </button>
 
+      <!-- Cards "escrever" e "falar": a resposta vem antes de virar (a chave recomeça a cada card) -->
+      <RespostaDoCard
+        v-if="flashcard.modo !== 'virar'"
+        :key="`${flashcard.id}-${currentIndex}`"
+        :modo="flashcard.modo"
+        :esperada="flashcard.resposta"
+        :respondida="isFlipped"
+        @responder="isFlipped = true"
+      />
+
       <!-- Fora do botão do card (não dá para ter botão dentro de botão): ouve o lado visível -->
       <div class="fcard-study__ouvir flex justify-center">
         <BotaoOuvir :texto="isFlipped ? flashcard.resposta : flashcard.pergunta" />
@@ -176,9 +186,11 @@ import {
 import { getNivelVariant } from '@/shared/utils/nivelDificuldade'
 import { useProximaRevisao } from '../composables/useRevisao'
 import { useFlashcardStudy } from './FlashcardStudy'
+import RespostaDoCard from '../components/RespostaDoCard.vue'
 
 const {
   flashcard,
+  currentIndex,
   loading,
   saving,
   isFlipped,

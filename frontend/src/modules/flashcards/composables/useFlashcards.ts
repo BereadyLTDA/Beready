@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { flashcardService } from '../services/flashcardService'
-import type { Flashcard, FlashcardInput } from '@/core/types'
+import type { Flashcard, FlashcardInput, ModoEstudoFlashcard } from '@/core/types'
 import { getApiErrorMessage } from '@/core/services/api'
 import { useAlert } from '@/shared/composables/useAlert'
 import { useI18n } from 'vue-i18n'
@@ -12,6 +12,7 @@ export interface FlashcardFormData {
   frente: string
   verso: string
   nivel_dificuldade?: NivelDificuldade
+  modo_estudo?: ModoEstudoFlashcard
   usuario_id: number
   prompt_id?: number
   frase_id?: number
@@ -61,6 +62,7 @@ export function useFlashcards() {
         frente: data.frente,
         verso: data.verso,
         nivel_dificuldade: normalizeNivel(data.nivel_dificuldade),
+        modo_estudo: data.modo_estudo ?? 'virar',
         prompt_id: data.prompt_id,
         frase_id: data.frase_id,
       }
@@ -93,6 +95,7 @@ export function useFlashcards() {
       if (data.nivel_dificuldade !== undefined) {
         payload.nivel_dificuldade = normalizeNivel(data.nivel_dificuldade)
       }
+      if (data.modo_estudo !== undefined) payload.modo_estudo = data.modo_estudo
       if (data.prompt_id !== undefined) payload.prompt_id = data.prompt_id
       if (data.frase_id !== undefined) payload.frase_id = data.frase_id
 

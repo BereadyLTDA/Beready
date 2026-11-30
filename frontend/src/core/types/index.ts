@@ -102,6 +102,9 @@ export interface Frase {
   criado_em: string
 }
 
+/** Virar o card, escrever a resposta ou falar a resposta (reconhecimento de voz, em inglês) */
+export type ModoEstudoFlashcard = 'virar' | 'escrever' | 'falar'
+
 export interface Flashcard {
   id: number
   usuario_id: number
@@ -110,6 +113,8 @@ export interface Flashcard {
   frente: string
   verso: string
   nivel_dificuldade: NivelDificuldade
+  /** Como o card é estudado (padrão: virar) */
+  modo_estudo?: ModoEstudoFlashcard
   // Repetição espaçada (SM-2): calculados pelo backend, nunca enviados
   ultima_revisao?: string | null
   proxima_revisao?: string

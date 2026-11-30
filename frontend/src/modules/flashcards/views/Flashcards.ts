@@ -1,7 +1,7 @@
 import { ref, reactive, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useFlashcards } from '../composables/useFlashcards'
-import type { Flashcard } from '@/core/types'
+import type { Flashcard, ModoEstudoFlashcard } from '@/core/types'
 import { usePermissionStore } from '@/stores/permissionStore'
 import { useAuthStore } from '@/stores/auth'
 import { normalizeNivel, type NivelDificuldade } from '@/shared/utils/nivelDificuldade'
@@ -10,6 +10,7 @@ interface FormData {
   frente: string
   verso: string
   nivel_dificuldade: NivelDificuldade
+  modo_estudo: ModoEstudoFlashcard
 }
 
 export function useFlashcardsView() {
@@ -40,6 +41,7 @@ export function useFlashcardsView() {
     verso: '',
     // Card novo começa na dificuldade do nível do aluno
     nivel_dificuldade: normalizeNivel(authStore.user?.nivel_ingles),
+    modo_estudo: 'virar',
   })
 
   const flashcardsList = computed<Flashcard[]>(() => flashcards.value)
@@ -63,6 +65,7 @@ export function useFlashcardsView() {
     form.frente = ''
     form.verso = ''
     form.nivel_dificuldade = normalizeNivel(authStore.user?.nivel_ingles)
+    form.modo_estudo = 'virar'
     editingId.value = null
     isEditing.value = false
   }
@@ -80,6 +83,7 @@ export function useFlashcardsView() {
     form.frente = flashcard.frente
     form.verso = flashcard.verso
     form.nivel_dificuldade = normalizeNivel(flashcard.nivel_dificuldade)
+    form.modo_estudo = flashcard.modo_estudo ?? 'virar'
     editingId.value = flashcard.id
     isEditing.value = true
     showModal.value = true
@@ -130,6 +134,7 @@ export function useFlashcardsView() {
         frente: form.frente.trim(),
         verso: form.verso.trim(),
         nivel_dificuldade: form.nivel_dificuldade,
+        modo_estudo: form.modo_estudo,
       }
 
       if (isEditing.value && editingId.value) {

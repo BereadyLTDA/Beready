@@ -79,7 +79,17 @@
             <span class="fcard-list__text fcard-list__text--question mb-3 line-clamp-3 wrap-anywhere text-lg font-semibold text-text">{{ flashcard.frente }}</span>
             <span class="fcard-list__label text-xs font-semibold uppercase tracking-wider text-text-muted">{{ $t('flashcards.resposta') }}</span>
             <span class="fcard-list__text line-clamp-3 text-text-muted wrap-anywhere">{{ flashcard.verso }}</span>
-            <span class="fcard-list__next mt-auto pt-3">
+            <span class="fcard-list__next mt-auto flex flex-wrap gap-2 pt-3">
+              <!-- Modo de estudo (só quando não é o padrão "virar") -->
+              <BaseBadge
+                v-if="flashcard.modo_estudo === 'escrever' || flashcard.modo_estudo === 'falar'"
+                variant="info"
+                size="sm"
+                :icon="flashcard.modo_estudo === 'falar' ? 'microphone' : 'pencil'"
+                class="fcard-list__modo"
+              >
+                {{ $t(`flashcards.modo.${flashcard.modo_estudo}.nome`) }}
+              </BaseBadge>
               <BaseBadge
                 :variant="proximaRevisao(flashcard.proxima_revisao).devido ? 'warning' : 'neutral'"
                 size="sm"
@@ -147,6 +157,7 @@
           :options="nivelOptions"
           @update:model-value="form.nivel_dificuldade = normalizeNivel(String($event))"
         />
+        <FlashcardModoEstudo v-model="form.modo_estudo" />
       </form>
       <template #footer>
         <BaseButton variant="secondary" @click="closeModal">{{ $t('common.cancelar') }}</BaseButton>
@@ -191,6 +202,7 @@ import {
 import { normalizeNivel } from '@/shared/utils/nivelDificuldade'
 import { useProximaRevisao, useRevisaoPendentes } from '../composables/useRevisao'
 import { useFlashcardsView } from './Flashcards'
+import FlashcardModoEstudo from '../components/FlashcardModoEstudo.vue'
 
 const { t } = useI18n()
 const { proximaRevisao } = useProximaRevisao()
