@@ -667,6 +667,17 @@ export class ApiMock {
       proximaEtapaNiv()
       return ok(estadoNiv())
     }))
+    // Dashboard numa chamada (no backend: DashboardController); mesmos dados das rotas separadas
+    this.def('GET', '/dashboard/resumo', requireUser(() => {
+      const agora = Date.now()
+      const devidos = s.flashcards.filter((f) => !f.proxima_revisao || new Date(f.proxima_revisao).getTime() <= agora)
+      return ok({
+        progresso: s.progresso,
+        revisoes_pendentes: devidos.length,
+        meta_diaria: s.metaDiaria,
+        nivelamento: s.nivelamentoFeito ? resultadoNiv() : null,
+      })
+    }))
     this.def('GET', '/admin/nivelamento/questoes-trocadas', requireUser(() =>
       ok([
         { questao_id: 7, nivel: 'B1', categoria: 'gramatica', enunciado: 'If I ___ rich, I would travel.', total: 4, nao_entendi: 1, com_problema: 3 },

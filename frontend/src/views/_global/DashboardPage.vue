@@ -138,10 +138,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAlert } from '@/shared/composables/useAlert'
-import { useRevisaoPendentes } from '@/modules/flashcards/composables/useRevisao'
 import { useConquistas } from '@/modules/conquistas/composables/useConquistas'
-import { conquistaService, type MetaDiaria } from '@/modules/conquistas/services/conquistaService'
-import { nivelamentoService, type NivelamentoResultado } from '@/modules/nivelamento/services/nivelamentoService'
 import NivelDoAluno from '@/modules/nivelamento/components/NivelDoAluno.vue'
 import { useAuthStore } from '@/stores/auth'
 import { isNivelCefr, nomeNivelCefr } from '@/shared/utils/nivelCefr'
@@ -159,16 +156,14 @@ import {
 import { useDashboard } from './DashboardPage'
 
 const { t } = useI18n()
-const { userName, stats, motivationalMessage } = useDashboard()
-const { total: paraRevisar, carregar: carregarRevisao } = useRevisaoPendentes()
+// Progresso, revisões pendentes, meta e nivelamento numa chamada (GET /dashboard/resumo)
+const { userName, stats, motivationalMessage, carregado, revisoesPendentes: paraRevisar, meta, resultadoNivel, semNivelamento } =
+  useDashboard()
 
 // O guard manda para cá com ?error=no_permission quando a rota exige uma permissão que falta
 const route = useRoute()
 const router = useRouter()
 const { warning } = useAlert()
-const meta = ref<MetaDiaria | null>(null)
-const semNivelamento = ref(false)
-const resultadoNivel = ref<NivelamentoResultado | null>(null)
 const authStore = useAuthStore()
 // Nível que o aluno declarou, mostrado no convite enquanto ele não faz o teste
 const nivelDeclarado = computed(() => {
@@ -177,28 +172,13 @@ const nivelDeclarado = computed(() => {
 })
 const { checarNovas } = useConquistas()
 
-// Topo pronto quando a meta e o nivelamento responderem (ou depois de 6 s, para a tela
-// não ficar presa se a API demorar; nesse caso os cards entram quando chegarem)
-const topoPronto = ref(false)
+// O conteúdo entra de uma vez quando o resumo chega (ou depois de 6 s, para a tela não ficar
+// presa se a API demorar; nesse caso os cards entram quando chegarem)
+const esperouDemais = ref(false)
+const topoPronto = computed(() => carregado.value || esperouDemais.value)
 onMounted(() => {
-  carregarRevisao()
-  const carregarMeta = conquistaService
-    .metaDiaria()
-    .then(({ data }) => (meta.value = data.data))
-    .catch(() => undefined)
   checarNovas()
-  const carregarNivel = nivelamentoService
-    .resultado()
-    .then(({ data }) => {
-      resultadoNivel.value = data.data
-      semNivelamento.value = data.data === null
-    })
-    .catch(() => undefined)
-  const limite = setTimeout(() => (topoPronto.value = true), 6000)
-  Promise.all([carregarMeta, carregarNivel]).finally(() => {
-    clearTimeout(limite)
-    topoPronto.value = true
-  })
+  setTimeout(() => (esperouDemais.value = true), 6000)
   if (route.query.error === 'no_permission') {
     warning(t('admin.noPermissionAction'))
     router.replace({ query: {} })

@@ -1069,6 +1069,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/dashboard/resumo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dados do dashboard numa chamada: progresso, revisões pendentes, meta do dia e nivelamento */
+        get: operations["dashboardResumo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/nivelamento/iniciar": {
         parameters: {
             query?: never;
@@ -5367,6 +5384,46 @@ export interface operations {
                         message: string;
                         /** @description Formato ainda não descrito */
                         data?: unknown;
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    dashboardResumo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Resumo do aluno autenticado */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: {
+                            progresso: components["schemas"]["Progresso"];
+                            /** @description Flashcards com revisão vencida */
+                            revisoes_pendentes: number;
+                            meta_diaria: components["schemas"]["MetaDiaria"];
+                            nivelamento: components["schemas"]["NivelamentoResultado"] | null;
+                        };
                     };
                 };
             };

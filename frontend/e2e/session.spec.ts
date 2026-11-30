@@ -32,9 +32,9 @@ test.describe('Sessão', () => {
     const card = page.getByRole('link', { name: new RegExp(t('revisao.paraRevisarHojeLabel')) })
     await expect(card).toContainText('2')
     await expect(card).toContainText(t('revisao.revisarAgora'))
-    // A contagem usa limite=1 (só o total interessa)
+    // A contagem vem do resumo do dashboard, numa chamada só
     await expect
-      .poll(() => api.requests.some((r) => r.method === 'GET' && r.path === '/flashcards/revisao'))
+      .poll(() => api.requests.some((r) => r.method === 'GET' && r.path === '/dashboard/resumo'))
       .toBe(true)
 
     await card.click()

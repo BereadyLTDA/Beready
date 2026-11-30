@@ -2969,6 +2969,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Erro'
+  /dashboard/resumo:
+    get:
+      operationId: dashboardResumo
+      summary: 'Dados do dashboard numa chamada: progresso, revisões pendentes, meta do dia e nivelamento'
+      tags:
+        - Progresso
+      responses:
+        200:
+          description: Resumo do aluno autenticado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required:
+                      - progresso
+                      - revisoes_pendentes
+                      - meta_diaria
+                      - nivelamento
+                    properties:
+                      progresso:
+                        $ref: '#/components/schemas/Progresso'
+                      revisoes_pendentes:
+                        type: integer
+                        description: Flashcards com revisão vencida
+                      meta_diaria:
+                        $ref: '#/components/schemas/MetaDiaria'
+                      nivelamento:
+                        allOf:
+                          - $ref: '#/components/schemas/NivelamentoResultado'
+                        nullable: true
+        default:
+          description: 'Erro (4xx/5xx)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
   /nivelamento/iniciar:
     post:
       operationId: nivelamentoIniciar

@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminPlanosController;
 use App\Http\Controllers\AdminRolesController;
 use App\Http\Controllers\AssinaturasController;
 use App\Http\Controllers\ConquistasController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FlashcardsController;
 use App\Http\Controllers\FlashcardTagsController;
 use App\Http\Controllers\FrasesSemelhantesController;
@@ -188,6 +189,7 @@ Route::middleware('jwt')->group(function () use ($id, $uuid, $crud) {
     Route::get('/conquistas', [ConquistasController::class, 'index']);
     Route::post('/conquistas/vistas', [ConquistasController::class, 'marcarVistas']);
     Route::get('/meta-diaria', [ConquistasController::class, 'metaDiaria']);
+    Route::get('/dashboard/resumo', [DashboardController::class, 'resumo']);
 
     // Pronúncia (exercício "Repita a frase")
     Route::get('/pronuncia/frases', [PronunciaController::class, 'frases']);
