@@ -2,12 +2,16 @@
 
 namespace App\Services;
 
+use App\Models\Certificado;
+use App\Models\EscritaTentativa;
 use App\Models\Flashcard;
 use App\Models\ProgressoUsuario;
 use App\Models\PronunciaTentativa;
 use App\Models\Quiz;
 use App\Models\RespostaUsuario;
 use App\Models\SessaoEstudo;
+use App\Models\TrilhaLicao;
+use App\Models\TrilhaProgresso;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -142,7 +146,11 @@ class ProgressoService
      *     acertos_por_semana: list<array{semana: string, total: int, corretas: int, taxa: int}>,
      *     pronuncia_por_semana: list<array{semana: string, tentativas: int, media: int}>,
      *     tempo_por_semana: list<array{semana: string, minutos: int}>,
-     *     distribuicao_cards: array{novos: int, aprendendo: int, dominados: int}
+     *     distribuicao_cards: array{novos: int, aprendendo: int, dominados: int},
+     *     tempo_por_atividade: list<array{atividade: string, minutos: int}>,
+     *     trilha: array{concluidas: int, total: int, por_nivel: list<array{nivel: string, concluidas: int, total: int}>},
+     *     escrita: array{textos: int, ultimo_nivel: string|null, por_semana: list<array{semana: string, textos: int}>},
+     *     certificados: int
      * }
      */
     public function historico(int $usuarioId): array
@@ -190,15 +198,46 @@ class ProgressoService
         }
 
         $segundosPorSemana = array_fill_keys(array_keys($porSemana), 0);
+        // Nas mesmas 12 semanas, quanto tempo foi para cada atividade (sem atividade: "outros")
+        $segundosPorAtividade = array_fill_keys(SessaoEstudo::ATIVIDADES, 0);
         $sessoes = SessaoEstudo::where('usuario_id', $usuarioId)
             ->where('criado_em', '>=', $inicioSemanas)
-            ->get(['segundos', 'criado_em']);
+            ->get(['segundos', 'atividade', 'criado_em']);
         foreach ($sessoes as $sessao) {
             $semana = Carbon::parse($sessao->getAttribute('criado_em'))->startOfWeek()->toDateString();
             if (isset($segundosPorSemana[$semana])) {
                 $segundosPorSemana[$semana] += (int) $sessao->getAttribute('segundos');
+                $atividade = (string) ($sessao->getAttribute('atividade') ?: 'outros');
+                $segundosPorAtividade[$atividade] = ($segundosPorAtividade[$atividade] ?? 0) + (int) $sessao->getAttribute('segundos');
             }
         }
+
+        // Trilha: lições concluídas (nota de aprovação) por nível
+        $totalPorNivel = TrilhaLicao::query()->selectRaw('nivel, count(*) as total')->groupBy('nivel')->pluck('total', 'nivel');
+        $concluidasPorNivel = TrilhaProgresso::query()
+            ->join('trilha_licoes', 'trilha_licoes.id', '=', 'trilha_progresso.licao_id')
+            ->where('trilha_progresso.usuario_id', $usuarioId)
+            ->whereNotNull('trilha_progresso.concluida_em')
+            ->selectRaw('trilha_licoes.nivel as nivel, count(*) as total')
+            ->groupBy('trilha_licoes.nivel')
+            ->pluck('total', 'nivel');
+        $porNivel = [];
+        foreach (['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as $nivel) {
+            if (isset($totalPorNivel[$nivel])) {
+                $porNivel[] = ['nivel' => $nivel, 'concluidas' => (int) ($concluidasPorNivel[$nivel] ?? 0), 'total' => (int) $totalPorNivel[$nivel]];
+            }
+        }
+
+        // Escrita: textos corrigidos por semana e o nível do último
+        $textosPorSemana = array_fill_keys(array_keys($porSemana), 0);
+        $escritas = EscritaTentativa::where('usuario_id', $usuarioId)->where('criado_em', '>=', $inicioSemanas)->get(['criado_em']);
+        foreach ($escritas as $e) {
+            $semana = Carbon::parse($e->getAttribute('criado_em'))->startOfWeek()->toDateString();
+            if (isset($textosPorSemana[$semana])) {
+                $textosPorSemana[$semana]++;
+            }
+        }
+        $ultimaEscrita = EscritaTentativa::where('usuario_id', $usuarioId)->orderByDesc('criado_em')->orderByDesc('id')->first(['nivel']);
 
         // Pelo intervalo da repetição espaçada: nunca revisado, aprendendo, ou com intervalo longo
         $cards = Flashcard::where('usuario_id', $usuarioId);
@@ -225,6 +264,21 @@ class ProgressoService
                 'aprendendo' => (clone $cards)->where('repeticoes', '>', 0)->where(fn ($q) => $q->whereNull('intervalo_dias')->orWhere('intervalo_dias', '<', self::DIAS_DOMINADO))->count(),
                 'dominados' => (clone $cards)->where('repeticoes', '>', 0)->where('intervalo_dias', '>=', self::DIAS_DOMINADO)->count(),
             ],
+            'tempo_por_atividade' => array_map(fn ($atividade, $segundos) => [
+                'atividade' => $atividade,
+                'minutos' => (int) round($segundos / 60),
+            ], array_keys($segundosPorAtividade), array_values($segundosPorAtividade)),
+            'trilha' => [
+                'concluidas' => array_sum(array_column($porNivel, 'concluidas')),
+                'total' => array_sum(array_column($porNivel, 'total')),
+                'por_nivel' => $porNivel,
+            ],
+            'escrita' => [
+                'textos' => EscritaTentativa::where('usuario_id', $usuarioId)->count(),
+                'ultimo_nivel' => $ultimaEscrita?->getAttribute('nivel'),
+                'por_semana' => array_map(fn ($semana, $textos) => ['semana' => $semana, 'textos' => $textos], array_keys($textosPorSemana), $textosPorSemana),
+            ],
+            'certificados' => Certificado::where('usuario_id', $usuarioId)->count(),
         ];
     }
 

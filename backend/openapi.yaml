@@ -5916,6 +5916,10 @@ components:
       type: object
       required:
         - revisoes_por_dia
+        - tempo_por_atividade
+        - trilha
+        - escrita
+        - certificados
         - acertos_por_semana
         - pronuncia_por_semana
         - tempo_por_semana
@@ -5973,7 +5977,7 @@ components:
                 type: integer
         tempo_por_semana:
           type: array
-          description: Minutos de estudo (flashcards, quizzes e pronúncia) nas últimas 12 semanas
+          description: Minutos de estudo (todas as atividades) nas últimas 12 semanas
           items:
             type: object
             required:
@@ -5998,6 +6002,72 @@ components:
               type: integer
             dominados:
               type: integer
+        tempo_por_atividade:
+          type: array
+          description: Minutos por atividade nas mesmas 12 semanas ("outros" = sem atividade informada)
+          items:
+            type: object
+            required:
+              - atividade
+              - minutos
+            properties:
+              atividade:
+                type: string
+              minutos:
+                type: integer
+        trilha:
+          type: object
+          required:
+            - concluidas
+            - total
+            - por_nivel
+          properties:
+            concluidas:
+              type: integer
+            total:
+              type: integer
+            por_nivel:
+              type: array
+              items:
+                type: object
+                required:
+                  - nivel
+                  - concluidas
+                  - total
+                properties:
+                  nivel:
+                    $ref: '#/components/schemas/NivelCefr'
+                  concluidas:
+                    type: integer
+                  total:
+                    type: integer
+        escrita:
+          type: object
+          required:
+            - textos
+            - ultimo_nivel
+            - por_semana
+          properties:
+            textos:
+              type: integer
+            ultimo_nivel:
+              type: string
+              nullable: true
+            por_semana:
+              type: array
+              items:
+                type: object
+                required:
+                  - semana
+                  - textos
+                properties:
+                  semana:
+                    type: string
+                    format: date
+                  textos:
+                    type: integer
+        certificados:
+          type: integer
     AdminUser:
       type: object
       required:
@@ -6452,6 +6522,7 @@ components:
         - frente
         - id
         - intervalo_dias
+        - modo_estudo
         - nivel_dificuldade
         - proxima_revisao
         - repeticoes
@@ -6472,6 +6543,13 @@ components:
           type: integer
         intervalo_dias:
           type: integer
+        modo_estudo:
+          type: string
+          enum:
+            - virar
+            - escrever
+            - falar
+          description: 'Como o card é estudado: virar, escrever a resposta ou falar a resposta'
         nivel_dificuldade:
           type: string
         proxima_revisao:
@@ -6492,6 +6570,13 @@ components:
       properties:
         frente:
           type: string
+        modo_estudo:
+          type: string
+          enum:
+            - virar
+            - escrever
+            - falar
+          description: 'Como o card é estudado: virar, escrever a resposta ou falar a resposta'
         intervalo_dias:
           type: integer
         proxima_revisao:
@@ -6511,6 +6596,7 @@ components:
         - frente
         - id
         - intervalo_dias
+        - modo_estudo
         - nivel_dificuldade
         - proxima_revisao
         - repeticoes
@@ -6530,6 +6616,13 @@ components:
           type: integer
         intervalo_dias:
           type: integer
+        modo_estudo:
+          type: string
+          enum:
+            - virar
+            - escrever
+            - falar
+          description: 'Como o card é estudado: virar, escrever a resposta ou falar a resposta'
         nivel_dificuldade:
           type: string
         proxima_revisao:

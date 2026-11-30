@@ -27,7 +27,11 @@ class Flashcard extends Model
         'frente',
         'verso',
         'nivel_dificuldade',
+        'modo_estudo',
     ];
+
+    /** Como o card é estudado: virar, escrever a resposta ou falar a resposta */
+    public const MODOS_ESTUDO = ['virar', 'escrever', 'falar'];
 
     /**
      * @return array<string, string>

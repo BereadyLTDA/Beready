@@ -13,7 +13,7 @@ class FlashcardService
      * Campos das listagens (sem o uuid, como no CakePHP).
      */
     private const CAMPOS_LISTAGEM = [
-        'id', 'usuario_id', 'frente', 'verso', 'nivel_dificuldade', 'criado_em', 'atualizado_em',
+        'id', 'usuario_id', 'frente', 'verso', 'nivel_dificuldade', 'modo_estudo', 'criado_em', 'atualizado_em',
         'repeticoes', 'intervalo_dias', 'fator_ease', 'proxima_revisao', 'ultima_revisao',
     ];
 
@@ -75,6 +75,7 @@ class FlashcardService
             throw new \InvalidArgumentException('A resposta (verso) é obrigatória');
         }
 
+        $this->validarModo($data);
         $data['usuario_id'] = $usuarioId;
         // Sem dificuldade informada, vale a do nível de inglês do aluno
         if (empty($data['nivel_dificuldade'])) {
@@ -97,11 +98,22 @@ class FlashcardService
     public function updateFlashcard(int $id, array $data): array
     {
         unset($data['usuario_id']);
+        $this->validarModo($data);
 
         $flashcard = Flashcard::findOrFail($id);
         $flashcard->fill($data)->saveOrFail();
 
         return $flashcard->toArray();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function validarModo(array $data): void
+    {
+        if (array_key_exists('modo_estudo', $data) && ! in_array($data['modo_estudo'], Flashcard::MODOS_ESTUDO, true)) {
+            throw new \InvalidArgumentException('Modo de estudo inválido: use virar, escrever ou falar');
+        }
     }
 
     public function deleteFlashcard(int $id): bool
