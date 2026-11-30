@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\NivelamentoService;
+use App\Services\UserService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -59,6 +60,18 @@ class NivelamentoController extends Controller
             return $this->jsonSuccess($this->service->pularEtapa($this->currentUserId(), (int) $id));
         } catch (\Exception $e) {
             return $this->errorResponse($e, 'Erro ao pular a etapa');
+        }
+    }
+
+    // POST /nivelamento/usar-resultado — o nível volta a ser o do último teste (depois de declarar outro)
+    public function usarResultado(UserService $users): JsonResponse
+    {
+        try {
+            $this->service->usarUltimoResultado($this->currentUserId());
+
+            return $this->jsonSuccess($users->getUserById($this->currentUserId()), 'Seu nível voltou a ser o do teste');
+        } catch (\Exception $e) {
+            return $this->errorResponse($e, 'Erro ao usar o resultado do teste');
         }
     }
 

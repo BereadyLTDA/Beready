@@ -222,6 +222,7 @@ Route::middleware('jwt')->group(function () use ($id, $uuid, $crud) {
     Route::post('/nivelamento/{id}/trocar', [NivelamentoController::class, 'trocar'])->where('id', $id);
     Route::post('/nivelamento/{id}/pular-etapa', [NivelamentoController::class, 'pularEtapa'])->where('id', $id);
     Route::get('/nivelamento/resultado', [NivelamentoController::class, 'resultado']);
+    Route::post('/nivelamento/usar-resultado', [NivelamentoController::class, 'usarResultado']);
 
     // Gamificação: conquistas e meta diária
     Route::get('/conquistas', [ConquistasController::class, 'index']);

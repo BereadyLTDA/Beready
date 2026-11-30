@@ -255,6 +255,25 @@ class NivelamentoService
     }
 
     /**
+     * Volta o nível do aluno para o resultado do último teste concluído (depois de ele ter declarado
+     * outro nível no perfil). A data do nível passa a ser a do teste.
+     */
+    public function usarUltimoResultado(int $usuarioId): void
+    {
+        $ultimo = Nivelamento::where('usuario_id', $usuarioId)->whereNotNull('concluido_em')->latest('concluido_em')->first();
+        if (! $ultimo) {
+            throw new \RuntimeException('Você ainda não concluiu um teste de nivelamento', 404);
+        }
+        $nivel = (string) $ultimo->getAttribute('nivel_resultado');
+        User::whereKey($usuarioId)->update([
+            'nivel_cefr' => $nivel,
+            'nivel_origem' => NivelCefr::ORIGEM_TESTE,
+            'nivel_atualizado_em' => $ultimo->getAttribute('concluido_em'),
+            'nivel_ingles' => NivelCefr::paraNivelIngles($nivel),
+        ]);
+    }
+
+    /**
      * Último resultado, quando dá para refazer e os testes anteriores (null se nunca concluiu).
      *
      * @return array<string, mixed>|null

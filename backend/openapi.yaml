@@ -4098,6 +4098,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Erro'
+  /nivelamento/usar-resultado:
+    post:
+      operationId: nivelamentoUsarResultado
+      summary: 'O nível do aluno volta a ser o do último teste concluído (depois de ter declarado outro no perfil)'
+      tags:
+        - Nivelamento
+      responses:
+        200:
+          description: Usuário com o nível do teste
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/User'
+        default:
+          description: 'Erro (4xx/5xx; 404 se nunca concluiu um teste)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
   /nivelamento/resultado:
     get:
       operationId: nivelamentoResultado

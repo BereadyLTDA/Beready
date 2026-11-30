@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Nivelamento;
 use Tests\ApiTestCase;
 
 /**
@@ -64,6 +65,29 @@ class NivelDoAlunoTest extends ApiTestCase
 
         $this->getJson('/users/me');
         $this->assertSame('C1', $this->responseJson()['data']['nivel_cefr']);
+    }
+
+    public function test_depois_de_declarar_outro_nivel_volta_para_o_do_ultimo_teste(): void
+    {
+        $user = $this->createUser('user', ['nivel_cefr' => 'B2', 'nivel_origem' => 'autodeclarado', 'nivel_ingles' => 'intermediario']);
+        $this->actingAs($user);
+
+        // Sem teste concluído não há resultado para usar
+        $this->postJson('/nivelamento/usar-resultado');
+        $this->assertResponseCode(404);
+
+        foreach ([['B1', '2026-11-10 10:00:00'], ['C1', '2026-11-28 11:56:28']] as [$nivel, $quando]) {
+            $n = Nivelamento::create(['usuario_id' => $user->id, 'nivel_atual' => 'B1']);
+            $n->forceFill(['respostas' => [], 'nivel_resultado' => $nivel, 'concluido_em' => $quando])->save();
+        }
+
+        $this->postJson('/nivelamento/usar-resultado');
+        $this->assertResponseOk();
+        $this->assertSame('C1', $this->responseJson()['data']['nivel_cefr']);
+        $this->assertSame('teste', $this->responseJson()['data']['nivel_origem']);
+        $atualizado = $this->fetch('Users', $user->id);
+        $this->assertSame('avancado', $atualizado->nivel_ingles);
+        $this->assertStringStartsWith('2026-11-28', (string) $atualizado->nivel_atualizado_em);
     }
 
     public function test_flashcard_e_quiz_sem_dificuldade_usam_o_nivel_do_aluno(): void
