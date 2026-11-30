@@ -37,6 +37,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',
+    // O service worker (PWA) guardaria arquivos entre testes; a revisão offline é testada sem ele
+    serviceWorkers: 'block',
   },
 
   projects: [

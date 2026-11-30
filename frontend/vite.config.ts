@@ -34,9 +34,21 @@ const naoEncontradoParaArquivos = (): Plugin => {
   }
 }
 
+// Lista dos arquivos do build para o service worker (public/sw.js) guardar na instalação: com ela
+// o app abre sem conexão, inclusive telas ainda não visitadas
+const listaParaServiceWorker = (): Plugin => ({
+  name: 'beready-sw-precache',
+  apply: 'build',
+  generateBundle(_, bundle) {
+    const arquivos = Object.keys(bundle).filter((f) => f.startsWith('assets/') && !f.endsWith('.map'))
+    this.emitFile({ type: 'asset', fileName: 'sw-precache.json', source: JSON.stringify(arquivos) })
+  },
+})
+
 export default defineConfig({
   plugins: [
     naoEncontradoParaArquivos(),
+    listaParaServiceWorker(),
     vue({
       template: {
         compilerOptions: {

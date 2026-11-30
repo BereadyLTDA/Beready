@@ -4,6 +4,7 @@ import api, { getApiErrorMessage } from '@/core/services/api'
 import router from '@/router'
 import i18n, { setLocale, toAppLocale, toUserLanguage } from '@/locales'
 import { usePermissionStore } from '@/stores/permissionStore'
+import { limparRevisaoOffline } from '@/shared/offline/revisaoOffline'
 import type { ApiResponse, LoginResponseData, RefreshResponseData, User } from '@/core/types'
 
 export interface AuthResult {
@@ -58,6 +59,8 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const accessToken = ref<string | null>(null)
   const initialized = ref(false)
+  // Abriu sem conexão com uma sessão neste navegador: só a revisão offline de flashcards fica disponível
+  const modoOffline = ref(false)
 
   let initPromise: Promise<void> | null = null
   let refreshPromise: Promise<boolean> | null = null
@@ -87,6 +90,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   const clearSession = (): void => {
     marcarSessao(false)
+    limparRevisaoOffline()
     user.value = null
     accessToken.value = null
     userContextPromise = null
@@ -187,6 +191,9 @@ export const useAuthStore = defineStore('auth', () => {
             // Permissões e assinatura carregam em paralelo com a primeira tela (o menu e o
             // dashboard não dependem delas). Rotas com meta.permission aguardam waitUserContext().
             userContextPromise = loadUserContext().catch(() => undefined)
+          } else if (temMarcaSessao() && typeof navigator !== 'undefined' && navigator.onLine === false) {
+            // Sem conexão a sessão não é desfeita: ao voltar a rede, o app recarrega e renova
+            modoOffline.value = true
           } else {
             clearSession()
           }
@@ -250,6 +257,7 @@ export const useAuthStore = defineStore('auth', () => {
     user,
     accessToken,
     initialized,
+    modoOffline,
     isAuthenticated,
     isAdmin,
     setUser,

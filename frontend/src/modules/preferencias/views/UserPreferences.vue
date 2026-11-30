@@ -91,6 +91,12 @@
             :label="$t('preferencias.traducaoAutomatica')"
             :hint="$t('preferencias.traducaoAutomaticaHelper')"
           />
+          <BaseSwitch
+            v-model="form.erros_viram_flashcards"
+            class="user-preferences__erros"
+            :label="$t('erros.titulo')"
+            :hint="$t('erros.ajuda')"
+          />
         </div>
 
         <div class="user-preferences__group flex flex-col gap-2">
@@ -152,6 +158,9 @@
       </form>
     </BaseCard>
 
+    <!-- Notificações no navegador deste aparelho (Web Push): vale na hora, sem o botão Salvar -->
+    <NotificacoesNavegador v-if="!loading" class="user-preferences__push mt-6" />
+
     <!-- Tutoriais: as dicas de cada tela abrem sozinhas só na primeira visita; aqui voltam todas -->
     <BaseCard v-if="!loading" as="section" padding="lg" class="user-preferences__tutoriais mt-6" :title="$t('menuAjuda')">
       <p class="text-sm text-text-muted">{{ $t('tutorial.reverAjuda') }}</p>
@@ -167,6 +176,7 @@
 import { computed, onMounted, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePreferencias } from '../composables/usePreferencias'
+import NotificacoesNavegador from '../components/NotificacoesNavegador.vue'
 import { useAuthStore } from '@/stores/auth'
 import { SUPPORTED_LOCALES } from '@/locales'
 import { useAlert } from '@/shared/composables/useAlert'

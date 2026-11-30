@@ -8,6 +8,7 @@ import { flashcardService } from '../services/flashcardService'
 import { useI18n } from 'vue-i18n'
 import { getNivelLabelKey } from '@/shared/utils/nivelDificuldade'
 import type { Flashcard, NotaRevisao } from '@/core/types'
+import { ehErroDeRede, enfileirar, filaGuardada, guardarFila, semConexao } from '@/shared/offline/revisaoOffline'
 
 interface StudyCard {
   id: number
@@ -58,6 +59,9 @@ export function useFlashcardStudy() {
   const saving = ref(false)
   const isFlipped = ref(false)
   const showCompletionModal = ref(false)
+  // Revisão com a fila guardada no navegador (sem conexão); as avaliações vão quando a rede voltar
+  const usandoFilaGuardada = ref(false)
+  const offline = computed(() => isReview.value && (usandoFilaGuardada.value || semConexao.value))
   const stats = ref({
     hard: 0,
     good: 0,
@@ -132,9 +136,18 @@ export function useFlashcardStudy() {
 
     try {
       const { data } = await flashcardService.getDevidos()
-      flashcards.value = (data.data?.flashcards ?? []).map(toStudyCard)
+      const devidos = data.data?.flashcards ?? []
+      guardarFila(devidos)
+      usandoFilaGuardada.value = false
+      flashcards.value = devidos.map(toStudyCard)
       currentIndex.value = 0
     } catch (err) {
+      if (ehErroDeRede(err)) {
+        usandoFilaGuardada.value = true
+        flashcards.value = filaGuardada().map(toStudyCard)
+        currentIndex.value = 0
+        return
+      }
       error(getApiErrorMessage(err) || t('revisao.errorLoad'))
       router.push('/flashcards')
     } finally {
@@ -177,10 +190,18 @@ export function useFlashcardStudy() {
     // A avaliação precisa ser gravada para o agendamento; se falhar, o card fica para tentar de novo
     saving.value = true
     try {
+      // O navegador já sabe que está sem rede: nem tenta enviar
+      if (isReview.value && semConexao.value) throw Object.assign(new Error('offline'), { code: 'ERR_NETWORK' })
       await flashcardService.revisar(card.id, NOTAS[rating])
     } catch (err) {
-      error(getApiErrorMessage(err) || t('revisao.errorSave'))
-      return
+      if (isReview.value && ehErroDeRede(err)) {
+        // Sem conexão: guarda a avaliação e segue a revisão
+        enfileirar(card.id, NOTAS[rating])
+        usandoFilaGuardada.value = true
+      } else {
+        error(getApiErrorMessage(err) || t('revisao.errorSave'))
+        return
+      }
     } finally {
       saving.value = false
     }
@@ -265,6 +286,7 @@ export function useFlashcardStudy() {
     saving,
     isFlipped,
     isReview,
+    offline,
     reviewTotal,
     reviewPosition,
     remaining,

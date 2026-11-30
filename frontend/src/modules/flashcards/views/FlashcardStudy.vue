@@ -30,6 +30,9 @@
       </div>
     </PageHeader>
 
+    <!-- Sem conexão: a fila guardada neste navegador; as avaliações vão quando a rede voltar -->
+    <BaseAlert v-if="isReview && offline" variant="warning" class="fcard-study__offline mb-4" :message="$t('offline.aviso')" />
+
     <BaseSpinner v-if="loading" center size="lg" show-label :label="isReview ? $t('revisao.loading') : $t('flashcardStudy.loading')" />
 
     <EmptyState
@@ -157,6 +160,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import {
+  BaseAlert,
   BaseBadge,
   BaseButton,
   BotaoOuvir,
@@ -179,6 +183,7 @@ const {
   saving,
   isFlipped,
   isReview,
+  offline,
   reviewTotal,
   reviewPosition,
   remaining,

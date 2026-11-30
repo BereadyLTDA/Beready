@@ -259,6 +259,11 @@ router.beforeEach(async (to) => {
 
   const isAuthenticated = authStore.isAuthenticated
 
+  // Sem conexão (com sessão neste navegador): só a revisão de flashcards, com os cards guardados
+  if (authStore.modoOffline) {
+    return to.name === 'flashcard-review' ? true : { name: 'flashcard-review' }
+  }
+
   if (to.meta.requiresAuth && !isAuthenticated) {
     return '/login'
   }

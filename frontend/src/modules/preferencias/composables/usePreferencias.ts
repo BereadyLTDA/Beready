@@ -36,6 +36,7 @@ export function usePreferencias() {
     meta_diaria_minutos: 45,
     meta_diaria_cards: 10,
     sotaque: 'en-US' as Sotaque,
+    erros_viram_flashcards: true,
   })
 
   // Classes de tema são escritas só por useTheme.applyTheme (fonte única)
@@ -60,6 +61,7 @@ export function usePreferencias() {
         form.meta_diaria_minutos = data.meta_diaria_minutos || 45
         form.meta_diaria_cards = data.meta_diaria_cards || 10
         form.sotaque = isSotaque(data.sotaque) ? data.sotaque : 'en-US'
+        form.erros_viram_flashcards = data.erros_viram_flashcards ?? true
         definirSotaque(form.sotaque)
         aplicarPreferenciasGlobais()
       }
@@ -125,6 +127,7 @@ export function usePreferencias() {
         meta_diaria_minutos: form.meta_diaria_minutos,
         meta_diaria_cards: form.meta_diaria_cards,
         sotaque: form.sotaque,
+        erros_viram_flashcards: form.erros_viram_flashcards,
       }
 
       const response = await preferenciaService.save(data)

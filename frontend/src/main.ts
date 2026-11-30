@@ -4,6 +4,7 @@ import App from './App.vue'
 import router from './router'
 import i18n, { initLocale } from './locales'
 import { useAuthStore } from './stores/auth'
+import { iniciarPwa } from './shared/offline/sincronizar'
 
 // Design system: tokens + temas (claro/escuro/daltônico) e depois o Tailwind (reset base + utilitários)
 import './styles/tokens.css'
@@ -34,6 +35,7 @@ const initApp = async () => {
   // O idioma salvo é baixado junto com a reidratação da sessão (sem esperar um pelo outro)
   await Promise.all([useAuthStore().init(), initLocale()])
   app.mount('#app')
+  iniciarPwa()
 }
 
 initApp()
