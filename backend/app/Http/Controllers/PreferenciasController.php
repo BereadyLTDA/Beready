@@ -21,6 +21,7 @@ class PreferenciasController extends Controller
         'preferencia_dificuldade' => 'adaptativo',
         'meta_diaria_minutos' => 30,
         'sotaque' => 'en-US',
+        'tutoriais_vistos' => [],
     ];
 
     /** Sotaques oferecidos para ouvir as frases em inglês */
@@ -71,6 +72,38 @@ class PreferenciasController extends Controller
             return $this->jsonSuccess($preferencias->toArray(), 'Preferências salvas com sucesso');
         } catch (\Exception $e) {
             return $this->errorResponse($e, 'Erro ao salvar preferências');
+        }
+    }
+
+    // POST /preferencias/tutoriais  { tela } — marca o tutorial da tela como visto
+    public function marcarTutorial(Request $request): JsonResponse
+    {
+        $tela = $this->requestData($request)['tela'] ?? null;
+        if (! is_string($tela) || ! preg_match('/^[a-z][a-z0-9-]{0,39}$/', $tela)) {
+            return $this->jsonError('Tela inválida', 422, ['tela' => ['formato' => 'Use o nome da rota (ex.: dashboard)']]);
+        }
+
+        try {
+            $preferencias = PreferenciaUsuario::firstOrNew(['usuario_id' => $this->currentUserId()]);
+            $vistos = array_values(array_unique([...(array) ($preferencias->getAttribute('tutoriais_vistos') ?? []), $tela]));
+            // Teto de segurança: o app tem cerca de 25 telas com tutorial
+            $preferencias->forceFill(['tutoriais_vistos' => array_slice($vistos, -100)])->saveOrFail();
+
+            return $this->jsonSuccess(['tutoriais_vistos' => $preferencias->getAttribute('tutoriais_vistos')]);
+        } catch (\Exception $e) {
+            return $this->errorResponse($e, 'Erro ao salvar o tutorial');
+        }
+    }
+
+    // DELETE /preferencias/tutoriais — mostra os tutoriais de novo em todas as telas
+    public function reverTutoriais(): JsonResponse
+    {
+        try {
+            PreferenciaUsuario::where('usuario_id', $this->currentUserId())->update(['tutoriais_vistos' => '[]']);
+
+            return $this->jsonSuccess(['tutoriais_vistos' => []], 'Os tutoriais vão aparecer de novo');
+        } catch (\Exception $e) {
+            return $this->errorResponse($e, 'Erro ao reiniciar os tutoriais');
         }
     }
 }

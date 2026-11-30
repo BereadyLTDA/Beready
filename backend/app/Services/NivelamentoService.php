@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\NivelamentoBloqueadoException;
 use App\Exceptions\ValidationException;
+use App\Models\Certificado;
 use App\Models\Nivelamento;
 use App\Models\NivelamentoQuestao;
 use App\Models\NivelamentoTroca;
@@ -60,7 +61,10 @@ class NivelamentoService
     /** Quantos testes anteriores o resultado traz, para mostrar a evolução */
     private const HISTORICO = 10;
 
-    public function __construct(private NivelamentoHabilidadesService $habilidades) {}
+    public function __construct(
+        private NivelamentoHabilidadesService $habilidades,
+        private CertificadoService $certificados,
+    ) {}
 
     /**
      * Começa um teste, ou continua o que estiver em andamento (aí modo e habilidades são ignorados).
@@ -286,6 +290,8 @@ class NivelamentoService
             ] : null,
             'avaliacoes' => $this->avaliacoes($etapas),
             'fala_pulada' => ! empty($etapas['fala']['pulada']),
+            // Código do certificado deste teste (testes antigos recebem na migration)
+            'certificado' => Certificado::where('nivelamento_id', $ultimo->getKey())->value('codigo'),
             'concluido_em' => $ultimo->getAttribute('concluido_em')->toAtomString(),
             'pode_refazer_em' => $ultimo->getAttribute('concluido_em')->addDays($this->diasParaRefazer())->toAtomString(),
             // Do mais antigo para o mais recente, para mostrar a evolução
@@ -454,6 +460,9 @@ class NivelamentoService
             'nivel_atualizado_em' => now(),
             'nivel_ingles' => NivelCefr::paraNivelIngles($final),
         ]);
+
+        // Certificado do nível, com código de verificação público
+        $this->certificados->emitirNivelamento($nivelamento);
     }
 
     /**

@@ -43,6 +43,7 @@ class PreferenciaUsuario extends Model
             'som_ativo' => 'boolean',
             'traducao_automatica' => 'boolean',
             'meta_diaria_cards' => 'integer',
+            'tutoriais_vistos' => 'array',
             'criado_em' => 'datetime',
             'atualizado_em' => 'datetime',
         ];

@@ -2969,6 +2969,167 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Erro'
+  /certificados:
+    get:
+      operationId: certificadosIndex
+      summary: Certificados do aluno autenticado, do mais recente para o mais antigo
+      tags:
+        - Certificados
+      responses:
+        200:
+          description: Certificados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Certificado'
+        default:
+          description: 'Erro (4xx/5xx)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  '/certificados/verificar/{codigo}':
+    get:
+      operationId: certificadosVerificar
+      summary: 'Verificação pública de um certificado pelo código (sem login)'
+      tags:
+        - Certificados
+      security: []
+      parameters:
+        - name: codigo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Certificado válido
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Certificado'
+        default:
+          description: 'Erro (404 se o código não existe)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  /preferencias/tutoriais:
+    post:
+      operationId: preferenciasMarcarTutorial
+      summary: Marca o tutorial de uma tela como visto
+      tags:
+        - Preferencias
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tela
+              properties:
+                tela:
+                  type: string
+                  description: Nome da rota da tela (ex. dashboard)
+      responses:
+        200:
+          description: Tutoriais vistos
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required:
+                      - tutoriais_vistos
+                    properties:
+                      tutoriais_vistos:
+                        type: array
+                        items:
+                          type: string
+        default:
+          description: 'Erro (422 com tela inválida)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+    delete:
+      operationId: preferenciasReverTutoriais
+      summary: Mostra os tutoriais de novo em todas as telas
+      tags:
+        - Preferencias
+      responses:
+        200:
+          description: Lista zerada
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required:
+                      - tutoriais_vistos
+                    properties:
+                      tutoriais_vistos:
+                        type: array
+                        items:
+                          type: string
+        default:
+          description: 'Erro (4xx/5xx)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
   /dashboard/resumo:
     get:
       operationId: dashboardResumo
@@ -4627,6 +4788,44 @@ components:
         - rapido
         - moderado
         - completo
+    Certificado:
+      type: object
+      description: 'Certificado com código de verificação público; os dados ficam congelados na emissão'
+      required:
+        - codigo
+        - tipo
+        - nome
+        - nivel
+        - niveis
+        - emitido_em
+        - valido
+      properties:
+        codigo:
+          type: string
+          description: 'Formato BR-XXXX-XXXX'
+        tipo:
+          type: string
+          enum:
+            - nivelamento
+            - trilha
+        nome:
+          type: string
+        nivel:
+          $ref: '#/components/schemas/NivelCefr'
+        niveis:
+          type: object
+          description: Nível por habilidade no momento da emissão
+          additionalProperties:
+            type: string
+            nullable: true
+        modo:
+          type: string
+          nullable: true
+        emitido_em:
+          type: string
+          format: date-time
+        valido:
+          type: boolean
     NivelamentoHabilidade:
       type: string
       description: Habilidade opcional do nivelamento
@@ -4759,6 +4958,10 @@ components:
                 $ref: '#/components/schemas/NivelamentoAvaliacao'
         fala_pulada:
           type: boolean
+        certificado:
+          type: string
+          nullable: true
+          description: Código do certificado deste teste
         historico:
           type: array
           description: Testes concluídos (até 10), do mais antigo para o mais recente

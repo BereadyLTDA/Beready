@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Assinatura;
+use App\Models\Certificado;
 use App\Models\ConquistaUsuario;
 use App\Models\Flashcard;
 use App\Models\FraseSemelhante;
@@ -59,6 +60,7 @@ class DadosPessoaisService
             'conquistas' => ConquistaUsuario::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'nivelamentos' => Nivelamento::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             'nivelamento_trocas' => NivelamentoTroca::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
+            'certificados' => Certificado::where('usuario_id', $usuarioId)->orderBy('id')->get()->toArray(),
             // Sem payment_id e stripe_subscription_id: são identificadores internos do Stripe
             'assinaturas' => Assinatura::where('usuario_id', $usuarioId)->orderBy('id')->get()
                 ->map(fn (Assinatura $a) => collect($a->toArray())->except(['payment_id', 'stripe_subscription_id'])->all())

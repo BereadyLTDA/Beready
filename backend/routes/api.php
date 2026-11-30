@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminPermissionsController;
 use App\Http\Controllers\AdminPlanosController;
 use App\Http\Controllers\AdminRolesController;
 use App\Http\Controllers\AssinaturasController;
+use App\Http\Controllers\CertificadosController;
 use App\Http\Controllers\ConquistasController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FlashcardsController;
@@ -76,6 +77,9 @@ Route::post('/auth/social/exchange', [UsersController::class, 'socialExchange'])
 Route::post('/payments/webhook', [PaymentsController::class, 'webhook']);
 
 Route::get('/planos', [PlanosController::class, 'index']);
+
+// Verificação de certificado por qualquer pessoa (o código vai impresso no certificado)
+Route::get('/certificados/verificar/{codigo}', [CertificadosController::class, 'verificar'])->where('codigo', '[A-Za-z0-9-]{6,20}');
 
 // ------------------------------------------------------------------ autenticadas
 
@@ -171,6 +175,11 @@ Route::middleware('jwt')->group(function () use ($id, $uuid, $crud) {
     // Preferências, progresso e respostas
     Route::get('/preferencias/usuario/{usuarioId}', [PreferenciasController::class, 'getByUsuario'])->where('usuarioId', $id);
     Route::post('/preferencias', [PreferenciasController::class, 'save']);
+    // Tutoriais já vistos (o "?" de cada tela abre sozinho só na primeira visita)
+    Route::post('/preferencias/tutoriais', [PreferenciasController::class, 'marcarTutorial']);
+    Route::delete('/preferencias/tutoriais', [PreferenciasController::class, 'reverTutoriais']);
+
+    Route::get('/certificados', [CertificadosController::class, 'index']);
 
     Route::get('/progresso/historico', [ProgressoController::class, 'historico']);
     Route::get('/progresso/usuario/{usuarioId}', [ProgressoController::class, 'getByUsuario'])->where('usuarioId', $id);
