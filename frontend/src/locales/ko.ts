@@ -818,7 +818,7 @@ export default {
     progresso: '테스트 진행',
     posicao: '{total}문제 중 {atual}번째',
     introTitulo: '진행 방식',
-    introQuestoes: '문법, 어휘, 읽기 문제가 한 번에 하나씩 나옵니다.',
+    introQuestoes: '문법과 어휘 문제를 하나씩 풀고, 그다음 선택한 영역으로 넘어갑니다.',
     introAdaptativo: '맞히면 어려워지고 틀리면 쉬워지는 적응형 테스트입니다.',
     introResultado: '마지막에 레벨(A1~C2)을 받게 되며, 프로필에 입력한 레벨을 대신합니다.',
     comecar: '테스트 시작',

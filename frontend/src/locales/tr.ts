@@ -818,7 +818,7 @@ export default {
     progresso: 'Test ilerlemesi',
     posicao: 'Soru {atual} / {total}',
     introTitulo: 'Nasıl çalışır',
-    introQuestoes: 'Dil bilgisi, kelime ve okuma soruları, birer birer.',
+    introQuestoes: 'Dilbilgisi ve kelime soruları, birer birer; ardından seçtiğin beceriler.',
     introAdaptativo: 'Test uyum sağlar: doğru yanıtta zorlaşır, yanlışta kolaylaşır.',
     introResultado: 'Sonunda seviyeni (A1–C2) öğrenirsin; bu seviye profilinde belirttiğin seviyenin yerini alır.',
     comecar: 'Teste başla',

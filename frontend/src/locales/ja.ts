@@ -818,7 +818,7 @@ export default {
     progresso: 'テストの進み具合',
     posicao: '{total} 問中 {atual} 問目',
     introTitulo: 'しくみ',
-    introQuestoes: '文法・語彙・読解の問題が 1 問ずつ出題されます。',
+    introQuestoes: '文法と語彙の問題を 1 問ずつ。その後、選んだ技能に進みます。',
     introAdaptativo: '正解すると難しく、間違えるとやさしくなる適応型テストです。',
     introResultado: '最後にレベル（A1〜C2）が表示され、プロフィールで申告したレベルが置き換えられます。',
     comecar: 'テストを始める',

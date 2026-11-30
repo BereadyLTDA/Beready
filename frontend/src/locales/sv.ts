@@ -818,7 +818,7 @@ export default {
     progresso: 'Testets förlopp',
     posicao: 'Fråga {atual} av {total}',
     introTitulo: 'Så fungerar det',
-    introQuestoes: 'Frågor om grammatik, ordförråd och läsförståelse, en i taget.',
+    introQuestoes: 'Frågor om grammatik och ordförråd, en i taget; sedan de färdigheter du väljer.',
     introAdaptativo: 'Testet anpassar sig: svårare när du svarar rätt och lättare när du svarar fel.',
     introResultado: 'I slutet får du din nivå (A1 till C2), som ersätter nivån du angav i profilen.',
     comecar: 'Starta testet',

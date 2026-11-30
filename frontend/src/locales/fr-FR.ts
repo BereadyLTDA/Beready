@@ -818,7 +818,7 @@ export default {
     progresso: 'Avancement du test',
     posicao: 'Question {atual} sur {total}',
     introTitulo: 'Comment ça marche',
-    introQuestoes: 'Des questions de grammaire, de vocabulaire et de lecture, une à la fois.',
+    introQuestoes: 'Des questions de grammaire et de vocabulaire, une à la fois ; ensuite, les compétences que vous choisissez.',
     introAdaptativo: 'Le test s’adapte : il devient plus difficile quand vous réussissez et plus facile quand vous vous trompez.',
     introResultado: 'À la fin, vous obtenez votre niveau (A1 à C2), qui remplace le niveau indiqué dans votre profil.',
     comecar: 'Commencer le test',

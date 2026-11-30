@@ -818,7 +818,7 @@ export default {
     progresso: 'Progreso de la prueba',
     posicao: 'Pregunta {atual} de {total}',
     introTitulo: 'Cómo funciona',
-    introQuestoes: 'Preguntas de gramática, vocabulario y lectura, una por vez.',
+    introQuestoes: 'Preguntas de gramática y vocabulario, una por vez; después, las habilidades que elijas.',
     introAdaptativo: 'La prueba se adapta: se vuelve más difícil cuando aciertas y más fácil cuando fallas.',
     introResultado: 'Al final recibes tu nivel (A1 a C2), que sustituye al nivel que declaraste en tu perfil.',
     comecar: 'Empezar la prueba',

@@ -818,7 +818,7 @@ export default {
     progresso: 'Avanzamento del test',
     posicao: 'Domanda {atual} di {total}',
     introTitulo: 'Come funziona',
-    introQuestoes: 'Domande di grammatica, vocabolario e lettura, una alla volta.',
+    introQuestoes: 'Domande di grammatica e lessico, una alla volta; poi le abilità che scegli.',
     introAdaptativo: 'Il test si adatta: diventa più difficile quando rispondi bene e più facile quando sbagli.',
     introResultado: 'Alla fine ricevi il tuo livello (da A1 a C2), che sostituisce quello indicato nel profilo.',
     comecar: 'Inizia il test',

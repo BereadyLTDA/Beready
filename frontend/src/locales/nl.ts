@@ -818,7 +818,7 @@ export default {
     progresso: 'Voortgang van de test',
     posicao: 'Vraag {atual} van {total}',
     introTitulo: 'Zo werkt het',
-    introQuestoes: 'Vragen over grammatica, woordenschat en lezen, één voor één.',
+    introQuestoes: 'Vragen over grammatica en woordenschat, één voor één; daarna de vaardigheden die je kiest.',
     introAdaptativo: 'De test past zich aan: moeilijker als je het goed hebt en makkelijker als je het fout hebt.',
     introResultado: 'Aan het eind krijg je je niveau (A1 tot C2), dat het niveau in je profiel vervangt.',
     comecar: 'Test starten',

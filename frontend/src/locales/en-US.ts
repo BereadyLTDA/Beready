@@ -818,7 +818,7 @@ export default {
     progresso: 'Test progress',
     posicao: 'Question {atual} of {total}',
     introTitulo: 'How it works',
-    introQuestoes: 'Grammar, vocabulary and reading questions, one at a time.',
+    introQuestoes: 'Grammar and vocabulary questions, one at a time; then the skills you choose.',
     introAdaptativo: 'The test adapts: it gets harder when you get it right and easier when you get it wrong.',
     introResultado: 'At the end you get your level (A1 to C2), which replaces the level you stated in your profile.',
     comecar: 'Start the test',

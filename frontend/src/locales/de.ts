@@ -818,7 +818,7 @@ export default {
     progresso: 'Testfortschritt',
     posicao: 'Frage {atual} von {total}',
     introTitulo: 'So funktioniert es',
-    introQuestoes: 'Fragen zu Grammatik, Wortschatz und Leseverständnis, eine nach der anderen.',
+    introQuestoes: 'Fragen zu Grammatik und Wortschatz, eine nach der anderen; danach die Fähigkeiten, die du auswählst.',
     introAdaptativo: 'Der Test passt sich an: Er wird schwerer, wenn du richtig liegst, und leichter, wenn du falsch liegst.',
     introResultado: 'Am Ende erhältst du dein Niveau (A1 bis C2), das das im Profil angegebene Niveau ersetzt.',
     comecar: 'Test starten',
