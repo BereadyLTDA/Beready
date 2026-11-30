@@ -40,16 +40,20 @@
         <slot />
       </div>
       <!-- Tutorial da tela (abre sozinho na primeira visita; aqui, quando o aluno quiser) -->
+      <!-- Botão bem visível em todas as larguras: ícone grande na cor de destaque + "Como funciona".
+           secondary tem fundo e borda próprios, legível sobre o hero e sobre o fundo. -->
       <BaseButton
         v-if="tutorialDaTela"
-        variant="ghost"
-        size="sm"
-        icon="question-mark-circle"
-        class="ui-page-header__tutorial shrink-0 self-start"
-        :aria-label="t('tutorial.ui.abrir')"
+        variant="secondary"
+        class="ui-page-header__tutorial shrink-0 self-center"
         :title="t('tutorial.ui.abrir')"
         @click="tutorial.iniciar(tutorialDaTela)"
-      />
+      >
+        <span class="inline-flex items-center gap-2 text-base font-semibold">
+          <BaseIcon name="question-mark-circle" class="size-6 shrink-0 text-primary" />
+          {{ t('tutorial.ui.botao') }}
+        </span>
+      </BaseButton>
       <!-- < 480px: ações em largura total, dividindo a linha -->
       <div v-if="$slots.actions" class="ui-page-header__actions flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-auto">
         <slot name="actions" />

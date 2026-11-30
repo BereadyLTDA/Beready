@@ -43,11 +43,11 @@ test.describe('Tutorial de cada tela', () => {
     await open(page, '/dashboard')
     await page.waitForTimeout(1200)
     await expect(page.getByRole('dialog')).toHaveCount(0)
-    await page.getByRole('button', { name: t('tutorial.ui.abrir') }).click()
+    await page.getByRole('button', { name: t('tutorial.ui.botao') }).click()
     await expect(page.getByRole('dialog', { name: t('tutorial.telas.dashboard.1.titulo') })).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.getByRole('dialog')).toHaveCount(0)
-    await expect(page.getByRole('button', { name: t('tutorial.ui.abrir') })).toBeFocused()
+    await expect(page.getByRole('button', { name: t('tutorial.ui.botao') })).toBeFocused()
   })
 
   test('preferências mostram os tutoriais de novo', async ({ page, api }) => {

@@ -958,6 +958,7 @@ export default {
   tutorial: {
     ui: {
       abrir: 'この画面の使い方',
+      botao: '使い方',
       proximo: '次へ',
       anterior: '前へ',
       concluir: '完了',

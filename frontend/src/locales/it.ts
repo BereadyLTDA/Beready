@@ -958,6 +958,7 @@ export default {
   tutorial: {
     ui: {
       abrir: 'Come funziona questa schermata',
+      botao: 'Come funziona',
       proximo: 'Avanti',
       anterior: 'Indietro',
       concluir: 'Fine',

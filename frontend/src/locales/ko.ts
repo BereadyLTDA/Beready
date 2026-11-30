@@ -958,6 +958,7 @@ export default {
   tutorial: {
     ui: {
       abrir: '이 화면 사용법',
+      botao: '사용 방법',
       proximo: '다음',
       anterior: '이전',
       concluir: '완료',

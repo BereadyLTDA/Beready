@@ -136,10 +136,13 @@ onBeforeUnmount(() => {
 
 <style>
 /* Destaque do elemento explicado pelo passo atual */
+/* Anel duplo: claro por dentro e na cor de destaque por fora, visível sobre o fundo da página e
+   sobre o cabeçalho colorido, nos temas claro, escuro e daltônico */
 .tutorial-alvo {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 4px;
   border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 3px var(--color-surface),
+    0 0 0 6px var(--color-primary);
   scroll-margin: 6rem;
 }
 </style>
