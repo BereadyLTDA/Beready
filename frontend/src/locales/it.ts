@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'Come funziona questa schermata',
+      proximo: 'Avanti',
+      anterior: 'Indietro',
+      concluir: 'Fine',
+      pular: 'Salta il tutorial',
+      fechar: 'Chiudi il tutorial',
+      passo: 'Passo {atual} di {total}',
+    },
+    rever: 'Mostra di nuovo i tutorial',
+    reverAjuda: 'I suggerimenti di ogni schermata riappariranno alla prossima visita.',
+    revistos: 'Fatto: i suggerimenti riappariranno in ogni schermata.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'La tua dashboard',
+          texto: 'Qui trovi il riepilogo del tuo studio. In qualsiasi schermata, il pulsante "?" accanto al titolo mostra di nuovo questi suggerimenti.',
+        },
+        '2': {
+          titulo: 'Il tuo livello',
+          texto: 'Fai il test di livello così i contenuti seguono il tuo livello (da A1 a C2). Poi il tuo livello e i tuoi progressi appariranno qui.',
+        },
+        '3': {
+          titulo: 'Obiettivo del giorno',
+          texto: 'Quante carte hai ripassato oggi rispetto al tuo obiettivo. L\'obiettivo si imposta in Preferenze.',
+        },
+        '4': {
+          titulo: 'I tuoi numeri',
+          texto: 'Carte da ripassare oggi, risposte corrette, giorni di fila e tempo di studio. La carta del ripasso ti porta direttamente alla coda del giorno.',
+        },
+        '5': {
+          titulo: 'Scorciatoie',
+          texto: 'Tutte le aree di BeReady: flashcard, quiz, prompt con IA, pronuncia, traguardi e altro.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Le tue flashcard',
+          texto: 'Crea carte con fronte e retro. La ripetizione dilazionata decide quando ogni carta torna per il ripasso.',
+        },
+        '2': {
+          titulo: 'Ripasso del giorno',
+          texto: 'Qui ci sono le carte in scadenza oggi. Ripassare un po\' ogni giorno evita che si accumulino.',
+        },
+        '3': {
+          titulo: 'Le tue carte',
+          texto: 'Apri una carta per vederla, modificarla o ascoltarne la pronuncia, oppure studiale tutte di seguito.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Gira la carta',
+          texto: 'Pensa alla risposta e clicca sulla carta (o premi spazio) per vedere il retro.',
+        },
+        '2': {
+          titulo: 'Dicci com\'è andata',
+          texto: 'Dopo averla girata, indica se è stata difficile, buona o facile: questo decide quando la carta torna.',
+        },
+        '3': {
+          titulo: 'Avanzamento',
+          texto: 'Quante carte mancano in questa sessione. Il tempo di studio viene contato da solo.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Coda del giorno',
+          texto: 'Qui ci sono solo le carte in scadenza. Gira, rispondi e valuta ciascuna.',
+        },
+        '2': {
+          titulo: 'Dicci com\'è andata',
+          texto: 'Difficile torna presto; facile ci mette di più a tornare. Sii sincero perché il ripasso funzioni.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quiz',
+          texto: 'Crea quiz con domande a scelta multipla o da completare, oppure generane uno dalle tue flashcard.',
+        },
+        '2': {
+          titulo: 'Genera dalle flashcard',
+          texto: 'Scegli quante domande e il livello: il quiz viene creato con le tue carte.',
+        },
+        '3': {
+          titulo: 'Gioca',
+          texto: 'Ogni quiz si può studiare con le opzioni, scrivendo o ascoltando la domanda, in base alla modalità scelta alla creazione.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Dati del quiz',
+          texto: 'Titolo, livello e modalità di studio: opzioni, scrittura o audio.',
+        },
+        '2': {
+          titulo: 'Domande',
+          texto: 'Aggiungi domande a scelta multipla (segna quella giusta) o da completare (con la risposta attesa).',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Modifica il quiz',
+          texto: 'Cambia i dati, la modalità di studio e le domande. Tutto viene salvato in una volta con il pulsante Salva.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'Una domanda alla volta',
+          texto: 'Dopo aver risposto, la correzione appare subito, con la spiegazione quando c\'è.',
+        },
+        '2': {
+          titulo: 'Risultato',
+          texto: 'Alla fine vedi il punteggio e ripassi le domande sbagliate.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'Prompt con IA',
+          texto: 'Scrivi un testo e usa l\'IA per tradurlo, generare frasi simili o immagini.',
+        },
+        '2': {
+          titulo: 'Nuovo prompt',
+          texto: 'Inizia da qui. Il tuo piano stabilisce quanti prompt puoi creare.',
+        },
+        '3': {
+          titulo: 'I tuoi prompt',
+          texto: 'Apri un prompt per vedere le traduzioni e le frasi generate al tuo livello.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Il tuo prompt',
+          texto: 'Il testo originale e tutto ciò che l\'IA ha generato a partire da esso.',
+        },
+        '2': {
+          titulo: 'Traduzioni, frasi e immagini',
+          texto: 'Ogni sezione mostra ciò che è stato generato. Ascolta le frasi con il pulsante dell\'altoparlante.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'Una frase del tuo livello',
+          texto: 'Le frasi seguono il tuo livello di inglese.',
+        },
+        '2': {
+          titulo: 'Prima ascolta',
+          texto: 'Ascolta la pronuncia corretta alla velocità che preferisci. Accento e voce sono in Preferenze.',
+        },
+        '3': {
+          titulo: 'Parla',
+          texto: 'Tocca Parla e ripeti la frase. Il punteggio confronta parola per parola e quelle mancanti vengono evidenziate.',
+        },
+        '4': {
+          titulo: 'I tuoi progressi',
+          texto: 'Tentativi, media e miglior punteggio di pronuncia.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Durata del test',
+          texto: 'Rapido, medio o completo: più è lungo, più il risultato è preciso.',
+        },
+        '2': {
+          titulo: 'Abilità',
+          texto: 'Oltre a grammatica e lessico, includi lettura, scrittura e parlato per avere un livello per ogni abilità.',
+        },
+        '3': {
+          titulo: 'Durante il test',
+          texto: 'Usa "Non lo so" invece di tirare a indovinare, sostituisci le domande con problemi e torna indietro quando vuoi. Alla fine ricevi il certificato del tuo livello.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'I tuoi totali',
+          texto: 'Lessico, carte, quiz, tempo di studio e giorni di fila.',
+        },
+        '2': {
+          titulo: 'Grafici',
+          texto: 'Ripassi al giorno, risposte corrette, pronuncia e tempo a settimana. Ogni grafico ha una tabella con i dati.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Traguardi',
+          texto: 'Quanti traguardi hai già ottenuto.',
+        },
+        '2': {
+          titulo: 'Come ottenerli',
+          texto: 'Ogni traguardo mostra cosa manca. Vengono verificati automaticamente mentre studi.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Preferenze',
+          texto: 'Lingua, tema, modalità daltonici e accento si applicano subito; il resto viene salvato con il pulsante Salva.',
+        },
+        '2': {
+          titulo: 'Obiettivi',
+          texto: 'Imposta i minuti e le carte al giorno. La dashboard segue i tuoi progressi.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Il tuo profilo',
+          texto: 'I tuoi dati, il tuo livello di inglese e i tuoi certificati.',
+        },
+        '2': {
+          titulo: 'Livello di inglese',
+          texto: 'Il livello che hai dichiarato viene sostituito dal risultato del test di livello.',
+        },
+        '3': {
+          titulo: 'I tuoi dati',
+          texto: 'Esporta i tuoi dati o elimina l\'account quando vuoi (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Modifica profilo',
+          texto: 'Cambia nome, foto, telefono, lingua e livello dichiarato.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Tag',
+          texto: 'Organizza le flashcard per argomento con tag colorati.',
+        },
+        '2': {
+          titulo: 'I tuoi tag',
+          texto: 'Modifica nome e colore. I tag servono per filtrare e per generare quiz.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Piani',
+          texto: 'Confronta i limiti di ogni piano. Pagamento e disdetta sono gestiti da Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Aiuto',
+          texto: 'Cerca la tua domanda o sfoglia gli argomenti.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Amministrazione',
+          texto: 'Utenti, ruoli, piani, domande sostituite del test di livello e statistiche, ognuno nella propria scheda.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Aiuto',
+    subtitulo: 'Domande frequenti su BeReady',
+    busca: 'Cerca una domanda',
+    semResultado: 'Nessuna domanda trovata per "{termo}".',
+    naoAchou: 'Non hai trovato quello che cercavi? Usa il pulsante "?" accanto al titolo di ogni schermata per vedere come funziona.',
+    categorias: {
+      comecar: 'Primi passi',
+      estudo: 'Studio e ripasso',
+      ia: 'Intelligenza artificiale',
+      nivelamento: 'Test di livello e certificati',
+      conta: 'Account, piani e privacy',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'Che cos\'è BeReady?',
+        resposta: 'Una piattaforma per studiare inglese con flashcard, quiz, pronuncia e intelligenza artificiale, che si adatta al tuo livello (da A1 a C2).',
+      },
+      porOnde: {
+        pergunta: 'Da dove comincio?',
+        resposta: 'Fai il test di livello, crea qualche flashcard e ripassa un po\' ogni giorno. La dashboard ti mostra cosa fare oggi.',
+      },
+      tutorial: {
+        pergunta: 'Come rivedo i suggerimenti di ogni schermata?',
+        resposta: 'Clicca sul "?" accanto al titolo della schermata. In Preferenze puoi mostrare di nuovo tutti i tutorial.',
+      },
+      repeticao: {
+        pergunta: 'Come funziona il ripasso delle flashcard?',
+        resposta: 'Con la ripetizione dilazionata: quando segni una carta come facile, ci mette di più a tornare; quando sbagli, torna presto.',
+      },
+      meta: {
+        pergunta: 'Come cambio il mio obiettivo giornaliero?',
+        resposta: 'In Preferenze, scegli le carte e i minuti al giorno. La dashboard mostra i tuoi progressi.',
+      },
+      quizModo: {
+        pergunta: 'Posso studiare un quiz scrivendo o ascoltando?',
+        resposta: 'Sì. Quando crei o modifichi il quiz, scegli la modalità di studio: opzioni, scrittura o audio.',
+      },
+      pronuncia: {
+        pergunta: 'La pronuncia non funziona nel mio browser. Perché?',
+        resposta: 'Il riconoscimento vocale funziona in Chrome ed Edge, con il permesso del microfono. L\'ascolto delle frasi funziona in qualsiasi browser.',
+      },
+      tempo: {
+        pergunta: 'Come viene contato il tempo di studio?',
+        resposta: 'In base al tempo attivo in flashcard, quiz e pronuncia. Dopo 2 minuti senza attività sullo schermo, il conteggio si ferma.',
+      },
+      iaFaz: {
+        pergunta: 'Cosa fa l\'IA in BeReady?',
+        resposta: 'Traduce testi, genera frasi simili e immagini e valuta scrittura e parlato nel test di livello, sempre al tuo livello.',
+      },
+      iaLimite: {
+        pergunta: 'C\'è un limite di utilizzo dell\'IA?',
+        resposta: 'Dipende dal piano. I limiti sono indicati in Piani e nella schermata dei prompt.',
+      },
+      iaDados: {
+        pergunta: 'Cosa viene inviato all\'IA?',
+        resposta: 'Solo il testo del prompt o la risposta da valutare. I dettagli sono nell\'Informativa sulla privacy.',
+      },
+      comoFunciona: {
+        pergunta: 'Come funziona il test di livello?',
+        resposta: 'Si adatta alle tue risposte: sale di livello dopo 2 risposte corrette di fila e scende dopo 2 errori. Scegli tu la durata e le abilità (lettura, scrittura e parlato).',
+      },
+      naoSei: {
+        pergunta: 'Devo tirare a indovinare quando non so la risposta?',
+        resposta: 'No: usa "Non lo so", che rende il risultato più preciso. Puoi anche sostituire alcune domande.',
+      },
+      refazer: {
+        pergunta: 'Quando posso rifare il test?',
+        resposta: '30 giorni dopo l\'ultimo. Il nuovo risultato sostituisce il livello nel tuo profilo.',
+      },
+      certificado: {
+        pergunta: 'Come ottengo il certificato?',
+        resposta: 'Quando completi il test di livello, il certificato del tuo livello appare nel profilo. Puoi scaricarlo in PDF e condividere il link di verifica.',
+      },
+      verificar: {
+        pergunta: 'Come può qualcuno verificare che il certificato sia autentico?',
+        resposta: 'Con il link o il codice del certificato: la pagina di verifica mostra il nome, il livello e la data di emissione.',
+      },
+      plano: {
+        pergunta: 'Come cambio piano?',
+        resposta: 'In Piani. Pagamento e disdetta sono gestiti da Stripe.',
+      },
+      exportar: {
+        pergunta: 'Come scarico i miei dati?',
+        resposta: 'In Profilo, con "Esporta i miei dati", ricevi un file con tutto ciò che è salvato su di te.',
+      },
+      excluir: {
+        pergunta: 'Come elimino il mio account?',
+        resposta: 'In Profilo, con "Elimina account", confermando con la password. Viene cancellato tutto, compresi i certificati.',
+      },
+      idioma: {
+        pergunta: 'Come cambio la lingua dell\'app?',
+        resposta: 'In Preferenze. La modifica si applica subito.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Certificato',
+    meus: 'Certificati',
+    nenhum: 'Non hai ancora certificati. Completa il test di livello per ricevere il primo.',
+    tipos: {
+      nivelamento: 'Certificato di livello di inglese',
+      trilha: 'Certificato di completamento del livello',
+    },
+    atesta: 'Si certifica che',
+    nivelTexto: 'ha ottenuto il livello {nivel} ({nome}) di inglese nel test di livello di BeReady, secondo il Quadro comune europeo di riferimento per le lingue (CEFR).',
+    trilhaTexto: 'ha completato il livello {nivel} ({nome}) del percorso di studio dell\'inglese di BeReady.',
+    porHabilidade: 'Livello per abilità',
+    emitidoEm: 'Rilasciato il {data}',
+    codigo: 'Codice di verifica',
+    verificarEm: 'Verifica l\'autenticità su {url}',
+    valido: 'Certificato valido',
+    validoTexto: 'Questo certificato è stato rilasciato da BeReady a {nome} il {data}.',
+    invalido: 'Certificato non trovato',
+    invalidoTexto: 'Controlla il codice. I certificati degli account eliminati non esistono più.',
+    baixar: 'Scarica PDF',
+    copiarLink: 'Copia link di verifica',
+    linkCopiado: 'Link copiato.',
+    ver: 'Vedi certificato',
+    assinatura: 'BeReady, piattaforma per l\'apprendimento delle lingue',
+  },
+  menuAjuda: 'Aiuto',
   legal: {
     termos: 'Termini di utilizzo',
     privacidade: 'Informativa sulla privacy',

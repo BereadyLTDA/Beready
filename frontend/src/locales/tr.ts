@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'Bu ekran nasıl çalışır',
+      proximo: 'İleri',
+      anterior: 'Geri',
+      concluir: 'Bitir',
+      pular: 'Eğitimi atla',
+      fechar: 'Eğitimi kapat',
+      passo: 'Adım {atual}/{total}',
+    },
+    rever: 'Eğitimleri yeniden göster',
+    reverAjuda: 'Her ekranın ipuçları bir sonraki ziyaretinde yeniden görünür.',
+    revistos: 'Tamam: ipuçları her ekranda yeniden görünecek.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Panelin',
+          texto: 'Çalışmanın özeti burada. Her ekranda, başlığın yanındaki "?" düğmesi bu ipuçlarını yeniden gösterir.',
+        },
+        '2': {
+          titulo: 'Seviyen',
+          texto: 'İçeriğin seviyene (A1 ile C2 arası) uyması için seviye belirleme sınavına gir. Ardından seviyen ve gelişimin burada görünür.',
+        },
+        '3': {
+          titulo: 'Günlük hedef',
+          texto: 'Bugün hedefine göre kaç kart tekrar ettiğin. Hedef Tercihler bölümünden belirlenir.',
+        },
+        '4': {
+          titulo: 'Rakamların',
+          texto: 'Bugün tekrar edilecek kartlar, doğru cevaplar, art arda günler ve çalışma süresi. Tekrar kartı seni doğrudan günün kuyruğuna götürür.',
+        },
+        '5': {
+          titulo: 'Kısayollar',
+          texto: 'BeReady\'nin tüm bölümleri: flashcard\'lar, quiz\'ler, yapay zekâ ile prompt\'lar, telaffuz, başarımlar ve daha fazlası.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Flashcard\'ların',
+          texto: 'Ön ve arka yüzü olan kartlar oluştur. Aralıklı tekrar, her kartın ne zaman tekrara döneceğine karar verir.',
+        },
+        '2': {
+          titulo: 'Günün tekrarı',
+          texto: 'Bugün zamanı gelen kartlar burada. Her gün biraz tekrar etmek birikmeyi önler.',
+        },
+        '3': {
+          titulo: 'Kartların',
+          texto: 'Bir kartı görmek, düzenlemek veya telaffuzunu dinlemek için aç ya da hepsini sırayla çalış.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Kartı çevir',
+          texto: 'Cevabı düşün ve arka yüzü görmek için karta tıkla (veya boşluk tuşuna bas).',
+        },
+        '2': {
+          titulo: 'Nasıl geçti?',
+          texto: 'Çevirdikten sonra zor, iyi ya da kolay olduğunu işaretle: kartın ne zaman döneceğini bu belirler.',
+        },
+        '3': {
+          titulo: 'İlerleme',
+          texto: 'Bu oturumda kaç kart kaldığı. Çalışma süresi otomatik olarak sayılır.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Günün kuyruğu',
+          texto: 'Burada yalnızca zamanı gelen kartlar var. Her birini çevir, cevapla ve değerlendir.',
+        },
+        '2': {
+          titulo: 'Nasıl geçti?',
+          texto: 'Zor kısa sürede döner; kolay daha geç döner. Tekrarın işe yaraması için dürüst ol.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quiz\'ler',
+          texto: 'Çoktan seçmeli veya boşluk doldurmalı sorularla quiz oluştur ya da flashcard\'larından bir tane üret.',
+        },
+        '2': {
+          titulo: 'Flashcard\'lardan üret',
+          texto: 'Soru sayısını ve seviyeyi seç: quiz kartlarınla hazırlanır.',
+        },
+        '3': {
+          titulo: 'Oyna',
+          texto: 'Her quiz, oluştururken seçilen moda göre seçeneklerle, yazarak veya soruyu dinleyerek çalışılabilir.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Quiz bilgileri',
+          texto: 'Başlık, seviye ve çalışma modu: seçenekler, yazma veya ses.',
+        },
+        '2': {
+          titulo: 'Sorular',
+          texto: 'Çoktan seçmeli (doğru olanı işaretle) veya boşluk doldurmalı (beklenen cevapla) sorular ekle.',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Quiz\'i düzenle',
+          texto: 'Bilgileri, çalışma modunu ve soruları değiştir. Her şey Kaydet düğmesiyle tek seferde kaydedilir.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'Her seferinde bir soru',
+          texto: 'Cevap verdikten sonra düzeltme hemen görünür, varsa açıklamasıyla birlikte.',
+        },
+        '2': {
+          titulo: 'Sonuç',
+          texto: 'Sonunda puanını görür ve yanlış yaptığın soruları gözden geçirirsin.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'Yapay zekâ ile prompt\'lar',
+          texto: 'Bir metin yaz ve yapay zekâyı çeviri yapmak, benzer cümleler veya görseller üretmek için kullan.',
+        },
+        '2': {
+          titulo: 'Yeni prompt',
+          texto: 'Buradan başla. Kaç prompt oluşturabileceğini planın belirler.',
+        },
+        '3': {
+          titulo: 'Prompt\'ların',
+          texto: 'Çevirileri ve seviyende üretilen cümleleri görmek için bir prompt aç.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Prompt\'un',
+          texto: 'Orijinal metin ve yapay zekânın ondan ürettiği her şey.',
+        },
+        '2': {
+          titulo: 'Çeviriler, cümleler ve görseller',
+          texto: 'Her bölüm neyin üretildiğini gösterir. Cümleleri hoparlör düğmesiyle dinle.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'Seviyene uygun cümle',
+          texto: 'Cümleler İngilizce seviyene göre seçilir.',
+        },
+        '2': {
+          titulo: 'Önce dinle',
+          texto: 'Doğru telaffuzu istediğin hızda dinle. Aksan ve ses Tercihler bölümünde.',
+        },
+        '3': {
+          titulo: 'Konuş',
+          texto: 'Konuş\'a dokun ve cümleyi tekrarla. Puan kelime kelime karşılaştırır, eksik kalanlar vurgulanır.',
+        },
+        '4': {
+          titulo: 'Gelişimin',
+          texto: 'Denemeler, ortalama ve en iyi telaffuz puanı.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Sınav uzunluğu',
+          texto: 'Hızlı, orta veya tam: ne kadar uzun olursa sonuç o kadar kesin olur.',
+        },
+        '2': {
+          titulo: 'Beceriler',
+          texto: 'Dil bilgisi ve kelime bilgisinin yanı sıra her beceri için bir seviye almak üzere okuma, yazma ve konuşmayı da ekle.',
+        },
+        '3': {
+          titulo: 'Sınav sırasında',
+          texto: 'Tahmin etmek yerine "Bilmiyorum"u kullan, sorunlu soruları değiştir ve istediğin zaman geri dön. Sonunda seviyenin sertifikasını alırsın.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Toplamların',
+          texto: 'Kelime bilgisi, kartlar, quiz\'ler, çalışma süresi ve art arda günler.',
+        },
+        '2': {
+          titulo: 'Grafikler',
+          texto: 'Günlük tekrarlar, doğru cevaplar, telaffuz ve haftalık süre. Her grafiğin verileri içeren bir tablosu var.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Başarımlar',
+          texto: 'Şimdiye kadar kaç başarım kazandığın.',
+        },
+        '2': {
+          titulo: 'Nasıl kazanılır',
+          texto: 'Her başarım neyin eksik olduğunu gösterir. Sen çalışırken otomatik olarak kontrol edilir.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Tercihler',
+          texto: 'Dil, tema, renk körlüğü modu ve aksan hemen uygulanır; geri kalanı Kaydet düğmesiyle kaydedilir.',
+        },
+        '2': {
+          titulo: 'Hedefler',
+          texto: 'Günlük dakika ve kart sayısını belirle. Panel ilerlemeni takip eder.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Profilin',
+          texto: 'Bilgilerin, İngilizce seviyen ve sertifikaların.',
+        },
+        '2': {
+          titulo: 'İngilizce seviyesi',
+          texto: 'Beyan ettiğin seviye, seviye belirleme sınavının sonucuyla değiştirilir.',
+        },
+        '3': {
+          titulo: 'Verilerin',
+          texto: 'Verilerini dışa aktar veya hesabını istediğin zaman sil (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Profili düzenle',
+          texto: 'Adını, fotoğrafını, telefonunu, dilini ve beyan ettiğin seviyeyi değiştir.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Etiketler',
+          texto: 'Flashcard\'larını renkli etiketlerle konuya göre düzenle.',
+        },
+        '2': {
+          titulo: 'Etiketlerin',
+          texto: 'Adı ve rengi düzenle. Etiketler filtrelemek ve quiz üretmek için kullanılır.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Planlar',
+          texto: 'Her planın limitlerini karşılaştır. Ödeme ve iptal Stripe üzerinden yapılır.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Yardım',
+          texto: 'Sorunu ara veya konulara göz at.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Yönetim',
+          texto: 'Kullanıcılar, roller, planlar, seviye sınavında değiştirilen sorular ve istatistikler, her biri kendi sekmesinde.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Yardım',
+    subtitulo: 'BeReady hakkında sık sorulan sorular',
+    busca: 'Soru ara',
+    semResultado: '"{termo}" için soru bulunamadı.',
+    naoAchou: 'Aradığını bulamadın mı? Nasıl çalıştığını görmek için her ekranın başlığının yanındaki "?" düğmesini kullan.',
+    categorias: {
+      comecar: 'İlk adımlar',
+      estudo: 'Çalışma ve tekrar',
+      ia: 'Yapay zekâ',
+      nivelamento: 'Seviye belirleme ve sertifikalar',
+      conta: 'Hesap, planlar ve gizlilik',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'BeReady nedir?',
+        resposta: 'Flashcard\'lar, quiz\'ler, telaffuz ve yapay zekâ ile İngilizce çalışmak için seviyene (A1 ile C2 arası) uyum sağlayan bir platform.',
+      },
+      porOnde: {
+        pergunta: 'Nereden başlamalıyım?',
+        resposta: 'Seviye belirleme sınavına gir, birkaç flashcard oluştur ve her gün biraz tekrar et. Panel bugün ne yapman gerektiğini gösterir.',
+      },
+      tutorial: {
+        pergunta: 'Her ekranın ipuçlarını nasıl yeniden görürüm?',
+        resposta: 'Ekran başlığının yanındaki "?" işaretine tıkla. Tercihler bölümünden tüm eğitimleri yeniden gösterebilirsin.',
+      },
+      repeticao: {
+        pergunta: 'Flashcard tekrarı nasıl çalışır?',
+        resposta: 'Aralıklı tekrarla: bir kartı kolay olarak işaretlediğinde daha geç döner; yanlış yaptığında kısa sürede döner.',
+      },
+      meta: {
+        pergunta: 'Günlük hedefimi nasıl değiştiririm?',
+        resposta: 'Tercihler bölümünde günlük kart ve dakika sayısını seç. Panel ilerlemeni gösterir.',
+      },
+      quizModo: {
+        pergunta: 'Bir quiz\'i yazarak veya dinleyerek çalışabilir miyim?',
+        resposta: 'Evet. Quiz\'i oluştururken veya düzenlerken çalışma modunu seç: seçenekler, yazma veya ses.',
+      },
+      pronuncia: {
+        pergunta: 'Telaffuz tarayıcımda çalışmıyor. Neden?',
+        resposta: 'Ses tanıma, mikrofon izniyle Chrome ve Edge\'de çalışır. Cümleleri dinlemek her tarayıcıda çalışır.',
+      },
+      tempo: {
+        pergunta: 'Çalışma süresi nasıl sayılır?',
+        resposta: 'Flashcard\'lar, quiz\'ler ve telaffuzdaki aktif süreyle. Ekranda 2 dakika işlem yapılmazsa sayım durur.',
+      },
+      iaFaz: {
+        pergunta: 'Yapay zekâ BeReady\'de ne yapar?',
+        resposta: 'Metinleri çevirir, benzer cümleler ve görseller üretir, seviye belirleme sınavında yazma ve konuşmayı değerlendirir; her zaman senin seviyende.',
+      },
+      iaLimite: {
+        pergunta: 'Yapay zekâ kullanımında limit var mı?',
+        resposta: 'Plana bağlı. Limitler Planlar bölümünde ve prompt ekranında görünür.',
+      },
+      iaDados: {
+        pergunta: 'Yapay zekâya ne gönderilir?',
+        resposta: 'Yalnızca prompt metni veya değerlendirilecek cevap. Ayrıntılar Gizlilik Politikası\'nda.',
+      },
+      comoFunciona: {
+        pergunta: 'Seviye belirleme sınavı nasıl çalışır?',
+        resposta: 'Cevaplarına uyum sağlar: art arda 2 doğruda seviye yükselir, 2 yanlışta düşer. Uzunluğu ve becerileri (okuma, yazma ve konuşma) sen seçersin.',
+      },
+      naoSei: {
+        pergunta: 'Cevabı bilmediğimde tahmin etmeli miyim?',
+        resposta: 'Hayır: "Bilmiyorum"u kullan, bu sonucu daha kesin yapar. Bazı soruları değiştirebilirsin de.',
+      },
+      refazer: {
+        pergunta: 'Sınava ne zaman yeniden girebilirim?',
+        resposta: 'Sonuncusundan 30 gün sonra. Yeni sonuç profilindeki seviyenin yerini alır.',
+      },
+      certificado: {
+        pergunta: 'Sertifikayı nasıl alırım?',
+        resposta: 'Seviye belirleme sınavını tamamladığında seviyenin sertifikası profilinde görünür. PDF olarak indirebilir ve doğrulama bağlantısını paylaşabilirsin.',
+      },
+      verificar: {
+        pergunta: 'Biri sertifikanın gerçek olduğunu nasıl kontrol eder?',
+        resposta: 'Sertifikanın bağlantısı veya koduyla: doğrulama sayfası adı, seviyeyi ve düzenlenme tarihini gösterir.',
+      },
+      plano: {
+        pergunta: 'Planımı nasıl değiştiririm?',
+        resposta: 'Planlar bölümünden. Ödeme ve iptal Stripe üzerinden yapılır.',
+      },
+      exportar: {
+        pergunta: 'Verilerimi nasıl indiririm?',
+        resposta: 'Profil\'de, "Verilerimi dışa aktar" ile hakkında saklanan her şeyi içeren bir dosya alırsın.',
+      },
+      excluir: {
+        pergunta: 'Hesabımı nasıl silerim?',
+        resposta: 'Profil\'de, "Hesabı sil" ile şifreni girerek onaylarsın. Sertifikalar dahil her şey silinir.',
+      },
+      idioma: {
+        pergunta: 'Uygulamanın dilini nasıl değiştiririm?',
+        resposta: 'Tercihler bölümünden. Değişiklik hemen uygulanır.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Sertifika',
+    meus: 'Sertifikalar',
+    nenhum: 'Henüz sertifikan yok. İlkini almak için seviye belirleme sınavını tamamla.',
+    tipos: {
+      nivelamento: 'İngilizce seviye sertifikası',
+      trilha: 'Seviye tamamlama sertifikası',
+    },
+    atesta: 'İşbu belge ile onaylanır ki',
+    nivelTexto: 'BeReady seviye belirleme sınavında, Diller için Avrupa Ortak Başvuru Metni\'ne (CEFR) göre İngilizce {nivel} ({nome}) seviyesini elde etmiştir.',
+    trilhaTexto: 'BeReady İngilizce öğrenme yolunun {nivel} ({nome}) seviyesini tamamlamıştır.',
+    porHabilidade: 'Beceriye göre seviye',
+    emitidoEm: 'Düzenlenme tarihi: {data}',
+    codigo: 'Doğrulama kodu',
+    verificarEm: 'Gerçekliğini {url} adresinden doğrula',
+    valido: 'Geçerli sertifika',
+    validoTexto: 'Bu sertifika BeReady tarafından {data} tarihinde {nome} adına düzenlenmiştir.',
+    invalido: 'Sertifika bulunamadı',
+    invalidoTexto: 'Kodu kontrol et. Silinen hesapların sertifikaları artık mevcut değildir.',
+    baixar: 'PDF indir',
+    copiarLink: 'Doğrulama bağlantısını kopyala',
+    linkCopiado: 'Bağlantı kopyalandı.',
+    ver: 'Sertifikayı gör',
+    assinatura: 'BeReady, dil öğrenme platformu',
+  },
+  menuAjuda: 'Yardım',
   legal: {
     termos: 'Kullanım koşulları',
     privacidade: 'Gizlilik politikası',

@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'Hoe dit scherm werkt',
+      proximo: 'Volgende',
+      anterior: 'Vorige',
+      concluir: 'Klaar',
+      pular: 'Tutorial overslaan',
+      fechar: 'Tutorial sluiten',
+      passo: 'Stap {atual} van {total}',
+    },
+    rever: 'Tutorials opnieuw tonen',
+    reverAjuda: 'De tips van elk scherm verschijnen opnieuw bij je volgende bezoek.',
+    revistos: 'Klaar: de tips verschijnen weer op elk scherm.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Je dashboard',
+          texto: 'Hier zie je een overzicht van je studie. Op elk scherm toont de knop "?" naast de titel deze tips opnieuw.',
+        },
+        '2': {
+          titulo: 'Je niveau',
+          texto: 'Doe de niveautest zodat de inhoud bij je niveau past (A1 tot C2). Daarna verschijnen je niveau en je voortgang hier.',
+        },
+        '3': {
+          titulo: 'Dagdoel',
+          texto: 'Hoeveel kaarten je vandaag hebt herhaald ten opzichte van je doel. Je stelt het doel in bij Voorkeuren.',
+        },
+        '4': {
+          titulo: 'Je cijfers',
+          texto: 'Kaarten om vandaag te herhalen, goede antwoorden, dagen op rij en studietijd. De herhaalkaart brengt je direct naar de wachtrij van vandaag.',
+        },
+        '5': {
+          titulo: 'Snelkoppelingen',
+          texto: 'Alle onderdelen van BeReady: flashcards, quizzen, AI-prompts, uitspraak, prestaties en meer.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Je flashcards',
+          texto: 'Maak kaarten met een voor- en achterkant. Gespreide herhaling bepaalt wanneer elke kaart terugkomt om te herhalen.',
+        },
+        '2': {
+          titulo: 'Herhaling van vandaag',
+          texto: 'De kaarten die vandaag aan de beurt zijn, staan hier. Elke dag een beetje herhalen voorkomt een achterstand.',
+        },
+        '3': {
+          titulo: 'Je kaarten',
+          texto: 'Open een kaart om hem te bekijken, te bewerken of de uitspraak te beluisteren, of bestudeer ze allemaal achter elkaar.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Draai de kaart om',
+          texto: 'Bedenk het antwoord en klik op de kaart (of druk op spatie) om de achterkant te zien.',
+        },
+        '2': {
+          titulo: 'Hoe ging het?',
+          texto: 'Geef na het omdraaien aan of het moeilijk, goed of makkelijk was: dat bepaalt wanneer de kaart terugkomt.',
+        },
+        '3': {
+          titulo: 'Voortgang',
+          texto: 'Hoeveel kaarten er nog over zijn in deze sessie. De studietijd wordt automatisch bijgehouden.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Wachtrij van vandaag',
+          texto: 'Hier staan alleen de kaarten die aan de beurt zijn. Draai om, antwoord en beoordeel elke kaart.',
+        },
+        '2': {
+          titulo: 'Hoe ging het?',
+          texto: 'Moeilijk komt snel terug; makkelijk duurt langer. Wees eerlijk, dan werkt de herhaling.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quizzen',
+          texto: 'Maak quizzen met meerkeuzevragen of invulvragen, of genereer er een uit je flashcards.',
+        },
+        '2': {
+          titulo: 'Genereren uit flashcards',
+          texto: 'Kies hoeveel vragen en het niveau: de quiz wordt gemaakt met je kaarten.',
+        },
+        '3': {
+          titulo: 'Spelen',
+          texto: 'Elke quiz kun je oefenen met keuzes, door te typen of door de vraag te beluisteren, afhankelijk van de modus die je bij het maken koos.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Quizgegevens',
+          texto: 'Titel, niveau en studiemodus: keuzes, schrijven of audio.',
+        },
+        '2': {
+          titulo: 'Vragen',
+          texto: 'Voeg meerkeuzevragen toe (markeer het juiste antwoord) of invulvragen (met het verwachte antwoord).',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Quiz bewerken',
+          texto: 'Wijzig de gegevens, de studiemodus en de vragen. Alles wordt in één keer opgeslagen met de knop Opslaan.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'Eén vraag tegelijk',
+          texto: 'Na je antwoord zie je meteen de correctie, met uitleg als die er is.',
+        },
+        '2': {
+          titulo: 'Resultaat',
+          texto: 'Aan het eind zie je je score en bekijk je de vragen die je fout had.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'AI-prompts',
+          texto: 'Schrijf een tekst en gebruik AI om die te vertalen, vergelijkbare zinnen of afbeeldingen te genereren.',
+        },
+        '2': {
+          titulo: 'Nieuwe prompt',
+          texto: 'Begin hier. Je abonnement bepaalt hoeveel prompts je kunt maken.',
+        },
+        '3': {
+          titulo: 'Je prompts',
+          texto: 'Open een prompt om de vertalingen en de zinnen op jouw niveau te zien.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Je prompt',
+          texto: 'De originele tekst en alles wat de AI daaruit heeft gegenereerd.',
+        },
+        '2': {
+          titulo: 'Vertalingen, zinnen en afbeeldingen',
+          texto: 'Elk onderdeel toont wat er is gegenereerd. Beluister de zinnen met de luidsprekerknop.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'Een zin op jouw niveau',
+          texto: 'De zinnen passen bij je Engelse niveau.',
+        },
+        '2': {
+          titulo: 'Eerst luisteren',
+          texto: 'Luister naar de juiste uitspraak op de snelheid die je wilt. Accent en stem stel je in bij Voorkeuren.',
+        },
+        '3': {
+          titulo: 'Spreek',
+          texto: 'Tik op Spreken en herhaal de zin. De score vergelijkt woord voor woord, en ontbrekende woorden worden gemarkeerd.',
+        },
+        '4': {
+          titulo: 'Je voortgang',
+          texto: 'Pogingen, gemiddelde en beste uitspraakscore.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Lengte van de test',
+          texto: 'Snel, gemiddeld of volledig: hoe langer, hoe nauwkeuriger het resultaat.',
+        },
+        '2': {
+          titulo: 'Vaardigheden',
+          texto: 'Voeg naast grammatica en woordenschat ook lezen, schrijven en spreken toe voor een niveau per vaardigheid.',
+        },
+        '3': {
+          titulo: 'Tijdens de test',
+          texto: 'Gebruik "Weet ik niet" in plaats van te gokken, vervang vragen met een probleem en ga terug wanneer je wilt. Aan het eind krijg je het certificaat van je niveau.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Je totalen',
+          texto: 'Woordenschat, kaarten, quizzen, studietijd en dagen op rij.',
+        },
+        '2': {
+          titulo: 'Grafieken',
+          texto: 'Herhalingen per dag, goede antwoorden, uitspraak en tijd per week. Elke grafiek heeft een tabel met de gegevens.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Prestaties',
+          texto: 'Hoeveel prestaties je al hebt behaald.',
+        },
+        '2': {
+          titulo: 'Hoe je ze behaalt',
+          texto: 'Elke prestatie laat zien wat er nog ontbreekt. Ze worden automatisch gecontroleerd terwijl je studeert.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Voorkeuren',
+          texto: 'Taal, thema, kleurenblindmodus en accent gelden meteen; de rest wordt opgeslagen met de knop Opslaan.',
+        },
+        '2': {
+          titulo: 'Doelen',
+          texto: 'Stel de minuten en kaarten per dag in. Het dashboard volgt je voortgang.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Je profiel',
+          texto: 'Je gegevens, je Engelse niveau en je certificaten.',
+        },
+        '2': {
+          titulo: 'Engels niveau',
+          texto: 'Het niveau dat je hebt opgegeven, wordt vervangen door het resultaat van de niveautest.',
+        },
+        '3': {
+          titulo: 'Je gegevens',
+          texto: 'Exporteer je gegevens of verwijder je account wanneer je wilt (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Profiel bewerken',
+          texto: 'Wijzig je naam, foto, telefoon, taal en opgegeven niveau.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Tags',
+          texto: 'Orden je flashcards per onderwerp met gekleurde tags.',
+        },
+        '2': {
+          titulo: 'Je tags',
+          texto: 'Bewerk de naam en de kleur. Tags dienen om te filteren en om quizzen te genereren.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Abonnementen',
+          texto: 'Vergelijk de limieten van elk abonnement. Betaling en opzegging verlopen via Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Help',
+          texto: 'Zoek je vraag of blader door de onderwerpen.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Beheer',
+          texto: 'Gebruikers, rollen, abonnementen, vervangen niveautestvragen en statistieken, elk in een eigen tabblad.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Help',
+    subtitulo: 'Veelgestelde vragen over BeReady',
+    busca: 'Zoek een vraag',
+    semResultado: 'Geen vragen gevonden voor "{termo}".',
+    naoAchou: 'Niet gevonden wat je zocht? Gebruik de knop "?" naast de titel van elk scherm om te zien hoe het werkt.',
+    categorias: {
+      comecar: 'Aan de slag',
+      estudo: 'Studeren en herhalen',
+      ia: 'Kunstmatige intelligentie',
+      nivelamento: 'Niveautest en certificaten',
+      conta: 'Account, abonnementen en privacy',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'Wat is BeReady?',
+        resposta: 'Een platform om Engels te leren met flashcards, quizzen, uitspraak en kunstmatige intelligentie, dat zich aanpast aan je niveau (A1 tot C2).',
+      },
+      porOnde: {
+        pergunta: 'Waar begin ik?',
+        resposta: 'Doe de niveautest, maak een paar flashcards en herhaal elke dag een beetje. Het dashboard laat zien wat je vandaag moet doen.',
+      },
+      tutorial: {
+        pergunta: 'Hoe zie ik de tips van elk scherm opnieuw?',
+        resposta: 'Klik op de "?" naast de titel van het scherm. Bij Voorkeuren kun je alle tutorials opnieuw laten zien.',
+      },
+      repeticao: {
+        pergunta: 'Hoe werkt het herhalen van flashcards?',
+        resposta: 'Met gespreide herhaling: als je een kaart als makkelijk markeert, duurt het langer voor hij terugkomt; als je hem fout hebt, komt hij snel terug.',
+      },
+      meta: {
+        pergunta: 'Hoe wijzig ik mijn dagdoel?',
+        resposta: 'Kies bij Voorkeuren de kaarten en minuten per dag. Het dashboard toont je voortgang.',
+      },
+      quizModo: {
+        pergunta: 'Kan ik een quiz oefenen door te typen of te luisteren?',
+        resposta: 'Ja. Kies bij het maken of bewerken van de quiz de studiemodus: keuzes, schrijven of audio.',
+      },
+      pronuncia: {
+        pergunta: 'Uitspraak werkt niet in mijn browser. Waarom?',
+        resposta: 'Spraakherkenning werkt in Chrome en Edge, met toestemming voor de microfoon. Zinnen beluisteren werkt in elke browser.',
+      },
+      tempo: {
+        pergunta: 'Hoe wordt de studietijd geteld?',
+        resposta: 'Op basis van de actieve tijd bij flashcards, quizzen en uitspraak. Na 2 minuten zonder activiteit op het scherm stopt de telling.',
+      },
+      iaFaz: {
+        pergunta: 'Wat doet AI in BeReady?',
+        resposta: 'Het vertaalt teksten, genereert vergelijkbare zinnen en afbeeldingen en beoordeelt schrijven en spreken in de niveautest, altijd op jouw niveau.',
+      },
+      iaLimite: {
+        pergunta: 'Is er een limiet voor AI-gebruik?',
+        resposta: 'Dat hangt af van je abonnement. De limieten staan bij Abonnementen en op het promptsscherm.',
+      },
+      iaDados: {
+        pergunta: 'Wat wordt er naar de AI gestuurd?',
+        resposta: 'Alleen de tekst van de prompt of het antwoord dat beoordeeld wordt. De details staan in het Privacybeleid.',
+      },
+      comoFunciona: {
+        pergunta: 'Hoe werkt de niveautest?',
+        resposta: 'Hij past zich aan je antwoorden aan: na 2 goede antwoorden op rij gaat het niveau omhoog en na 2 fouten omlaag. Jij kiest de lengte en de vaardigheden (lezen, schrijven en spreken).',
+      },
+      naoSei: {
+        pergunta: 'Moet ik gokken als ik het antwoord niet weet?',
+        resposta: 'Nee: gebruik "Weet ik niet", dat maakt het resultaat nauwkeuriger. Je kunt ook een paar vragen vervangen.',
+      },
+      refazer: {
+        pergunta: 'Wanneer kan ik de test opnieuw doen?',
+        resposta: '30 dagen na de vorige. Het nieuwe resultaat vervangt het niveau in je profiel.',
+      },
+      certificado: {
+        pergunta: 'Hoe krijg ik het certificaat?',
+        resposta: 'Als je de niveautest afrondt, verschijnt het certificaat van je niveau in je profiel. Je kunt het als PDF downloaden en de verificatielink delen.',
+      },
+      verificar: {
+        pergunta: 'Hoe kan iemand controleren of het certificaat echt is?',
+        resposta: 'Via de link of de code van het certificaat: de verificatiepagina toont de naam, het niveau en de uitgiftedatum.',
+      },
+      plano: {
+        pergunta: 'Hoe wissel ik van abonnement?',
+        resposta: 'Bij Abonnementen. Betaling en opzegging verlopen via Stripe.',
+      },
+      exportar: {
+        pergunta: 'Hoe download ik mijn gegevens?',
+        resposta: 'Bij Profiel, via "Mijn gegevens exporteren", krijg je een bestand met alles wat over je is opgeslagen.',
+      },
+      excluir: {
+        pergunta: 'Hoe verwijder ik mijn account?',
+        resposta: 'Bij Profiel, via "Account verwijderen", door te bevestigen met je wachtwoord. Alles wordt gewist, ook de certificaten.',
+      },
+      idioma: {
+        pergunta: 'Hoe wijzig ik de taal van de app?',
+        resposta: 'Bij Voorkeuren. De wijziging geldt meteen.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Certificaat',
+    meus: 'Certificaten',
+    nenhum: 'Je hebt nog geen certificaten. Rond de niveautest af om je eerste te ontvangen.',
+    tipos: {
+      nivelamento: 'Certificaat Engels niveau',
+      trilha: 'Certificaat voltooiing niveau',
+    },
+    atesta: 'Hierbij verklaren wij dat',
+    nivelTexto: 'in de niveautest van BeReady Engels niveau {nivel} ({nome}) heeft behaald, volgens het Europees Referentiekader voor Talen (CEFR).',
+    trilhaTexto: 'niveau {nivel} ({nome}) van het Engelse leertraject van BeReady heeft voltooid.',
+    porHabilidade: 'Niveau per vaardigheid',
+    emitidoEm: 'Uitgegeven op {data}',
+    codigo: 'Verificatiecode',
+    verificarEm: 'Controleer de echtheid op {url}',
+    valido: 'Geldig certificaat',
+    validoTexto: 'Dit certificaat is door BeReady uitgegeven aan {nome} op {data}.',
+    invalido: 'Certificaat niet gevonden',
+    invalidoTexto: 'Controleer de code. Certificaten van verwijderde accounts bestaan niet meer.',
+    baixar: 'PDF downloaden',
+    copiarLink: 'Verificatielink kopiëren',
+    linkCopiado: 'Link gekopieerd.',
+    ver: 'Certificaat bekijken',
+    assinatura: 'BeReady, platform om talen te leren',
+  },
+  menuAjuda: 'Help',
   legal: {
     termos: 'Gebruiksvoorwaarden',
     privacidade: 'Privacybeleid',

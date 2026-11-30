@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'Jak działa ten ekran',
+      proximo: 'Dalej',
+      anterior: 'Wstecz',
+      concluir: 'Zakończ',
+      pular: 'Pomiń samouczek',
+      fechar: 'Zamknij samouczek',
+      passo: 'Krok {atual} z {total}',
+    },
+    rever: 'Pokaż samouczki ponownie',
+    reverAjuda: 'Wskazówki dla każdego ekranu pojawią się ponownie przy następnej wizycie.',
+    revistos: 'Gotowe: wskazówki znów pojawią się na każdym ekranie.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Twój pulpit',
+          texto: 'Tu znajdziesz podsumowanie swojej nauki. Na każdym ekranie przycisk „?” obok tytułu ponownie pokazuje te wskazówki.',
+        },
+        '2': {
+          titulo: 'Twój poziom',
+          texto: 'Zrób test poziomujący, aby treści pasowały do Twojego poziomu (od A1 do C2). Potem Twój poziom i postępy pojawią się tutaj.',
+        },
+        '3': {
+          titulo: 'Cel dnia',
+          texto: 'Ile fiszek powtórzyłeś dziś w porównaniu z celem. Cel ustawiasz w Preferencjach.',
+        },
+        '4': {
+          titulo: 'Twoje liczby',
+          texto: 'Fiszki do powtórki na dziś, poprawne odpowiedzi, dni z rzędu i czas nauki. Karta powtórki prowadzi prosto do dzisiejszej kolejki.',
+        },
+        '5': {
+          titulo: 'Skróty',
+          texto: 'Wszystkie sekcje BeReady: fiszki, quizy, prompty z AI, wymowa, osiągnięcia i więcej.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Twoje fiszki',
+          texto: 'Twórz fiszki z przodem i tyłem. Powtórki w odstępach decydują, kiedy każda fiszka wraca do powtórki.',
+        },
+        '2': {
+          titulo: 'Dzisiejsza powtórka',
+          texto: 'Tu są fiszki, które przypadają na dziś. Powtarzanie po trochu każdego dnia zapobiega zaległościom.',
+        },
+        '3': {
+          titulo: 'Twoje fiszki',
+          texto: 'Otwórz fiszkę, aby ją zobaczyć, edytować lub posłuchać wymowy, albo ucz się wszystkich po kolei.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Odwróć fiszkę',
+          texto: 'Pomyśl o odpowiedzi i kliknij fiszkę (lub naciśnij spację), aby zobaczyć tył.',
+        },
+        '2': {
+          titulo: 'Jak poszło?',
+          texto: 'Po odwróceniu zaznacz, czy było trudno, dobrze czy łatwo: to decyduje, kiedy fiszka wróci.',
+        },
+        '3': {
+          titulo: 'Postęp',
+          texto: 'Ile fiszek zostało w tej sesji. Czas nauki liczy się sam.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Dzisiejsza kolejka',
+          texto: 'Tu są tylko fiszki do powtórki. Odwróć, odpowiedz i oceń każdą z nich.',
+        },
+        '2': {
+          titulo: 'Jak poszło?',
+          texto: 'Trudne wraca szybko; łatwe wraca później. Bądź szczery, żeby powtórki działały.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quizy',
+          texto: 'Twórz quizy z pytaniami wielokrotnego wyboru lub do uzupełnienia albo wygeneruj quiz ze swoich fiszek.',
+        },
+        '2': {
+          titulo: 'Generuj z fiszek',
+          texto: 'Wybierz liczbę pytań i poziom: quiz powstanie z Twoich fiszek.',
+        },
+        '3': {
+          titulo: 'Graj',
+          texto: 'Każdy quiz można rozwiązywać z opcjami, pisząc lub słuchając pytania, zależnie od trybu wybranego przy tworzeniu.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Dane quizu',
+          texto: 'Tytuł, poziom i tryb nauki: opcje, pisanie lub audio.',
+        },
+        '2': {
+          titulo: 'Pytania',
+          texto: 'Dodaj pytania wielokrotnego wyboru (zaznacz poprawną odpowiedź) lub do uzupełnienia (z oczekiwaną odpowiedzią).',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Edytuj quiz',
+          texto: 'Zmień dane, tryb nauki i pytania. Wszystko zapisuje się naraz przyciskiem Zapisz.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'Jedno pytanie naraz',
+          texto: 'Po odpowiedzi od razu widzisz poprawkę, z wyjaśnieniem, jeśli jest.',
+        },
+        '2': {
+          titulo: 'Wynik',
+          texto: 'Na końcu widzisz swój wynik i przeglądasz pytania, na które odpowiedziałeś źle.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'Prompty z AI',
+          texto: 'Napisz tekst i użyj AI, aby go przetłumaczyć, wygenerować podobne zdania lub obrazy.',
+        },
+        '2': {
+          titulo: 'Nowy prompt',
+          texto: 'Zacznij tutaj. Twój plan określa, ile promptów możesz utworzyć.',
+        },
+        '3': {
+          titulo: 'Twoje prompty',
+          texto: 'Otwórz prompt, aby zobaczyć tłumaczenia i zdania wygenerowane na Twoim poziomie.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Twój prompt',
+          texto: 'Oryginalny tekst i wszystko, co AI na jego podstawie wygenerowała.',
+        },
+        '2': {
+          titulo: 'Tłumaczenia, zdania i obrazy',
+          texto: 'Każda sekcja pokazuje, co zostało wygenerowane. Posłuchaj zdań przyciskiem głośnika.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'Zdanie na Twoim poziomie',
+          texto: 'Zdania są dopasowane do Twojego poziomu angielskiego.',
+        },
+        '2': {
+          titulo: 'Najpierw posłuchaj',
+          texto: 'Posłuchaj poprawnej wymowy w wybranym tempie. Akcent i głos ustawisz w Preferencjach.',
+        },
+        '3': {
+          titulo: 'Mów',
+          texto: 'Dotknij Mów i powtórz zdanie. Ocena porównuje słowo po słowie, a brakujące słowa są wyróżnione.',
+        },
+        '4': {
+          titulo: 'Twoje postępy',
+          texto: 'Próby, średnia i najlepsza ocena wymowy.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Długość testu',
+          texto: 'Szybki, średni lub pełny: im dłuższy, tym dokładniejszy wynik.',
+        },
+        '2': {
+          titulo: 'Umiejętności',
+          texto: 'Oprócz gramatyki i słownictwa dodaj czytanie, pisanie i mówienie, aby otrzymać poziom dla każdej umiejętności.',
+        },
+        '3': {
+          titulo: 'W trakcie testu',
+          texto: 'Używaj „Nie wiem” zamiast zgadywać, wymieniaj pytania z problemami i wracaj, kiedy chcesz. Na końcu otrzymasz certyfikat swojego poziomu.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Twoje podsumowanie',
+          texto: 'Słownictwo, fiszki, quizy, czas nauki i dni z rzędu.',
+        },
+        '2': {
+          titulo: 'Wykresy',
+          texto: 'Powtórki dziennie, poprawne odpowiedzi, wymowa i czas tygodniowo. Każdy wykres ma tabelę z danymi.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Osiągnięcia',
+          texto: 'Ile osiągnięć już zdobyłeś.',
+        },
+        '2': {
+          titulo: 'Jak je zdobyć',
+          texto: 'Każde osiągnięcie pokazuje, czego brakuje. Są sprawdzane automatycznie podczas nauki.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Preferencje',
+          texto: 'Język, motyw, tryb dla daltonistów i akcent działają od razu; resztę zapisujesz przyciskiem Zapisz.',
+        },
+        '2': {
+          titulo: 'Cele',
+          texto: 'Ustaw minuty i fiszki na dzień. Pulpit śledzi Twoje postępy.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Twój profil',
+          texto: 'Twoje dane, Twój poziom angielskiego i Twoje certyfikaty.',
+        },
+        '2': {
+          titulo: 'Poziom angielskiego',
+          texto: 'Zadeklarowany przez Ciebie poziom zostaje zastąpiony wynikiem testu poziomującego.',
+        },
+        '3': {
+          titulo: 'Twoje dane',
+          texto: 'Eksportuj swoje dane lub usuń konto, kiedy chcesz (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Edytuj profil',
+          texto: 'Zmień imię, zdjęcie, telefon, język i zadeklarowany poziom.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Tagi',
+          texto: 'Porządkuj fiszki według tematów za pomocą kolorowych tagów.',
+        },
+        '2': {
+          titulo: 'Twoje tagi',
+          texto: 'Edytuj nazwę i kolor. Tagi służą do filtrowania i generowania quizów.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Plany',
+          texto: 'Porównaj limity każdego planu. Płatności i anulowanie obsługuje Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Pomoc',
+          texto: 'Wyszukaj swoje pytanie lub przeglądaj tematy.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Administracja',
+          texto: 'Użytkownicy, role, plany, wymienione pytania z testu poziomującego i statystyki, każde w osobnej karcie.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Pomoc',
+    subtitulo: 'Najczęstsze pytania o BeReady',
+    busca: 'Szukaj pytania',
+    semResultado: 'Nie znaleziono pytań dla „{termo}”.',
+    naoAchou: 'Nie znalazłeś tego, czego szukasz? Użyj przycisku „?” obok tytułu każdego ekranu, aby zobaczyć, jak działa.',
+    categorias: {
+      comecar: 'Pierwsze kroki',
+      estudo: 'Nauka i powtórki',
+      ia: 'Sztuczna inteligencja',
+      nivelamento: 'Test poziomujący i certyfikaty',
+      conta: 'Konto, plany i prywatność',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'Czym jest BeReady?',
+        resposta: 'Platformą do nauki angielskiego z fiszkami, quizami, wymową i sztuczną inteligencją, która dopasowuje się do Twojego poziomu (od A1 do C2).',
+      },
+      porOnde: {
+        pergunta: 'Od czego zacząć?',
+        resposta: 'Zrób test poziomujący, utwórz kilka fiszek i powtarzaj po trochu każdego dnia. Pulpit pokazuje, co zrobić dzisiaj.',
+      },
+      tutorial: {
+        pergunta: 'Jak ponownie zobaczyć wskazówki dla ekranu?',
+        resposta: 'Kliknij „?” obok tytułu ekranu. W Preferencjach możesz ponownie włączyć wszystkie samouczki.',
+      },
+      repeticao: {
+        pergunta: 'Jak działają powtórki fiszek?',
+        resposta: 'Dzięki powtórkom w odstępach: gdy oznaczysz fiszkę jako łatwą, wraca później; gdy się pomylisz, wraca szybko.',
+      },
+      meta: {
+        pergunta: 'Jak zmienić dzienny cel?',
+        resposta: 'W Preferencjach wybierz liczbę fiszek i minut dziennie. Pulpit pokazuje postępy.',
+      },
+      quizModo: {
+        pergunta: 'Czy mogę rozwiązywać quiz, pisząc lub słuchając?',
+        resposta: 'Tak. Podczas tworzenia lub edycji quizu wybierz tryb nauki: opcje, pisanie lub audio.',
+      },
+      pronuncia: {
+        pergunta: 'Wymowa nie działa w mojej przeglądarce. Dlaczego?',
+        resposta: 'Rozpoznawanie mowy działa w Chrome i Edge po udzieleniu dostępu do mikrofonu. Słuchanie zdań działa w każdej przeglądarce.',
+      },
+      tempo: {
+        pergunta: 'Jak liczony jest czas nauki?',
+        resposta: 'Na podstawie aktywnego czasu w fiszkach, quizach i wymowie. Po 2 minutach bez aktywności na ekranie liczenie się zatrzymuje.',
+      },
+      iaFaz: {
+        pergunta: 'Co robi AI w BeReady?',
+        resposta: 'Tłumaczy teksty, generuje podobne zdania i obrazy oraz ocenia pisanie i mówienie w teście poziomującym, zawsze na Twoim poziomie.',
+      },
+      iaLimite: {
+        pergunta: 'Czy jest limit korzystania z AI?',
+        resposta: 'To zależy od planu. Limity widać w Planach i na ekranie promptów.',
+      },
+      iaDados: {
+        pergunta: 'Co jest wysyłane do AI?',
+        resposta: 'Tylko tekst promptu lub odpowiedź, która ma zostać oceniona. Szczegóły znajdziesz w Polityce prywatności.',
+      },
+      comoFunciona: {
+        pergunta: 'Jak działa test poziomujący?',
+        resposta: 'Dostosowuje się do Twoich odpowiedzi: poziom rośnie po 2 poprawnych odpowiedziach z rzędu i spada po 2 błędach. Ty wybierasz długość i umiejętności (czytanie, pisanie i mówienie).',
+      },
+      naoSei: {
+        pergunta: 'Czy mam zgadywać, gdy nie znam odpowiedzi?',
+        resposta: 'Nie: użyj „Nie wiem”, dzięki temu wynik jest dokładniejszy. Możesz też wymienić kilka pytań.',
+      },
+      refazer: {
+        pergunta: 'Kiedy mogę powtórzyć test?',
+        resposta: '30 dni po ostatnim. Nowy wynik zastępuje poziom w Twoim profilu.',
+      },
+      certificado: {
+        pergunta: 'Jak zdobyć certyfikat?',
+        resposta: 'Po ukończeniu testu poziomującego certyfikat Twojego poziomu pojawi się w profilu. Możesz pobrać go jako PDF i udostępnić link weryfikacyjny.',
+      },
+      verificar: {
+        pergunta: 'Jak ktoś może sprawdzić, czy certyfikat jest prawdziwy?',
+        resposta: 'Za pomocą linku lub kodu certyfikatu: strona weryfikacji pokazuje imię i nazwisko, poziom oraz datę wydania.',
+      },
+      plano: {
+        pergunta: 'Jak zmienić plan?',
+        resposta: 'W Planach. Płatności i anulowanie obsługuje Stripe.',
+      },
+      exportar: {
+        pergunta: 'Jak pobrać moje dane?',
+        resposta: 'W Profilu, w „Eksportuj moje dane”, otrzymasz plik ze wszystkim, co jest o Tobie przechowywane.',
+      },
+      excluir: {
+        pergunta: 'Jak usunąć konto?',
+        resposta: 'W Profilu, w „Usuń konto”, potwierdzając hasłem. Wszystko zostanie usunięte, łącznie z certyfikatami.',
+      },
+      idioma: {
+        pergunta: 'Jak zmienić język aplikacji?',
+        resposta: 'W Preferencjach. Zmiana działa od razu.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Certyfikat',
+    meus: 'Certyfikaty',
+    nenhum: 'Nie masz jeszcze certyfikatów. Ukończ test poziomujący, aby otrzymać pierwszy.',
+    tipos: {
+      nivelamento: 'Certyfikat poziomu języka angielskiego',
+      trilha: 'Certyfikat ukończenia poziomu',
+    },
+    atesta: 'Niniejszym zaświadczamy, że',
+    nivelTexto: 'uzyskał(a) poziom {nivel} ({nome}) z języka angielskiego w teście poziomującym BeReady, zgodnie z Europejskim systemem opisu kształcenia językowego (CEFR).',
+    trilhaTexto: 'ukończył(a) poziom {nivel} ({nome}) ścieżki nauki angielskiego BeReady.',
+    porHabilidade: 'Poziom według umiejętności',
+    emitidoEm: 'Wydano {data}',
+    codigo: 'Kod weryfikacyjny',
+    verificarEm: 'Sprawdź autentyczność na {url}',
+    valido: 'Ważny certyfikat',
+    validoTexto: 'Ten certyfikat został wydany przez BeReady dla {nome} w dniu {data}.',
+    invalido: 'Nie znaleziono certyfikatu',
+    invalidoTexto: 'Sprawdź kod. Certyfikaty usuniętych kont przestają istnieć.',
+    baixar: 'Pobierz PDF',
+    copiarLink: 'Kopiuj link weryfikacyjny',
+    linkCopiado: 'Link skopiowany.',
+    ver: 'Zobacz certyfikat',
+    assinatura: 'BeReady, platforma do nauki języków',
+  },
+  menuAjuda: 'Pomoc',
   legal: {
     termos: 'Warunki korzystania',
     privacidade: 'Polityka prywatności',

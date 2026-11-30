@@ -25,6 +25,7 @@ export const menuItems: NavItem[] = [
   { name: 'common.tags', path: '/tags', icon: 'tag' },
   { name: 'common.progresso', path: '/progresso', icon: 'chart-bar' },
   { name: 'common.preferencias', path: '/preferencias', icon: 'cog' },
+  { name: 'menuAjuda', path: '/ajuda', icon: 'question-mark-circle' },
 ]
 
 // Item extra para role admin: abre o Painel Administrativo (as abas ficam dentro dele)

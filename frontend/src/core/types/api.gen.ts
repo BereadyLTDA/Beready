@@ -1069,6 +1069,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/certificados": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Certificados do aluno autenticado, do mais recente para o mais antigo */
+        get: operations["certificadosIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/certificados/verificar/{codigo}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verificação pública de um certificado pelo código (sem login) */
+        get: operations["certificadosVerificar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/preferencias/tutoriais": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marca o tutorial de uma tela como visto */
+        post: operations["preferenciasMarcarTutorial"];
+        /** Mostra os tutoriais de novo em todas as telas */
+        delete: operations["preferenciasReverTutoriais"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/dashboard/resumo": {
         parameters: {
             query?: never;
@@ -1706,6 +1758,23 @@ export interface components {
         NivelCefr: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
         /** @enum {string} */
         NivelamentoModo: "rapido" | "moderado" | "completo";
+        /** @description Certificado com código de verificação público; os dados ficam congelados na emissão */
+        Certificado: {
+            /** @description Formato BR-XXXX-XXXX */
+            codigo: string;
+            /** @enum {string} */
+            tipo: "nivelamento" | "trilha";
+            nome: string;
+            nivel: components["schemas"]["NivelCefr"];
+            /** @description Nível por habilidade no momento da emissão */
+            niveis: {
+                [key: string]: string | null;
+            };
+            modo?: string | null;
+            /** Format: date-time */
+            emitido_em: string;
+            valido: boolean;
+        };
         /**
          * @description Habilidade opcional do nivelamento
          * @enum {string}
@@ -1752,6 +1821,8 @@ export interface components {
                 fala: components["schemas"]["NivelamentoAvaliacao"][];
             };
             fala_pulada: boolean;
+            /** @description Código do certificado deste teste */
+            certificado?: string | null;
             /** @description Testes concluídos (até 10), do mais antigo para o mais recente */
             historico: {
                 nivel: components["schemas"]["NivelCefr"];
@@ -5384,6 +5455,155 @@ export interface operations {
                         message: string;
                         /** @description Formato ainda não descrito */
                         data?: unknown;
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    certificadosIndex: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Certificados */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: components["schemas"]["Certificado"][];
+                    };
+                };
+            };
+            /** @description Erro (4xx/5xx) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    certificadosVerificar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                codigo: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Certificado válido */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: components["schemas"]["Certificado"];
+                    };
+                };
+            };
+            /** @description Erro (404 se o código não existe) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    preferenciasMarcarTutorial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Nome da rota da tela (ex. dashboard) */
+                    tela: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Tutoriais vistos */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: {
+                            tutoriais_vistos: string[];
+                        };
+                    };
+                };
+            };
+            /** @description Erro (422 com tela inválida) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    preferenciasReverTutoriais: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Lista zerada */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: true;
+                        message: string;
+                        data: {
+                            tutoriais_vistos: string[];
+                        };
                     };
                 };
             };

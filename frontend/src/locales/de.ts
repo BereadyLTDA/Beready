@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'So funktioniert dieser Bildschirm',
+      proximo: 'Weiter',
+      anterior: 'Zurück',
+      concluir: 'Fertig',
+      pular: 'Tutorial überspringen',
+      fechar: 'Tutorial schließen',
+      passo: 'Schritt {atual} von {total}',
+    },
+    rever: 'Tutorials erneut anzeigen',
+    reverAjuda: 'Die Tipps für jeden Bildschirm erscheinen beim nächsten Besuch wieder.',
+    revistos: 'Erledigt: Die Tipps erscheinen auf jedem Bildschirm wieder.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Dein Dashboard',
+          texto: 'Hier siehst du die Zusammenfassung deines Lernens. Auf jedem Bildschirm zeigt der Button „?“ neben dem Titel diese Tipps erneut an.',
+        },
+        '2': {
+          titulo: 'Dein Niveau',
+          texto: 'Mach den Einstufungstest, damit die Inhalte zu deinem Niveau (A1 bis C2) passen. Danach erscheinen dein Niveau und dein Fortschritt hier.',
+        },
+        '3': {
+          titulo: 'Tagesziel',
+          texto: 'Wie viele Karten du heute im Verhältnis zu deinem Ziel wiederholt hast. Das Ziel legst du in Einstellungen fest.',
+        },
+        '4': {
+          titulo: 'Deine Zahlen',
+          texto: 'Heute fällige Karten, richtige Antworten, Tage in Folge und Lernzeit. Die Wiederholungskarte führt dich direkt zur heutigen Warteschlange.',
+        },
+        '5': {
+          titulo: 'Schnellzugriffe',
+          texto: 'Alle Bereiche von BeReady: Flashcards, Quizze, KI-Prompts, Aussprache, Erfolge und mehr.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Deine Flashcards',
+          texto: 'Erstelle Karten mit Vorder- und Rückseite. Die verteilte Wiederholung entscheidet, wann jede Karte wieder zur Wiederholung kommt.',
+        },
+        '2': {
+          titulo: 'Heutige Wiederholung',
+          texto: 'Hier sind die Karten, die heute fällig sind. Wenn du jeden Tag ein bisschen wiederholst, sammelt sich nichts an.',
+        },
+        '3': {
+          titulo: 'Deine Karten',
+          texto: 'Öffne eine Karte, um sie anzusehen, zu bearbeiten oder die Aussprache anzuhören, oder lerne alle nacheinander.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Dreh die Karte um',
+          texto: 'Überleg dir die Antwort und klick auf die Karte (oder drück die Leertaste), um die Rückseite zu sehen.',
+        },
+        '2': {
+          titulo: 'Wie lief es?',
+          texto: 'Markiere nach dem Umdrehen, ob es schwer, gut oder leicht war: Das bestimmt, wann die Karte wiederkommt.',
+        },
+        '3': {
+          titulo: 'Fortschritt',
+          texto: 'Wie viele Karten in dieser Sitzung noch übrig sind. Die Lernzeit wird automatisch gezählt.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Heutige Warteschlange',
+          texto: 'Hier sind nur die fälligen Karten. Dreh jede um, antworte und bewerte sie.',
+        },
+        '2': {
+          titulo: 'Wie lief es?',
+          texto: 'Schwer kommt bald wieder; leicht dauert länger. Sei ehrlich, damit die Wiederholung funktioniert.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quizze',
+          texto: 'Erstelle Quizze mit Multiple-Choice- oder Lückentextfragen oder generiere eines aus deinen Flashcards.',
+        },
+        '2': {
+          titulo: 'Aus Flashcards generieren',
+          texto: 'Wähle die Anzahl der Fragen und das Niveau: Das Quiz wird aus deinen Karten erstellt.',
+        },
+        '3': {
+          titulo: 'Spielen',
+          texto: 'Jedes Quiz kann mit Antwortoptionen, schriftlich oder durch Anhören der Frage gelernt werden, je nach dem beim Erstellen gewählten Modus.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Quiz-Daten',
+          texto: 'Titel, Niveau und Lernmodus: Optionen, Schreiben oder Audio.',
+        },
+        '2': {
+          titulo: 'Fragen',
+          texto: 'Füge Multiple-Choice-Fragen (markiere die richtige) oder Lückentextfragen (mit der erwarteten Antwort) hinzu.',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Quiz bearbeiten',
+          texto: 'Ändere die Daten, den Lernmodus und die Fragen. Alles wird auf einmal mit dem Button Speichern gespeichert.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'Eine Frage nach der anderen',
+          texto: 'Nach deiner Antwort erscheint sofort die Korrektur, mit Erklärung, wenn es eine gibt.',
+        },
+        '2': {
+          titulo: 'Ergebnis',
+          texto: 'Am Ende siehst du deine Punktzahl und gehst die falsch beantworteten Fragen durch.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'KI-Prompts',
+          texto: 'Schreib einen Text und nutze die KI, um ihn zu übersetzen, ähnliche Sätze oder Bilder zu generieren.',
+        },
+        '2': {
+          titulo: 'Neuer Prompt',
+          texto: 'Fang hier an. Dein Tarif legt fest, wie viele Prompts du erstellen kannst.',
+        },
+        '3': {
+          titulo: 'Deine Prompts',
+          texto: 'Öffne einen Prompt, um die Übersetzungen und die auf deinem Niveau generierten Sätze zu sehen.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Dein Prompt',
+          texto: 'Der Originaltext und alles, was die KI daraus generiert hat.',
+        },
+        '2': {
+          titulo: 'Übersetzungen, Sätze und Bilder',
+          texto: 'Jeder Bereich zeigt, was generiert wurde. Hör dir die Sätze mit dem Lautsprecher-Button an.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'Ein Satz für dein Niveau',
+          texto: 'Die Sätze passen zu deinem Englischniveau.',
+        },
+        '2': {
+          titulo: 'Erst zuhören',
+          texto: 'Hör dir die richtige Aussprache in deinem Wunschtempo an. Akzent und Stimme findest du in Einstellungen.',
+        },
+        '3': {
+          titulo: 'Sprich',
+          texto: 'Tippe auf Sprechen und wiederhole den Satz. Die Bewertung vergleicht Wort für Wort, fehlende Wörter werden hervorgehoben.',
+        },
+        '4': {
+          titulo: 'Dein Fortschritt',
+          texto: 'Versuche, Durchschnitt und beste Aussprachebewertung.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Testlänge',
+          texto: 'Kurz, mittel oder vollständig: Je länger, desto genauer das Ergebnis.',
+        },
+        '2': {
+          titulo: 'Fertigkeiten',
+          texto: 'Nimm neben Grammatik und Wortschatz auch Lesen, Schreiben und Sprechen dazu, um ein Niveau pro Fertigkeit zu erhalten.',
+        },
+        '3': {
+          titulo: 'Während des Tests',
+          texto: 'Nutze „Weiß ich nicht“, statt zu raten, tausche fehlerhafte Fragen aus und geh zurück, wann du willst. Am Ende erhältst du das Zertifikat für dein Niveau.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Deine Summen',
+          texto: 'Wortschatz, Karten, Quizze, Lernzeit und Tage in Folge.',
+        },
+        '2': {
+          titulo: 'Diagramme',
+          texto: 'Wiederholungen pro Tag, richtige Antworten, Aussprache und Zeit pro Woche. Jedes Diagramm hat eine Tabelle mit den Daten.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Erfolge',
+          texto: 'Wie viele Erfolge du schon freigeschaltet hast.',
+        },
+        '2': {
+          titulo: 'So schaltest du sie frei',
+          texto: 'Jeder Erfolg zeigt, was noch fehlt. Sie werden automatisch geprüft, während du lernst.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Einstellungen',
+          texto: 'Sprache, Design, Farbenblind-Modus und Akzent gelten sofort; der Rest wird mit dem Button Speichern gespeichert.',
+        },
+        '2': {
+          titulo: 'Ziele',
+          texto: 'Lege Minuten und Karten pro Tag fest. Das Dashboard verfolgt deinen Fortschritt.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Dein Profil',
+          texto: 'Deine Daten, dein Englischniveau und deine Zertifikate.',
+        },
+        '2': {
+          titulo: 'Englischniveau',
+          texto: 'Das von dir angegebene Niveau wird durch das Ergebnis des Einstufungstests ersetzt.',
+        },
+        '3': {
+          titulo: 'Deine Daten',
+          texto: 'Exportiere deine Daten oder lösche dein Konto, wann du willst (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Profil bearbeiten',
+          texto: 'Ändere Name, Foto, Telefon, Sprache und angegebenes Niveau.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Tags',
+          texto: 'Ordne deine Flashcards mit farbigen Tags nach Themen.',
+        },
+        '2': {
+          titulo: 'Deine Tags',
+          texto: 'Bearbeite Name und Farbe. Tags dienen zum Filtern und zum Generieren von Quizzen.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Tarife',
+          texto: 'Vergleiche die Limits der einzelnen Tarife. Zahlung und Kündigung laufen über Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Hilfe',
+          texto: 'Such nach deiner Frage oder stöbere in den Themen.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Verwaltung',
+          texto: 'Benutzer, Rollen, Tarife, ausgetauschte Einstufungsfragen und Statistiken, jeweils in einem eigenen Tab.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Hilfe',
+    subtitulo: 'Häufige Fragen zu BeReady',
+    busca: 'Frage suchen',
+    semResultado: 'Keine Fragen zu „{termo}“ gefunden.',
+    naoAchou: 'Nicht gefunden, was du gesucht hast? Nutze den Button „?“ neben dem Titel jedes Bildschirms, um zu sehen, wie er funktioniert.',
+    categorias: {
+      comecar: 'Erste Schritte',
+      estudo: 'Lernen und Wiederholen',
+      ia: 'Künstliche Intelligenz',
+      nivelamento: 'Einstufung und Zertifikate',
+      conta: 'Konto, Tarife und Datenschutz',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'Was ist BeReady?',
+        resposta: 'Eine Plattform zum Englischlernen mit Flashcards, Quizzen, Aussprache und künstlicher Intelligenz, die sich an dein Niveau (A1 bis C2) anpasst.',
+      },
+      porOnde: {
+        pergunta: 'Wo fange ich an?',
+        resposta: 'Mach den Einstufungstest, erstelle ein paar Flashcards und wiederhole jeden Tag ein bisschen. Das Dashboard zeigt dir, was heute ansteht.',
+      },
+      tutorial: {
+        pergunta: 'Wie sehe ich die Tipps eines Bildschirms erneut?',
+        resposta: 'Klick auf das „?“ neben dem Titel des Bildschirms. In Einstellungen kannst du alle Tutorials erneut anzeigen lassen.',
+      },
+      repeticao: {
+        pergunta: 'Wie funktioniert die Wiederholung der Flashcards?',
+        resposta: 'Mit verteilter Wiederholung: Wenn du eine Karte als leicht markierst, dauert es länger, bis sie wiederkommt; wenn du falsch liegst, kommt sie bald wieder.',
+      },
+      meta: {
+        pergunta: 'Wie ändere ich mein Tagesziel?',
+        resposta: 'Wähle in Einstellungen die Karten und Minuten pro Tag. Das Dashboard zeigt deinen Fortschritt.',
+      },
+      quizModo: {
+        pergunta: 'Kann ich ein Quiz schriftlich oder per Hören lernen?',
+        resposta: 'Ja. Wähle beim Erstellen oder Bearbeiten des Quiz den Lernmodus: Optionen, Schreiben oder Audio.',
+      },
+      pronuncia: {
+        pergunta: 'Die Aussprache funktioniert in meinem Browser nicht. Warum?',
+        resposta: 'Die Spracherkennung funktioniert in Chrome und Edge, wenn der Mikrofonzugriff erlaubt ist. Das Anhören der Sätze funktioniert in jedem Browser.',
+      },
+      tempo: {
+        pergunta: 'Wie wird die Lernzeit gezählt?',
+        resposta: 'Über die aktive Zeit bei Flashcards, Quizzen und Aussprache. Nach 2 Minuten ohne Aktivität auf dem Bildschirm stoppt die Zählung.',
+      },
+      iaFaz: {
+        pergunta: 'Was macht die KI in BeReady?',
+        resposta: 'Sie übersetzt Texte, generiert ähnliche Sätze und Bilder und bewertet Schreiben und Sprechen im Einstufungstest, immer auf deinem Niveau.',
+      },
+      iaLimite: {
+        pergunta: 'Gibt es ein Limit für die KI-Nutzung?',
+        resposta: 'Das hängt vom Tarif ab. Die Limits stehen unter Tarife und auf dem Prompts-Bildschirm.',
+      },
+      iaDados: {
+        pergunta: 'Was wird an die KI gesendet?',
+        resposta: 'Nur der Text des Prompts oder die zu bewertende Antwort. Details findest du in der Datenschutzerklärung.',
+      },
+      comoFunciona: {
+        pergunta: 'Wie funktioniert der Einstufungstest?',
+        resposta: 'Er passt sich deinen Antworten an: Nach 2 richtigen Antworten in Folge steigt das Niveau, nach 2 falschen sinkt es. Du wählst die Länge und die Fertigkeiten (Lesen, Schreiben und Sprechen).',
+      },
+      naoSei: {
+        pergunta: 'Soll ich raten, wenn ich die Antwort nicht weiß?',
+        resposta: 'Nein: Nutze „Weiß ich nicht“, das macht das Ergebnis genauer. Du kannst auch einige Fragen austauschen.',
+      },
+      refazer: {
+        pergunta: 'Wann kann ich den Test wiederholen?',
+        resposta: '30 Tage nach dem letzten. Das neue Ergebnis ersetzt das Niveau in deinem Profil.',
+      },
+      certificado: {
+        pergunta: 'Wie bekomme ich das Zertifikat?',
+        resposta: 'Wenn du den Einstufungstest abschließt, erscheint das Zertifikat für dein Niveau in deinem Profil. Du kannst es als PDF herunterladen und den Prüflink teilen.',
+      },
+      verificar: {
+        pergunta: 'Wie kann jemand prüfen, ob das Zertifikat echt ist?',
+        resposta: 'Über den Link oder den Code des Zertifikats: Die Prüfseite zeigt Name, Niveau und Ausstellungsdatum.',
+      },
+      plano: {
+        pergunta: 'Wie wechsle ich den Tarif?',
+        resposta: 'Unter Tarife. Zahlung und Kündigung laufen über Stripe.',
+      },
+      exportar: {
+        pergunta: 'Wie lade ich meine Daten herunter?',
+        resposta: 'Unter Profil, bei „Meine Daten exportieren“, erhältst du eine Datei mit allem, was über dich gespeichert ist.',
+      },
+      excluir: {
+        pergunta: 'Wie lösche ich mein Konto?',
+        resposta: 'Unter Profil, bei „Konto löschen“, mit Bestätigung durch dein Passwort. Alles wird gelöscht, auch die Zertifikate.',
+      },
+      idioma: {
+        pergunta: 'Wie ändere ich die Sprache der App?',
+        resposta: 'In Einstellungen. Die Änderung gilt sofort.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Zertifikat',
+    meus: 'Zertifikate',
+    nenhum: 'Du hast noch keine Zertifikate. Schließe den Einstufungstest ab, um dein erstes zu erhalten.',
+    tipos: {
+      nivelamento: 'Zertifikat über das Englischniveau',
+      trilha: 'Zertifikat über den Abschluss eines Niveaus',
+    },
+    atesta: 'Hiermit wird bestätigt, dass',
+    nivelTexto: 'im Einstufungstest von BeReady das Englischniveau {nivel} ({nome}) gemäß dem Gemeinsamen Europäischen Referenzrahmen für Sprachen (CEFR) erreicht hat.',
+    trilhaTexto: 'das Niveau {nivel} ({nome}) des Englisch-Lernpfads von BeReady abgeschlossen hat.',
+    porHabilidade: 'Niveau pro Fertigkeit',
+    emitidoEm: 'Ausgestellt am {data}',
+    codigo: 'Prüfcode',
+    verificarEm: 'Echtheit prüfen unter {url}',
+    valido: 'Gültiges Zertifikat',
+    validoTexto: 'Dieses Zertifikat wurde von BeReady am {data} für {nome} ausgestellt.',
+    invalido: 'Zertifikat nicht gefunden',
+    invalidoTexto: 'Überprüfe den Code. Zertifikate gelöschter Konten existieren nicht mehr.',
+    baixar: 'PDF herunterladen',
+    copiarLink: 'Prüflink kopieren',
+    linkCopiado: 'Link kopiert.',
+    ver: 'Zertifikat ansehen',
+    assinatura: 'BeReady, Plattform zum Sprachenlernen',
+  },
+  menuAjuda: 'Hilfe',
   legal: {
     termos: 'Nutzungsbedingungen',
     privacidade: 'Datenschutzerklärung',

@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'Så fungerar den här skärmen',
+      proximo: 'Nästa',
+      anterior: 'Föregående',
+      concluir: 'Klar',
+      pular: 'Hoppa över guiden',
+      fechar: 'Stäng guiden',
+      passo: 'Steg {atual} av {total}',
+    },
+    rever: 'Visa guiderna igen',
+    reverAjuda: 'Tipsen för varje skärm visas igen vid ditt nästa besök.',
+    revistos: 'Klart: tipsen visas igen på varje skärm.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Din översikt',
+          texto: 'Här ser du en sammanfattning av dina studier. På varje skärm visar knappen "?" bredvid rubriken de här tipsen igen.',
+        },
+        '2': {
+          titulo: 'Din nivå',
+          texto: 'Gör nivåtestet så att innehållet följer din nivå (A1 till C2). Sedan visas din nivå och din utveckling här.',
+        },
+        '3': {
+          titulo: 'Dagens mål',
+          texto: 'Hur många kort du har repeterat i dag i förhållande till ditt mål. Målet ställer du in under Inställningar.',
+        },
+        '4': {
+          titulo: 'Dina siffror',
+          texto: 'Kort att repetera i dag, rätta svar, dagar i rad och studietid. Repetitionskortet tar dig direkt till dagens kö.',
+        },
+        '5': {
+          titulo: 'Genvägar',
+          texto: 'Alla delar av BeReady: flashcards, quiz, AI-prompter, uttal, prestationer och mer.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Dina flashcards',
+          texto: 'Skapa kort med fram- och baksida. Repetition med mellanrum avgör när varje kort kommer tillbaka för repetition.',
+        },
+        '2': {
+          titulo: 'Dagens repetition',
+          texto: 'Korten som ska repeteras i dag finns här. Att repetera lite varje dag gör att det inte hopar sig.',
+        },
+        '3': {
+          titulo: 'Dina kort',
+          texto: 'Öppna ett kort för att se det, redigera det eller lyssna på uttalet, eller studera alla i följd.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Vänd kortet',
+          texto: 'Tänk på svaret och klicka på kortet (eller tryck på mellanslag) för att se baksidan.',
+        },
+        '2': {
+          titulo: 'Hur gick det?',
+          texto: 'När du har vänt kortet markerar du om det var svårt, bra eller lätt: det avgör när kortet kommer tillbaka.',
+        },
+        '3': {
+          titulo: 'Förlopp',
+          texto: 'Hur många kort som är kvar i den här sessionen. Studietiden räknas automatiskt.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Dagens kö',
+          texto: 'Här finns bara korten som ska repeteras. Vänd, svara och bedöm vart och ett.',
+        },
+        '2': {
+          titulo: 'Hur gick det?',
+          texto: 'Svårt kommer tillbaka snart; lätt dröjer längre. Var ärlig så att repetitionen fungerar.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quiz',
+          texto: 'Skapa quiz med flervalsfrågor eller ifyllnadsfrågor, eller generera ett från dina flashcards.',
+        },
+        '2': {
+          titulo: 'Generera från flashcards',
+          texto: 'Välj antal frågor och nivå: quizet skapas med dina kort.',
+        },
+        '3': {
+          titulo: 'Spela',
+          texto: 'Varje quiz kan göras med svarsalternativ, genom att skriva eller genom att lyssna på frågan, beroende på läget som valdes när det skapades.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Quizuppgifter',
+          texto: 'Titel, nivå och studieläge: alternativ, skrivning eller ljud.',
+        },
+        '2': {
+          titulo: 'Frågor',
+          texto: 'Lägg till flervalsfrågor (markera det rätta svaret) eller ifyllnadsfrågor (med det förväntade svaret).',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Redigera quizet',
+          texto: 'Ändra uppgifterna, studieläget och frågorna. Allt sparas på en gång med knappen Spara.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'En fråga i taget',
+          texto: 'När du har svarat visas rättningen direkt, med en förklaring när det finns en.',
+        },
+        '2': {
+          titulo: 'Resultat',
+          texto: 'I slutet ser du ditt resultat och går igenom frågorna du svarade fel på.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'AI-prompter',
+          texto: 'Skriv en text och använd AI för att översätta den eller generera liknande meningar eller bilder.',
+        },
+        '2': {
+          titulo: 'Ny prompt',
+          texto: 'Börja här. Din plan avgör hur många prompter du kan skapa.',
+        },
+        '3': {
+          titulo: 'Dina prompter',
+          texto: 'Öppna en prompt för att se översättningarna och meningarna som genererats på din nivå.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Din prompt',
+          texto: 'Originaltexten och allt som AI:n har genererat utifrån den.',
+        },
+        '2': {
+          titulo: 'Översättningar, meningar och bilder',
+          texto: 'Varje del visar vad som genererades. Lyssna på meningarna med högtalarknappen.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'En mening på din nivå',
+          texto: 'Meningarna följer din engelska nivå.',
+        },
+        '2': {
+          titulo: 'Lyssna först',
+          texto: 'Lyssna på rätt uttal i den hastighet du vill. Accent och röst finns under Inställningar.',
+        },
+        '3': {
+          titulo: 'Tala',
+          texto: 'Tryck på Tala och upprepa meningen. Betyget jämför ord för ord, och ord som saknas markeras.',
+        },
+        '4': {
+          titulo: 'Din utveckling',
+          texto: 'Försök, genomsnitt och bästa uttalsbetyg.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Testets längd',
+          texto: 'Snabbt, medel eller fullständigt: ju längre, desto mer exakt resultat.',
+        },
+        '2': {
+          titulo: 'Färdigheter',
+          texto: 'Utöver grammatik och ordförråd kan du lägga till läsning, skrivning och tal för att få en nivå per färdighet.',
+        },
+        '3': {
+          titulo: 'Under testet',
+          texto: 'Använd "Vet inte" i stället för att gissa, byt ut frågor med problem och gå tillbaka när du vill. I slutet får du ett certifikat för din nivå.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Dina totaler',
+          texto: 'Ordförråd, kort, quiz, studietid och dagar i rad.',
+        },
+        '2': {
+          titulo: 'Diagram',
+          texto: 'Repetitioner per dag, rätta svar, uttal och tid per vecka. Varje diagram har en tabell med data.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Prestationer',
+          texto: 'Hur många prestationer du redan har låst upp.',
+        },
+        '2': {
+          titulo: 'Så låser du upp dem',
+          texto: 'Varje prestation visar vad som återstår. De kontrolleras automatiskt medan du studerar.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Inställningar',
+          texto: 'Språk, tema, färgblindläge och accent gäller direkt; resten sparas med knappen Spara.',
+        },
+        '2': {
+          titulo: 'Mål',
+          texto: 'Ställ in minuter och kort per dag. Översikten följer din utveckling.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Din profil',
+          texto: 'Dina uppgifter, din engelska nivå och dina certifikat.',
+        },
+        '2': {
+          titulo: 'Engelsknivå',
+          texto: 'Nivån du har angett ersätts av resultatet från nivåtestet.',
+        },
+        '3': {
+          titulo: 'Dina data',
+          texto: 'Exportera dina data eller radera kontot när du vill (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Redigera profil',
+          texto: 'Ändra namn, foto, telefon, språk och angiven nivå.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Taggar',
+          texto: 'Ordna dina flashcards efter ämne med färgade taggar.',
+        },
+        '2': {
+          titulo: 'Dina taggar',
+          texto: 'Redigera namn och färg. Taggar används för att filtrera och för att generera quiz.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Planer',
+          texto: 'Jämför gränserna för varje plan. Betalning och uppsägning sköts via Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Hjälp',
+          texto: 'Sök efter din fråga eller bläddra bland ämnena.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Administration',
+          texto: 'Användare, roller, planer, utbytta frågor från nivåtestet och statistik, var och en i sin egen flik.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Hjälp',
+    subtitulo: 'Vanliga frågor om BeReady',
+    busca: 'Sök efter en fråga',
+    semResultado: 'Inga frågor hittades för "{termo}".',
+    naoAchou: 'Hittade du inte det du letade efter? Använd knappen "?" bredvid rubriken på varje skärm för att se hur den fungerar.',
+    categorias: {
+      comecar: 'Kom igång',
+      estudo: 'Studier och repetition',
+      ia: 'Artificiell intelligens',
+      nivelamento: 'Nivåtest och certifikat',
+      conta: 'Konto, planer och integritet',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'Vad är BeReady?',
+        resposta: 'En plattform för att lära sig engelska med flashcards, quiz, uttal och artificiell intelligens, som anpassar sig efter din nivå (A1 till C2).',
+      },
+      porOnde: {
+        pergunta: 'Var börjar jag?',
+        resposta: 'Gör nivåtestet, skapa några flashcards och repetera lite varje dag. Översikten visar vad du ska göra i dag.',
+      },
+      tutorial: {
+        pergunta: 'Hur ser jag tipsen för en skärm igen?',
+        resposta: 'Klicka på "?" bredvid skärmens rubrik. Under Inställningar kan du visa alla guider igen.',
+      },
+      repeticao: {
+        pergunta: 'Hur fungerar repetitionen av flashcards?',
+        resposta: 'Med repetition med mellanrum: när du markerar ett kort som lätt dröjer det längre innan det kommer tillbaka; när du svarar fel kommer det snart tillbaka.',
+      },
+      meta: {
+        pergunta: 'Hur ändrar jag mitt dagliga mål?',
+        resposta: 'Under Inställningar väljer du kort och minuter per dag. Översikten visar din utveckling.',
+      },
+      quizModo: {
+        pergunta: 'Kan jag göra ett quiz genom att skriva eller lyssna?',
+        resposta: 'Ja. När du skapar eller redigerar quizet väljer du studieläge: alternativ, skrivning eller ljud.',
+      },
+      pronuncia: {
+        pergunta: 'Uttalet fungerar inte i min webbläsare. Varför?',
+        resposta: 'Taligenkänning fungerar i Chrome och Edge, med tillåtelse för mikrofonen. Att lyssna på meningar fungerar i alla webbläsare.',
+      },
+      tempo: {
+        pergunta: 'Hur räknas studietiden?',
+        resposta: 'Utifrån aktiv tid i flashcards, quiz och uttal. Efter 2 minuter utan aktivitet på skärmen stoppas räkningen.',
+      },
+      iaFaz: {
+        pergunta: 'Vad gör AI i BeReady?',
+        resposta: 'Den översätter texter, genererar liknande meningar och bilder och bedömer skrivning och tal i nivåtestet, alltid på din nivå.',
+      },
+      iaLimite: {
+        pergunta: 'Finns det en gräns för AI-användning?',
+        resposta: 'Det beror på planen. Gränserna visas under Planer och på promptskärmen.',
+      },
+      iaDados: {
+        pergunta: 'Vad skickas till AI:n?',
+        resposta: 'Bara promptens text eller svaret som ska bedömas. Detaljerna finns i Integritetspolicyn.',
+      },
+      comoFunciona: {
+        pergunta: 'Hur fungerar nivåtestet?',
+        resposta: 'Det anpassar sig efter dina svar: nivån höjs efter 2 rätta svar i rad och sänks efter 2 fel. Du väljer längd och färdigheter (läsning, skrivning och tal).',
+      },
+      naoSei: {
+        pergunta: 'Ska jag gissa när jag inte vet svaret?',
+        resposta: 'Nej: använd "Vet inte", det gör resultatet mer exakt. Du kan också byta ut några frågor.',
+      },
+      refazer: {
+        pergunta: 'När kan jag göra om testet?',
+        resposta: '30 dagar efter det senaste. Det nya resultatet ersätter nivån i din profil.',
+      },
+      certificado: {
+        pergunta: 'Hur får jag certifikatet?',
+        resposta: 'När du har slutfört nivåtestet visas certifikatet för din nivå i profilen. Du kan ladda ner det som PDF och dela verifieringslänken.',
+      },
+      verificar: {
+        pergunta: 'Hur kan någon kontrollera att certifikatet är äkta?',
+        resposta: 'Med certifikatets länk eller kod: verifieringssidan visar namn, nivå och utfärdandedatum.',
+      },
+      plano: {
+        pergunta: 'Hur byter jag plan?',
+        resposta: 'Under Planer. Betalning och uppsägning sköts via Stripe.',
+      },
+      exportar: {
+        pergunta: 'Hur laddar jag ner mina data?',
+        resposta: 'Under Profil, via "Exportera mina data", får du en fil med allt som finns sparat om dig.',
+      },
+      excluir: {
+        pergunta: 'Hur raderar jag mitt konto?',
+        resposta: 'Under Profil, via "Radera konto", genom att bekräfta med ditt lösenord. Allt raderas, även certifikaten.',
+      },
+      idioma: {
+        pergunta: 'Hur ändrar jag appens språk?',
+        resposta: 'Under Inställningar. Ändringen gäller direkt.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Certifikat',
+    meus: 'Certifikat',
+    nenhum: 'Du har inga certifikat än. Slutför nivåtestet för att få ditt första.',
+    tipos: {
+      nivelamento: 'Certifikat för engelsknivå',
+      trilha: 'Certifikat för slutförd nivå',
+    },
+    atesta: 'Härmed intygas att',
+    nivelTexto: 'har uppnått engelsknivå {nivel} ({nome}) i BeReadys nivåtest, enligt Gemensam europeisk referensram för språk (CEFR).',
+    trilhaTexto: 'har slutfört nivå {nivel} ({nome}) i BeReadys studieväg i engelska.',
+    porHabilidade: 'Nivå per färdighet',
+    emitidoEm: 'Utfärdat {data}',
+    codigo: 'Verifieringskod',
+    verificarEm: 'Kontrollera äktheten på {url}',
+    valido: 'Giltigt certifikat',
+    validoTexto: 'Det här certifikatet utfärdades av BeReady till {nome} den {data}.',
+    invalido: 'Certifikatet hittades inte',
+    invalidoTexto: 'Kontrollera koden. Certifikat från raderade konton finns inte längre.',
+    baixar: 'Ladda ner PDF',
+    copiarLink: 'Kopiera verifieringslänk',
+    linkCopiado: 'Länken har kopierats.',
+    ver: 'Visa certifikat',
+    assinatura: 'BeReady, plattform för språkinlärning',
+  },
+  menuAjuda: 'Hjälp',
   legal: {
     termos: 'Användarvillkor',
     privacidade: 'Integritetspolicy',

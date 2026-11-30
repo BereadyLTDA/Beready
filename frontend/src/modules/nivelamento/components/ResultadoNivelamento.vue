@@ -63,6 +63,7 @@
     </div>
 
     <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <BaseButton v-if="resultado.certificado" :to="`/certificados/${resultado.certificado}`" variant="secondary" icon="academic-cap">{{ $t('certificado.ver') }}</BaseButton>
       <BaseButton to="/flashcards" icon="document">{{ $t('nivelamento.comecarEstudar') }}</BaseButton>
       <BaseButton to="/dashboard" variant="secondary">{{ $t('common.voltarDashboard') }}</BaseButton>
     </div>

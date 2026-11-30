@@ -65,6 +65,7 @@ export interface MockState {
   conquistas: ConquistaMock[]
   /** true = o aluno já fez o nivelamento (o dashboard não mostra o convite) */
   nivelamentoFeito: boolean
+  tutoriaisVistos: string[]
 }
 
 export interface ConquistaMock {
@@ -221,6 +222,7 @@ export class ApiMock {
       metaDiaria: { meta: 10, feitos_hoje: 0, sequencia_atual: 0 },
       conquistas: makeConquistas(),
       nivelamentoFeito: false,
+      tutoriaisVistos: [],
     }
     this.registerDefaults()
   }
@@ -492,7 +494,7 @@ export class ApiMock {
     this.def(
       'GET',
       '/preferencias/usuario/:id',
-      requireUser(() => (s.preferencias ? ok(s.preferencias) : fail(404, 'Preferências não encontradas'))),
+      requireUser(() => (s.preferencias ? ok({ ...s.preferencias, tutoriais_vistos: s.tutoriaisVistos }) : fail(404, 'Preferências não encontradas'))),
     )
     this.def(
       'POST',
@@ -551,7 +553,7 @@ export class ApiMock {
           habilidades: ['gramatica', 'leitura', 'escrita'],
           niveis: { gramatica: 'B1', leitura: 'B2', escrita: 'B1' },
           acertos: 2, puladas: 0, total: 3, leitura: { acertos: 3, total: 3 },
-          avaliacoes: { escrita: [], fala: [] }, fala_pulada: false,
+          avaliacoes: { escrita: [], fala: [] }, fala_pulada: false, certificado: 'BR-7KQ2-M9XA',
           concluido_em: '2026-11-20T10:00:00-03:00', pode_refazer_em: '2026-12-20T10:00:00-03:00',
           // Quem já tinha feito tem dois testes, para mostrar a evolução
           historico: [
@@ -667,6 +669,30 @@ export class ApiMock {
       proximaEtapaNiv()
       return ok(estadoNiv())
     }))
+    // ---------------- certificados (o do nivelamento) e tutoriais vistos
+    const CERTIFICADO = {
+      codigo: 'BR-7KQ2-M9XA',
+      tipo: 'nivelamento',
+      nome: 'Maria Silva',
+      nivel: 'B1',
+      niveis: { gramatica: 'B1', leitura: 'B2', escrita: 'B1' },
+      modo: 'moderado',
+      emitido_em: '2026-11-20T10:00:00-03:00',
+      valido: true,
+    }
+    this.def('GET', '/certificados', requireUser(() => ok(s.nivelamentoFeito ? [CERTIFICADO] : [])))
+    this.def('GET', '/certificados/verificar/:codigo', ({ params }) =>
+      String(params.codigo).toUpperCase() === CERTIFICADO.codigo ? ok(CERTIFICADO) : fail(404, 'Certificado não encontrado'),
+    )
+    this.def('POST', '/preferencias/tutoriais', requireUser(({ body }) => {
+      s.tutoriaisVistos = [...new Set([...s.tutoriaisVistos, String(body.tela)])]
+      return ok({ tutoriais_vistos: s.tutoriaisVistos })
+    }))
+    this.def('DELETE', '/preferencias/tutoriais', requireUser(() => {
+      s.tutoriaisVistos = []
+      return ok({ tutoriais_vistos: [] })
+    }))
+
     // Dashboard numa chamada (no backend: DashboardController); mesmos dados das rotas separadas
     this.def('GET', '/dashboard/resumo', requireUser(() => {
       const agora = Date.now()

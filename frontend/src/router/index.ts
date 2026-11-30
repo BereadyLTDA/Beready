@@ -41,6 +41,10 @@ const FrasesPrompt = () => import('../modules/frases/views/FrasesPrompt.vue')
 // Admin Panel
 const AdminPanel = () => import('../modules/admin/views/AdminPanel.vue')
 
+// Ajuda (FAQ) e certificados
+const AjudaPage = () => import('../modules/ajuda/views/AjudaPage.vue')
+const CertificadoPage = () => import('../modules/certificados/views/CertificadoPage.vue')
+
 // CORRIGIDO: Caminho correto para PlanosPage
 const PlansPage = () => import('../views/PlanosPage.vue')
 
@@ -87,6 +91,13 @@ const router = createRouter({
       path: '/oauth-callback',
       name: 'oauth-callback',
       component: OAuthCallback,
+      meta: { requiresAuth: false },
+    },
+    {
+      // Verificação pública de certificado (o link vai impresso no certificado)
+      path: '/certificados/:codigo',
+      name: 'certificado',
+      component: CertificadoPage,
       meta: { requiresAuth: false },
     },
     // Planos Page (Publica)
@@ -208,6 +219,7 @@ const router = createRouter({
           component: FrasesPrompt,
           meta: { requiresAuth: true },
         },
+        { path: '/ajuda', name: 'ajuda', component: AjudaPage, meta: { requiresAuth: true } },
         // Rota Admin com permissao
         {
           path: '/admin',

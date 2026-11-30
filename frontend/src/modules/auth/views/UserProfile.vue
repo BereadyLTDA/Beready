@@ -77,6 +77,20 @@
       </p>
     </BaseCard>
 
+    <!-- Certificados (o de nível sai ao concluir o teste de nivelamento) -->
+    <BaseCard as="section" class="user-profile__certificados mt-6" :title="$t('certificado.meus')">
+      <p v-if="!certificados.length" class="text-text-muted">{{ $t('certificado.nenhum') }}</p>
+      <ul v-else class="flex list-none flex-col gap-3 p-0" role="list">
+        <li v-for="c in certificados" :key="c.codigo" class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-solid border-border p-3">
+          <span class="flex min-w-0 flex-col">
+            <span class="font-semibold text-text">{{ $t(`certificado.tipos.${c.tipo}`) }} · {{ c.nivel }}</span>
+            <span class="text-sm text-text-muted">{{ $t('certificado.emitidoEm', { data: formatDate(c.emitido_em) }) }} · {{ c.codigo }}</span>
+          </span>
+          <BaseButton :to="`/certificados/${c.codigo}`" variant="secondary" size="sm" icon="academic-cap">{{ $t('certificado.ver') }}</BaseButton>
+        </li>
+      </ul>
+    </BaseCard>
+
     <BaseModal v-model="showDeleteModal" :title="$t('profile.deleteAccount')" size="sm">
       <div class="user-profile__delete flex flex-col gap-4">
         <p class="user-profile__delete-text text-text">{{ $t('profile.deleteConfirmMessage') }}</p>
@@ -130,6 +144,8 @@ import { useProfile } from './useProfile'
 import NivelDoAluno from '@/modules/nivelamento/components/NivelDoAluno.vue'
 import { nivelamentoService, type NivelamentoResultado } from '@/modules/nivelamento/services/nivelamentoService'
 import { useFotoPerfil } from '@/shared/composables/useFotoPerfil'
+import { certificadoService, type Certificado } from '@/modules/certificados/services/certificadoService'
+import { formatDate } from '@/shared/utils/intl'
 
 const { fotoValida, marcarQuebrada } = useFotoPerfil()
 
@@ -148,7 +164,12 @@ const {
 
 // Evolução entre os testes de nivelamento (falha aqui não impede o perfil de abrir)
 const historicoNivel = ref<NivelamentoResultado['historico']>([])
+const certificados = ref<Certificado[]>([])
 onMounted(() => {
+  certificadoService
+    .meus()
+    .then(({ data }) => (certificados.value = data.data))
+    .catch(() => undefined)
   nivelamentoService
     .resultado()
     .then(({ data }) => (historicoNivel.value = data.data?.historico ?? []))

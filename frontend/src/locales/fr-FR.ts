@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'Comment fonctionne cet écran',
+      proximo: 'Suivant',
+      anterior: 'Précédent',
+      concluir: 'Terminer',
+      pular: 'Passer le tutoriel',
+      fechar: 'Fermer le tutoriel',
+      passo: 'Étape {atual} sur {total}',
+    },
+    rever: 'Afficher à nouveau les tutoriels',
+    reverAjuda: 'Les astuces de chaque écran réapparaîtront lors de ta prochaine visite.',
+    revistos: 'C\'est fait : les astuces réapparaîtront sur chaque écran.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Ton tableau de bord',
+          texto: 'Voici le résumé de ton apprentissage. Sur chaque écran, le bouton « ? » à côté du titre affiche à nouveau ces astuces.',
+        },
+        '2': {
+          titulo: 'Ton niveau',
+          texto: 'Passe le test de niveau pour que le contenu suive ton niveau (A1 à C2). Ton niveau et ta progression s\'afficheront ensuite ici.',
+        },
+        '3': {
+          titulo: 'Objectif du jour',
+          texto: 'Le nombre de cartes révisées aujourd\'hui par rapport à ton objectif. L\'objectif se règle dans Préférences.',
+        },
+        '4': {
+          titulo: 'Tes chiffres',
+          texto: 'Cartes à réviser aujourd\'hui, bonnes réponses, jours consécutifs et temps d\'étude. La carte de révision mène directement à la file du jour.',
+        },
+        '5': {
+          titulo: 'Raccourcis',
+          texto: 'Toutes les sections de BeReady : flashcards, quiz, prompts avec IA, prononciation, succès et plus encore.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Tes flashcards',
+          texto: 'Crée des cartes avec un recto et un verso. La répétition espacée décide quand chaque carte revient en révision.',
+        },
+        '2': {
+          titulo: 'Révision du jour',
+          texto: 'Les cartes à revoir aujourd\'hui sont ici. Réviser un peu chaque jour évite qu\'elles s\'accumulent.',
+        },
+        '3': {
+          titulo: 'Tes cartes',
+          texto: 'Ouvre une carte pour la voir, la modifier ou écouter sa prononciation, ou étudie-les toutes à la suite.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Retourne la carte',
+          texto: 'Pense à la réponse et clique sur la carte (ou appuie sur espace) pour voir le verso.',
+        },
+        '2': {
+          titulo: 'Dis comment ça s\'est passé',
+          texto: 'Après l\'avoir retournée, indique si c\'était difficile, bien ou facile : cela décide quand la carte revient.',
+        },
+        '3': {
+          titulo: 'Avancement',
+          texto: 'Le nombre de cartes restantes dans cette session. Le temps d\'étude est compté automatiquement.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'File du jour',
+          texto: 'Seules les cartes à revoir sont ici. Retourne, réponds et évalue chacune d\'elles.',
+        },
+        '2': {
+          titulo: 'Dis comment ça s\'est passé',
+          texto: 'Difficile revient vite ; facile met plus de temps à revenir. Sois honnête pour que la révision fonctionne.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quiz',
+          texto: 'Crée des quiz avec des questions à choix multiples ou à compléter, ou génère-en un à partir de tes flashcards.',
+        },
+        '2': {
+          titulo: 'Générer depuis les flashcards',
+          texto: 'Choisis le nombre de questions et le niveau : le quiz est créé avec tes cartes.',
+        },
+        '3': {
+          titulo: 'Jouer',
+          texto: 'Chaque quiz peut se faire avec des choix, en écrivant ou en écoutant la question, selon le mode choisi à la création.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Infos du quiz',
+          texto: 'Titre, niveau et mode d\'étude : choix, écrit ou audio.',
+        },
+        '2': {
+          titulo: 'Questions',
+          texto: 'Ajoute des questions à choix multiples (coche la bonne) ou à compléter (avec la réponse attendue).',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Modifier le quiz',
+          texto: 'Change les infos, le mode d\'étude et les questions. Tout est enregistré d\'un coup avec le bouton Enregistrer.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'Une question à la fois',
+          texto: 'Après ta réponse, la correction s\'affiche tout de suite, avec l\'explication quand il y en a une.',
+        },
+        '2': {
+          titulo: 'Résultat',
+          texto: 'À la fin, tu vois ta note et tu revois les questions ratées.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'Prompts avec IA',
+          texto: 'Écris un texte et utilise l\'IA pour le traduire, générer des phrases similaires ou des images.',
+        },
+        '2': {
+          titulo: 'Nouveau prompt',
+          texto: 'Commence ici. Ton forfait définit combien de prompts tu peux créer.',
+        },
+        '3': {
+          titulo: 'Tes prompts',
+          texto: 'Ouvre un prompt pour voir les traductions et les phrases générées à ton niveau.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Ton prompt',
+          texto: 'Le texte d\'origine et tout ce que l\'IA a généré à partir de celui-ci.',
+        },
+        '2': {
+          titulo: 'Traductions, phrases et images',
+          texto: 'Chaque partie montre ce qui a été généré. Écoute les phrases avec le bouton haut-parleur.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'Une phrase de ton niveau',
+          texto: 'Les phrases suivent ton niveau d\'anglais.',
+        },
+        '2': {
+          titulo: 'Écoute d\'abord',
+          texto: 'Écoute la bonne prononciation à la vitesse de ton choix. L\'accent et la voix se règlent dans Préférences.',
+        },
+        '3': {
+          titulo: 'Parle',
+          texto: 'Touche Parler et répète la phrase. La note compare mot à mot, et les mots manquants sont mis en évidence.',
+        },
+        '4': {
+          titulo: 'Ta progression',
+          texto: 'Tentatives, moyenne et meilleure note de prononciation.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Durée du test',
+          texto: 'Rapide, modéré ou complet : plus il est long, plus le résultat est précis.',
+        },
+        '2': {
+          titulo: 'Compétences',
+          texto: 'En plus de la grammaire et du vocabulaire, ajoute la lecture, l\'écriture et l\'oral pour obtenir un niveau par compétence.',
+        },
+        '3': {
+          titulo: 'Pendant le test',
+          texto: 'Utilise « Je ne sais pas » au lieu de deviner, remplace les questions qui posent problème et reviens en arrière quand tu veux. À la fin, tu reçois le certificat de ton niveau.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Tes totaux',
+          texto: 'Vocabulaire, cartes, quiz, temps d\'étude et jours consécutifs.',
+        },
+        '2': {
+          titulo: 'Graphiques',
+          texto: 'Révisions par jour, bonnes réponses, prononciation et temps par semaine. Chaque graphique a un tableau avec les données.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Succès',
+          texto: 'Le nombre de succès que tu as déjà obtenus.',
+        },
+        '2': {
+          titulo: 'Comment les obtenir',
+          texto: 'Chaque succès indique ce qu\'il reste à faire. Ils sont vérifiés automatiquement pendant que tu étudies.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Préférences',
+          texto: 'La langue, le thème, le mode daltonien et l\'accent s\'appliquent tout de suite ; le reste est enregistré avec le bouton Enregistrer.',
+        },
+        '2': {
+          titulo: 'Objectifs',
+          texto: 'Définis les minutes et les cartes par jour. Le tableau de bord suit ta progression.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Ton profil',
+          texto: 'Tes informations, ton niveau d\'anglais et tes certificats.',
+        },
+        '2': {
+          titulo: 'Niveau d\'anglais',
+          texto: 'Le niveau que tu as déclaré est remplacé par le résultat du test de niveau.',
+        },
+        '3': {
+          titulo: 'Tes données',
+          texto: 'Exporte tes données ou supprime ton compte quand tu veux (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Modifier le profil',
+          texto: 'Change ton nom, ta photo, ton téléphone, ta langue et ton niveau déclaré.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Tags',
+          texto: 'Organise tes flashcards par sujet avec des tags de couleur.',
+        },
+        '2': {
+          titulo: 'Tes tags',
+          texto: 'Modifie le nom et la couleur. Les tags servent à filtrer et à générer des quiz.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Forfaits',
+          texto: 'Compare les limites de chaque forfait. Le paiement et la résiliation passent par Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Aide',
+          texto: 'Recherche ta question ou parcours les thèmes.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Administration',
+          texto: 'Utilisateurs, rôles, forfaits, questions remplacées du test de niveau et statistiques, chacun dans son onglet.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Aide',
+    subtitulo: 'Questions fréquentes sur BeReady',
+    busca: 'Rechercher une question',
+    semResultado: 'Aucune question trouvée pour « {termo} ».',
+    naoAchou: 'Tu n\'as pas trouvé ce que tu cherchais ? Utilise le bouton « ? » à côté du titre de chaque écran pour voir comment il fonctionne.',
+    categorias: {
+      comecar: 'Premiers pas',
+      estudo: 'Étude et révision',
+      ia: 'Intelligence artificielle',
+      nivelamento: 'Test de niveau et certificats',
+      conta: 'Compte, forfaits et confidentialité',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'Qu\'est-ce que BeReady ?',
+        resposta: 'Une plateforme pour apprendre l\'anglais avec des flashcards, des quiz, la prononciation et l\'intelligence artificielle, qui s\'adapte à ton niveau (A1 à C2).',
+      },
+      porOnde: {
+        pergunta: 'Par où commencer ?',
+        resposta: 'Passe le test de niveau, crée quelques flashcards et révise un peu chaque jour. Le tableau de bord indique quoi faire aujourd\'hui.',
+      },
+      tutorial: {
+        pergunta: 'Comment revoir les astuces de chaque écran ?',
+        resposta: 'Clique sur le « ? » à côté du titre de l\'écran. Dans Préférences, tu peux afficher à nouveau tous les tutoriels.',
+      },
+      repeticao: {
+        pergunta: 'Comment fonctionne la révision des flashcards ?',
+        resposta: 'Grâce à la répétition espacée : quand tu marques une carte comme facile, elle met plus de temps à revenir ; quand tu te trompes, elle revient vite.',
+      },
+      meta: {
+        pergunta: 'Comment changer mon objectif quotidien ?',
+        resposta: 'Dans Préférences, choisis les cartes et les minutes par jour. Le tableau de bord affiche ta progression.',
+      },
+      quizModo: {
+        pergunta: 'Puis-je faire un quiz en écrivant ou en écoutant ?',
+        resposta: 'Oui. En créant ou en modifiant le quiz, choisis le mode d\'étude : choix, écrit ou audio.',
+      },
+      pronuncia: {
+        pergunta: 'La prononciation ne fonctionne pas dans mon navigateur. Pourquoi ?',
+        resposta: 'La reconnaissance vocale fonctionne dans Chrome et Edge, avec l\'autorisation du micro. L\'écoute des phrases fonctionne dans tous les navigateurs.',
+      },
+      tempo: {
+        pergunta: 'Comment le temps d\'étude est-il compté ?',
+        resposta: 'Par le temps actif dans les flashcards, les quiz et la prononciation. Après 2 minutes sans activité à l\'écran, le décompte s\'arrête.',
+      },
+      iaFaz: {
+        pergunta: 'Que fait l\'IA dans BeReady ?',
+        resposta: 'Elle traduit des textes, génère des phrases similaires et des images, et évalue l\'écrit et l\'oral dans le test de niveau, toujours à ton niveau.',
+      },
+      iaLimite: {
+        pergunta: 'L\'utilisation de l\'IA est-elle limitée ?',
+        resposta: 'Cela dépend du forfait. Les limites s\'affichent dans Forfaits et sur l\'écran des prompts.',
+      },
+      iaDados: {
+        pergunta: 'Qu\'est-ce qui est envoyé à l\'IA ?',
+        resposta: 'Uniquement le texte du prompt ou la réponse à évaluer. Les détails sont dans la Politique de confidentialité.',
+      },
+      comoFunciona: {
+        pergunta: 'Comment fonctionne le test de niveau ?',
+        resposta: 'Il s\'adapte à tes réponses : il monte d\'un niveau après 2 bonnes réponses d\'affilée et descend après 2 erreurs. Tu choisis la durée et les compétences (lecture, écriture et oral).',
+      },
+      naoSei: {
+        pergunta: 'Dois-je deviner quand je ne connais pas la réponse ?',
+        resposta: 'Non : utilise « Je ne sais pas », ce qui rend le résultat plus précis. Tu peux aussi remplacer quelques questions.',
+      },
+      refazer: {
+        pergunta: 'Quand puis-je repasser le test ?',
+        resposta: '30 jours après le dernier. Le nouveau résultat remplace le niveau de ton profil.',
+      },
+      certificado: {
+        pergunta: 'Comment obtenir le certificat ?',
+        resposta: 'À la fin du test de niveau, le certificat de ton niveau apparaît dans ton profil. Tu peux le télécharger en PDF et partager le lien de vérification.',
+      },
+      verificar: {
+        pergunta: 'Comment quelqu\'un peut-il vérifier que le certificat est authentique ?',
+        resposta: 'Avec le lien ou le code du certificat : la page de vérification affiche le nom, le niveau et la date de délivrance.',
+      },
+      plano: {
+        pergunta: 'Comment changer de forfait ?',
+        resposta: 'Dans Forfaits. Le paiement et la résiliation passent par Stripe.',
+      },
+      exportar: {
+        pergunta: 'Comment télécharger mes données ?',
+        resposta: 'Dans Profil, via « Exporter mes données », tu reçois un fichier avec tout ce qui est enregistré à ton sujet.',
+      },
+      excluir: {
+        pergunta: 'Comment supprimer mon compte ?',
+        resposta: 'Dans Profil, via « Supprimer le compte », en confirmant avec ton mot de passe. Tout est effacé, y compris les certificats.',
+      },
+      idioma: {
+        pergunta: 'Comment changer la langue de l\'app ?',
+        resposta: 'Dans Préférences. Le changement s\'applique tout de suite.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Certificat',
+    meus: 'Certificats',
+    nenhum: 'Tu n\'as pas encore de certificat. Termine le test de niveau pour recevoir le premier.',
+    tipos: {
+      nivelamento: 'Certificat de niveau d\'anglais',
+      trilha: 'Certificat de fin de niveau',
+    },
+    atesta: 'Nous certifions que',
+    nivelTexto: 'a obtenu le niveau {nivel} ({nome}) en anglais au test de niveau de BeReady, selon le Cadre européen commun de référence pour les langues (CEFR).',
+    trilhaTexto: 'a terminé le niveau {nivel} ({nome}) du parcours d\'anglais de BeReady.',
+    porHabilidade: 'Niveau par compétence',
+    emitidoEm: 'Délivré le {data}',
+    codigo: 'Code de vérification',
+    verificarEm: 'Vérifie l\'authenticité sur {url}',
+    valido: 'Certificat valide',
+    validoTexto: 'Ce certificat a été délivré par BeReady à {nome} le {data}.',
+    invalido: 'Certificat introuvable',
+    invalidoTexto: 'Vérifie le code. Les certificats des comptes supprimés n\'existent plus.',
+    baixar: 'Télécharger le PDF',
+    copiarLink: 'Copier le lien de vérification',
+    linkCopiado: 'Lien copié.',
+    ver: 'Voir le certificat',
+    assinatura: 'BeReady, plateforme d\'apprentissage des langues',
+  },
+  menuAjuda: 'Aide',
   legal: {
     termos: 'Conditions d’utilisation',
     privacidade: 'Politique de confidentialité',

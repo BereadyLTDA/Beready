@@ -955,6 +955,378 @@ export default {
       },
     },
   },
+  tutorial: {
+    ui: {
+      abrir: 'How this screen works',
+      proximo: 'Next',
+      anterior: 'Back',
+      concluir: 'Done',
+      pular: 'Skip tutorial',
+      fechar: 'Close the tutorial',
+      passo: 'Step {atual} of {total}',
+    },
+    rever: 'Show the tutorials again',
+    reverAjuda: 'Each screen\'s tips will appear again on your next visit.',
+    revistos: 'Done: the tips will show up again on each screen.',
+    telas: {
+      dashboard: {
+        '1': {
+          titulo: 'Your dashboard',
+          texto: 'This is your study summary. On any screen, the "?" button next to the title shows these tips again.',
+        },
+        '2': {
+          titulo: 'Your level',
+          texto: 'Take the placement test so the content matches your level (A1 to C2). Your level and progress will then show up here.',
+        },
+        '3': {
+          titulo: 'Daily goal',
+          texto: 'How many cards you\'ve reviewed today compared with your goal. You set the goal in Preferences.',
+        },
+        '4': {
+          titulo: 'Your numbers',
+          texto: 'Cards to review today, correct answers, streak and study time. The review card takes you straight to today\'s queue.',
+        },
+        '5': {
+          titulo: 'Shortcuts',
+          texto: 'Every area of BeReady: flashcards, quizzes, AI prompts, pronunciation, achievements and more.',
+        },
+      },
+      flashcards: {
+        '1': {
+          titulo: 'Your flashcards',
+          texto: 'Create cards with a front and a back. Spaced repetition decides when each card comes back for review.',
+        },
+        '2': {
+          titulo: 'Today\'s review',
+          texto: 'Cards due today are here. Reviewing a little every day keeps them from piling up.',
+        },
+        '3': {
+          titulo: 'Your cards',
+          texto: 'Open a card to view it, edit it or hear its pronunciation, or study them all in a row.',
+        },
+      },
+      'flashcard-study': {
+        '1': {
+          titulo: 'Flip the card',
+          texto: 'Think of the answer and click the card (or press space) to see the back.',
+        },
+        '2': {
+          titulo: 'Tell us how it went',
+          texto: 'After flipping, mark it as hard, good or easy: that decides when the card comes back.',
+        },
+        '3': {
+          titulo: 'Progress',
+          texto: 'How many cards are left in this session. Study time is tracked automatically.',
+        },
+      },
+      'flashcard-review': {
+        '1': {
+          titulo: 'Today\'s queue',
+          texto: 'Only the cards that are due are here. Flip, answer and rate each one.',
+        },
+        '2': {
+          titulo: 'Tell us how it went',
+          texto: 'Hard comes back soon; easy takes longer to come back. Be honest so the review works.',
+        },
+      },
+      quizes: {
+        '1': {
+          titulo: 'Quizzes',
+          texto: 'Create quizzes with multiple-choice or fill-in-the-blank questions, or generate one from your flashcards.',
+        },
+        '2': {
+          titulo: 'Generate from flashcards',
+          texto: 'Choose the number of questions and the level: the quiz is built from your cards.',
+        },
+        '3': {
+          titulo: 'Play',
+          texto: 'Each quiz can be studied with options, by typing or by listening to the question, depending on the mode chosen when it was created.',
+        },
+      },
+      'quiz-add': {
+        '1': {
+          titulo: 'Quiz details',
+          texto: 'Title, level and study mode: options, writing or audio.',
+        },
+        '2': {
+          titulo: 'Questions',
+          texto: 'Add multiple-choice questions (mark the right one) or fill-in-the-blank ones (with the expected answer).',
+        },
+      },
+      'quiz-edit': {
+        '1': {
+          titulo: 'Edit the quiz',
+          texto: 'Change the details, the study mode and the questions. Everything is saved at once with the Save button.',
+        },
+      },
+      'quiz-play': {
+        '1': {
+          titulo: 'One question at a time',
+          texto: 'After you answer, the correction appears right away, with an explanation when there is one.',
+        },
+        '2': {
+          titulo: 'Result',
+          texto: 'At the end, you see your score and review the questions you got wrong.',
+        },
+      },
+      prompts: {
+        '1': {
+          titulo: 'AI prompts',
+          texto: 'Write a text and use AI to translate it, generate similar sentences or images.',
+        },
+        '2': {
+          titulo: 'New prompt',
+          texto: 'Start here. Your plan sets how many prompts you can create.',
+        },
+        '3': {
+          titulo: 'Your prompts',
+          texto: 'Open a prompt to see the translations and the sentences generated at your level.',
+        },
+      },
+      'prompt-detail': {
+        '1': {
+          titulo: 'Your prompt',
+          texto: 'The original text and everything the AI generated from it.',
+        },
+        '2': {
+          titulo: 'Translations, sentences and images',
+          texto: 'Each section shows what was generated. Listen to the sentences with the speaker button.',
+        },
+      },
+      pronuncia: {
+        '1': {
+          titulo: 'A sentence for your level',
+          texto: 'The sentences match your English level.',
+        },
+        '2': {
+          titulo: 'Listen first',
+          texto: 'Hear the correct pronunciation at any speed you like. Accent and voice are in Preferences.',
+        },
+        '3': {
+          titulo: 'Speak',
+          texto: 'Tap Speak and repeat the sentence. The score compares word by word, and missing words are highlighted.',
+        },
+        '4': {
+          titulo: 'Your progress',
+          texto: 'Attempts, average and best pronunciation score.',
+        },
+      },
+      nivelamento: {
+        '1': {
+          titulo: 'Test length',
+          texto: 'Quick, moderate or full: the longer it is, the more accurate the result.',
+        },
+        '2': {
+          titulo: 'Skills',
+          texto: 'Besides grammar and vocabulary, add reading, writing and speaking to get a level for each skill.',
+        },
+        '3': {
+          titulo: 'During the test',
+          texto: 'Use "I don\'t know" instead of guessing, swap out faulty questions and go back whenever you want. At the end, you get a certificate for your level.',
+        },
+      },
+      progresso: {
+        '1': {
+          titulo: 'Your totals',
+          texto: 'Vocabulary, cards, quizzes, study time and streak.',
+        },
+        '2': {
+          titulo: 'Charts',
+          texto: 'Reviews per day, correct answers, pronunciation and time per week. Each chart has a table with the data.',
+        },
+      },
+      conquistas: {
+        '1': {
+          titulo: 'Achievements',
+          texto: 'How many achievements you\'ve earned so far.',
+        },
+        '2': {
+          titulo: 'How to earn them',
+          texto: 'Each achievement shows what\'s left. They\'re checked automatically while you study.',
+        },
+      },
+      preferencias: {
+        '1': {
+          titulo: 'Preferences',
+          texto: 'Language, theme, color-blind mode and accent apply right away; everything else is saved with the Save button.',
+        },
+        '2': {
+          titulo: 'Goals',
+          texto: 'Set minutes and cards per day. The dashboard tracks your progress.',
+        },
+      },
+      profile: {
+        '1': {
+          titulo: 'Your profile',
+          texto: 'Your details, your English level and your certificates.',
+        },
+        '2': {
+          titulo: 'English level',
+          texto: 'The level you declared is replaced by your placement test result.',
+        },
+        '3': {
+          titulo: 'Your data',
+          texto: 'Export your data or delete your account whenever you want (LGPD).',
+        },
+      },
+      'profile-edit': {
+        '1': {
+          titulo: 'Edit profile',
+          texto: 'Change your name, photo, phone, language and declared level.',
+        },
+      },
+      tags: {
+        '1': {
+          titulo: 'Tags',
+          texto: 'Organize your flashcards by topic with colored tags.',
+        },
+        '2': {
+          titulo: 'Your tags',
+          texto: 'Edit the name and color. Tags are used for filtering and for generating quizzes.',
+        },
+      },
+      planos: {
+        '1': {
+          titulo: 'Plans',
+          texto: 'Compare each plan\'s limits. Payment and cancellation are handled by Stripe.',
+        },
+      },
+      ajuda: {
+        '1': {
+          titulo: 'Help',
+          texto: 'Search for your question or browse the topics.',
+        },
+      },
+      admin: {
+        '1': {
+          titulo: 'Administration',
+          texto: 'Users, roles, plans, swapped placement questions and statistics, each in its own tab.',
+        },
+      },
+    },
+  },
+  faq: {
+    titulo: 'Help',
+    subtitulo: 'Frequently asked questions about BeReady',
+    busca: 'Search for a question',
+    semResultado: 'No questions found for "{termo}".',
+    naoAchou: 'Didn\'t find what you were looking for? Use the "?" button next to each screen\'s title to see how it works.',
+    categorias: {
+      comecar: 'Getting started',
+      estudo: 'Study and review',
+      ia: 'Artificial intelligence',
+      nivelamento: 'Placement and certificates',
+      conta: 'Account, plans and privacy',
+    },
+    perguntas: {
+      oQueE: {
+        pergunta: 'What is BeReady?',
+        resposta: 'A platform for learning English with flashcards, quizzes, pronunciation and artificial intelligence, adapted to your level (A1 to C2).',
+      },
+      porOnde: {
+        pergunta: 'Where do I start?',
+        resposta: 'Take the placement test, create a few flashcards and review a little every day. The dashboard shows what to do today.',
+      },
+      tutorial: {
+        pergunta: 'How do I see each screen\'s tips again?',
+        resposta: 'Click the "?" next to the screen\'s title. In Preferences, you can show all the tutorials again.',
+      },
+      repeticao: {
+        pergunta: 'How does flashcard review work?',
+        resposta: 'Through spaced repetition: when you mark a card as easy, it takes longer to come back; when you get it wrong, it comes back soon.',
+      },
+      meta: {
+        pergunta: 'How do I change my daily goal?',
+        resposta: 'In Preferences, choose cards and minutes per day. The dashboard shows your progress.',
+      },
+      quizModo: {
+        pergunta: 'Can I study a quiz by typing or listening?',
+        resposta: 'Yes. When creating or editing the quiz, choose the study mode: options, writing or audio.',
+      },
+      pronuncia: {
+        pergunta: 'Pronunciation doesn\'t work in my browser. Why?',
+        resposta: 'Speech recognition works in Chrome and Edge, with microphone permission. Listening to sentences works in any browser.',
+      },
+      tempo: {
+        pergunta: 'How is study time counted?',
+        resposta: 'By active time in flashcards, quizzes and pronunciation. After 2 minutes without any activity on the screen, the count stops.',
+      },
+      iaFaz: {
+        pergunta: 'What does AI do in BeReady?',
+        resposta: 'It translates texts, generates similar sentences and images, and assesses writing and speaking in the placement test, always at your level.',
+      },
+      iaLimite: {
+        pergunta: 'Is there a limit on AI usage?',
+        resposta: 'It depends on your plan. The limits are shown in Plans and on the prompts screen.',
+      },
+      iaDados: {
+        pergunta: 'What is sent to the AI?',
+        resposta: 'Only the prompt text or the answer being assessed. The details are in the Privacy Policy.',
+      },
+      comoFunciona: {
+        pergunta: 'How does the placement test work?',
+        resposta: 'It adapts to your answers: it goes up a level after 2 correct answers in a row and down after 2 wrong ones. You choose the length and the skills (reading, writing and speaking).',
+      },
+      naoSei: {
+        pergunta: 'Should I guess when I don\'t know the answer?',
+        resposta: 'No: use "I don\'t know", which makes the result more accurate. You can also swap out a few questions.',
+      },
+      refazer: {
+        pergunta: 'When can I retake the test?',
+        resposta: '30 days after the last one. The new result replaces the level in your profile.',
+      },
+      certificado: {
+        pergunta: 'How do I get the certificate?',
+        resposta: 'When you finish the placement test, the certificate for your level appears in your profile. You can download it as a PDF and share the verification link.',
+      },
+      verificar: {
+        pergunta: 'How can someone check that the certificate is genuine?',
+        resposta: 'With the certificate\'s link or code: the verification page shows the name, the level and the issue date.',
+      },
+      plano: {
+        pergunta: 'How do I change plans?',
+        resposta: 'In Plans. Payment and cancellation are handled by Stripe.',
+      },
+      exportar: {
+        pergunta: 'How do I download my data?',
+        resposta: 'In Profile, under "Export my data", you get a file with everything stored about you.',
+      },
+      excluir: {
+        pergunta: 'How do I delete my account?',
+        resposta: 'In Profile, under "Delete account", confirming with your password. Everything is erased, including certificates.',
+      },
+      idioma: {
+        pergunta: 'How do I change the app language?',
+        resposta: 'In Preferences. The change applies right away.',
+      },
+    },
+  },
+  certificado: {
+    titulo: 'Certificate',
+    meus: 'Certificates',
+    nenhum: 'You don\'t have any certificates yet. Finish the placement test to get your first one.',
+    tipos: {
+      nivelamento: 'English level certificate',
+      trilha: 'Level completion certificate',
+    },
+    atesta: 'This certifies that',
+    nivelTexto: 'achieved English level {nivel} ({nome}) in the BeReady placement test, according to the Common European Framework of Reference for Languages (CEFR).',
+    trilhaTexto: 'completed level {nivel} ({nome}) of the BeReady English learning path.',
+    porHabilidade: 'Level by skill',
+    emitidoEm: 'Issued on {data}',
+    codigo: 'Verification code',
+    verificarEm: 'Verify authenticity at {url}',
+    valido: 'Valid certificate',
+    validoTexto: 'This certificate was issued by BeReady to {nome} on {data}.',
+    invalido: 'Certificate not found',
+    invalidoTexto: 'Check the code. Certificates from deleted accounts no longer exist.',
+    baixar: 'Download PDF',
+    copiarLink: 'Copy verification link',
+    linkCopiado: 'Link copied.',
+    ver: 'View certificate',
+    assinatura: 'BeReady, a language learning platform',
+  },
+  menuAjuda: 'Help',
   legal: {
     termos: 'Terms of use',
     privacidade: 'Privacy policy',
