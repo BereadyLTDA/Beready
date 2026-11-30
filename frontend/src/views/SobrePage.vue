@@ -3,7 +3,7 @@
   <AppNavbar v-if="authStore.isAuthenticated" />
   <PublicHeader v-else />
   <PageContainer as="main" size="lg" class="sobre">
-    <PageHeader :title="$t('sobre.titulo')" :subtitle="$t('sobre.subtitulo')" icon="information-circle" />
+    <PageHeader :title="$t('sobre.titulo')" :subtitle="$t('sobre.subtitulo')" icon="information-circle" :back-to="authStore.isAuthenticated ? '/dashboard' : '/'" />
 
     <section class="sobre__missao mt-2" aria-labelledby="sobre-o-que-e">
       <h2 id="sobre-o-que-e" class="text-xl font-bold text-text">{{ $t('sobre.oQueE') }}</h2>

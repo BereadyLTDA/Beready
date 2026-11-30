@@ -4,6 +4,16 @@
   <AppNavbar v-if="authStore.isAuthenticated" class="print:hidden" />
   <PublicHeader v-else class="print:hidden" />
   <PageContainer as="main" size="lg" class="certificado-pagina">
+    <!-- Voltar (padrão das telas): logado, para o perfil, onde ficam os certificados -->
+    <BaseButton
+      :to="authStore.isAuthenticated ? '/profile' : '/'"
+      variant="ghost"
+      size="sm"
+      icon="arrow-left"
+      class="certificado-pagina__voltar mb-4 print:hidden"
+    >
+      {{ $t('common.voltar') }}
+    </BaseButton>
     <BaseSpinner v-if="carregando" center size="lg" show-label :label="$t('common.carregando')" />
 
     <template v-else-if="certificado">
