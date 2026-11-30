@@ -36,6 +36,8 @@ export const test = base.extend<{ api: ApiMock }>({
     await blockExternal(page)
     // O app só tenta reidratar a sessão se o navegador tiver a marca de sessão (stores/auth.ts)
     await page.addInitScript(() => localStorage.setItem('beready:sessao', '1'))
+    // Os tutoriais das telas não abrem sozinhos nos testes (os do tutorial removem esta marca)
+    await page.addInitScript(() => localStorage.setItem('beready:sem-tutorial', '1'))
     const api = new ApiMock(page)
     await api.install()
     await use(api)

@@ -39,6 +39,17 @@
         </p>
         <slot />
       </div>
+      <!-- Tutorial da tela (abre sozinho na primeira visita; aqui, quando o aluno quiser) -->
+      <BaseButton
+        v-if="tutorialDaTela"
+        variant="ghost"
+        size="sm"
+        icon="question-mark-circle"
+        class="ui-page-header__tutorial shrink-0 self-start"
+        :aria-label="t('tutorial.ui.abrir')"
+        :title="t('tutorial.ui.abrir')"
+        @click="tutorial.iniciar(tutorialDaTela)"
+      />
       <!-- < 480px: ações em largura total, dividindo a linha -->
       <div v-if="$slots.actions" class="ui-page-header__actions flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-auto">
         <slot name="actions" />
@@ -50,7 +61,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { RouteLocationRaw } from 'vue-router'
+import { useRoute, type RouteLocationRaw } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
+import { useTutorialStore } from '@/stores/tutorial'
+import { temTutorial } from '@/shared/tutoriais/telas'
 import BaseButton from './BaseButton.vue'
 import BaseIcon from './BaseIcon.vue'
 import type { IconName } from './icons'
@@ -80,4 +94,10 @@ defineSlots<{
 const hero = computed(() => props.variant === 'hero')
 
 const { t } = useI18n()
+
+// "?" ao lado do título: só nas telas com tutorial e para quem está logado (o "já vi" vai para a conta)
+const route = useRoute()
+const authStore = useAuthStore()
+const tutorial = useTutorialStore()
+const tutorialDaTela = computed(() => (authStore.isAuthenticated && temTutorial(route.name) ? String(route.name) : null))
 </script>

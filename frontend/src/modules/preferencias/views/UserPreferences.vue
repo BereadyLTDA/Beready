@@ -151,6 +151,15 @@
         </BaseButton>
       </form>
     </BaseCard>
+
+    <!-- Tutoriais: as dicas de cada tela abrem sozinhas só na primeira visita; aqui voltam todas -->
+    <BaseCard v-if="!loading" as="section" padding="lg" class="user-preferences__tutoriais mt-6" :title="$t('menuAjuda')">
+      <p class="text-sm text-text-muted">{{ $t('tutorial.reverAjuda') }}</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <BaseButton variant="secondary" icon="refresh" :loading="revendo" @click="reverTutoriais">{{ $t('tutorial.rever') }}</BaseButton>
+        <BaseButton variant="ghost" icon="question-mark-circle" to="/ajuda">{{ $t('faq.titulo') }}</BaseButton>
+      </div>
+    </BaseCard>
   </PageContainer>
 </template>
 
@@ -161,6 +170,7 @@ import { usePreferencias } from '../composables/usePreferencias'
 import { useAuthStore } from '@/stores/auth'
 import { SUPPORTED_LOCALES } from '@/locales'
 import { useAlert } from '@/shared/composables/useAlert'
+import { useTutorialStore } from '@/stores/tutorial'
 import { useFala, useVozesIngles, type Sotaque } from '@/shared/composables/useFala'
 import {
   BaseButton,
@@ -175,7 +185,18 @@ import {
 } from '@/shared/components/ui'
 
 const { locale, t } = useI18n()
-const { error } = useAlert()
+const { error, success } = useAlert()
+
+// Mostra de novo os tutoriais de todas as telas (eles voltam a abrir sozinhos na próxima visita)
+const tutorialStore = useTutorialStore()
+const revendo = ref(false)
+const reverTutoriais = async () => {
+  revendo.value = true
+  const ok = await tutorialStore.rever()
+  revendo.value = false
+  if (ok) success(t('tutorial.revistos'))
+  else error(t('errors.networkError'))
+}
 const selectedLocale = ref(locale.value)
 // O idioma pode mudar por fora (ex.: aplicado do usuário ao reidratar a sessão)
 watch(locale, (value) => {

@@ -3,6 +3,7 @@ import { useRoute } from 'vue-router'
 import api from '@/core/services/api'
 import { useAuthStore } from '@/stores/auth'
 import { definirSotaque } from './useFala'
+import { useTutorialStore } from '@/stores/tutorial'
 
 // Páginas públicas: seguem o tema do sistema (prefers-color-scheme), sem daltônico
 const publicRoutes = ['/', '/login', '/register', '/forgot-password', '/oauth-callback']
@@ -71,6 +72,8 @@ export function useTheme() {
         applyTheme(themeFromPreferences(response.data.data))
         // As preferências também trazem o sotaque usado pelos botões de ouvir
         definirSotaque(response.data.data.sotaque)
+        // E os tutoriais já vistos (o de cada tela abre sozinho só na primeira visita)
+        useTutorialStore().definirVistos(response.data.data.tutoriais_vistos)
       }
     } catch (err) {
       if (appliedForUserId !== userId || followingSystem) return
@@ -79,6 +82,7 @@ export function useTheme() {
       if (status === 404) {
         applyTheme({ dark: false, daltonico: false })
         definirSotaque(null)
+        useTutorialStore().definirVistos([])
       } else {
         console.error('Erro ao carregar preferências:', err)
       }
