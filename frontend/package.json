@@ -38,7 +38,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-oxlint": "~1.93.0",
+    "eslint-plugin-oxlint": "~1.95.0",
     "eslint-plugin-vue": "~10.8.0",
     "jiti": "^2.6.1",
     "npm-run-all2": "^8.0.4",
